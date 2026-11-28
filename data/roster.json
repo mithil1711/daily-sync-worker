@@ -173,8 +173,8 @@
     "name": "<c4>mithil",
     "role": "leader",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-28T21:59:28+05:30",
-    "login_count": 9,
+    "last_seen": "2026-11-28T22:34:27+05:30",
+    "login_count": 10,
     "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
@@ -184,7 +184,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 18,
-    "last_login_counted_at": "2026-11-28T21:59:28+05:30"
+    "last_login_counted_at": "2026-11-28T22:34:27+05:30"
   },
   "#Q22R0VV9L": {
     "name": "Bezalel10",
@@ -479,8 +479,8 @@
     "name": "ALPHA",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-28T16:01:16+05:30",
-    "login_count": 1,
+    "last_seen": "2026-11-28T22:43:35+05:30",
+    "login_count": 2,
     "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
@@ -490,7 +490,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 3,
-    "last_login_counted_at": "2026-11-28T16:01:16+05:30"
+    "last_login_counted_at": "2026-11-28T22:43:35+05:30"
   },
   "#QQUCLPGRC": {
     "name": "StealthBlack",
@@ -513,8 +513,8 @@
     "name": "PHANToM",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-28T13:03:20+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-28T22:44:08+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 3,
     "status": "Orange",
@@ -524,7 +524,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 0,
     "prev_day_logins": 1,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-28T22:44:08+05:30"
   },
   "#8GJUU98JC": {
     "name": "Striker",
@@ -532,12 +532,12 @@
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-11-28T22:24:10+05:30",
     "login_count": 1,
-    "decks_today": 1,
-    "decks_used": 5,
+    "decks_today": 4,
+    "decks_used": 8,
     "status": "Green",
     "last_war_score": 1850,
     "decks_prev_days": 4,
-    "fame": 1000,
+    "fame": 1400,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 1,
@@ -700,8 +700,8 @@
     "name": "Asta",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-28T20:59:12+05:30",
-    "login_count": 7,
+    "last_seen": "2026-11-28T22:38:19+05:30",
+    "login_count": 8,
     "decks_today": 4,
     "decks_used": 12,
     "status": "Green",
@@ -711,7 +711,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": "2026-11-28T20:59:12+05:30"
+    "last_login_counted_at": "2026-11-28T22:38:19+05:30"
   },
   "#2UQR8LV9Y": {
     "name": "raz",
