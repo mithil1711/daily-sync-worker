@@ -583,12 +583,12 @@
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-11-28T23:18:17+05:30",
     "login_count": 1,
-    "decks_today": 3,
-    "decks_used": 11,
+    "decks_today": 4,
+    "decks_used": 12,
     "status": "Orange",
     "last_war_score": 950,
     "decks_prev_days": 8,
-    "fame": 1300,
+    "fame": 1500,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
@@ -615,8 +615,8 @@
     "name": "ITACHI",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-28T22:57:21+05:30",
-    "login_count": 7,
+    "last_seen": "2026-11-28T23:35:13+05:30",
+    "login_count": 8,
     "decks_today": 2,
     "decks_used": 9,
     "status": "Green",
@@ -626,7 +626,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 7,
-    "last_login_counted_at": "2026-11-28T22:57:21+05:30"
+    "last_login_counted_at": "2026-11-28T23:35:13+05:30"
   },
   "#200CQJ8V": {
     "name": "ash",
@@ -700,8 +700,8 @@
     "name": "Asta",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-28T22:38:19+05:30",
-    "login_count": 8,
+    "last_seen": "2026-11-28T23:40:14+05:30",
+    "login_count": 9,
     "decks_today": 4,
     "decks_used": 12,
     "status": "Green",
@@ -711,7 +711,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": "2026-11-28T22:38:19+05:30"
+    "last_login_counted_at": "2026-11-28T23:40:14+05:30"
   },
   "#2UQR8LV9Y": {
     "name": "raz",
