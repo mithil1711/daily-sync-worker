@@ -496,8 +496,8 @@
     "name": "StealthBlack",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T01:29:33+05:30",
-    "login_count": 4,
+    "last_seen": "2026-11-29T02:05:44+05:30",
+    "login_count": 5,
     "decks_today": 4,
     "decks_used": 12,
     "status": "Green",
@@ -507,7 +507,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 11,
-    "last_login_counted_at": "2026-11-29T01:29:33+05:30"
+    "last_login_counted_at": "2026-11-29T02:05:44+05:30"
   },
   "#C9Y8CY2JY": {
     "name": "PHANToM",
@@ -615,8 +615,8 @@
     "name": "ITACHI",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T00:03:07+05:30",
-    "login_count": 9,
+    "last_seen": "2026-11-29T02:08:10+05:30",
+    "login_count": 10,
     "decks_today": 2,
     "decks_used": 9,
     "status": "Green",
@@ -626,7 +626,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 7,
-    "last_login_counted_at": "2026-11-29T00:03:07+05:30"
+    "last_login_counted_at": "2026-11-29T02:08:10+05:30"
   },
   "#200CQJ8V": {
     "name": "ash",
@@ -700,8 +700,8 @@
     "name": "Asta",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T01:27:27+05:30",
-    "login_count": 11,
+    "last_seen": "2026-11-29T02:01:01+05:30",
+    "login_count": 12,
     "decks_today": 4,
     "decks_used": 12,
     "status": "Green",
@@ -711,7 +711,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": "2026-11-29T01:27:27+05:30"
+    "last_login_counted_at": "2026-11-29T02:01:01+05:30"
   },
   "#2UQR8LV9Y": {
     "name": "raz",
@@ -836,17 +836,17 @@
     "name": "devansh",
     "role": "member",
     "joined_at": "2026-11-26T00:15:20+05:30",
-    "last_seen": "2026-11-28T18:07:30+05:30",
-    "login_count": 1,
-    "decks_today": 0,
-    "decks_used": 8,
+    "last_seen": "2026-11-29T02:09:34+05:30",
+    "login_count": 2,
+    "decks_today": 1,
+    "decks_used": 9,
     "status": "Green",
     "last_war_score": 2500,
     "decks_prev_days": 8,
-    "fame": 1300,
+    "fame": 1500,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": "2026-11-28T18:07:30+05:30"
+    "last_login_counted_at": "2026-11-29T02:09:34+05:30"
   }
 }
