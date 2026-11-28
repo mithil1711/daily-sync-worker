@@ -3,8 +3,8 @@
     "name": "sanika",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-28T18:51:44+05:30",
-    "login_count": 1,
+    "last_seen": "2026-11-29T00:42:08+05:30",
+    "login_count": 2,
     "decks_today": 2,
     "decks_used": 10,
     "status": "Green",
@@ -14,7 +14,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": "2026-11-28T18:51:44+05:30"
+    "last_login_counted_at": "2026-11-29T00:42:08+05:30"
   },
   "#9Y808V9Q": {
     "name": "pekka warrior",
@@ -275,8 +275,8 @@
     "name": "Ash",
     "role": "coLeader",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-28T21:15:26+05:30",
-    "login_count": 1,
+    "last_seen": "2026-11-29T00:41:48+05:30",
+    "login_count": 2,
     "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
@@ -286,7 +286,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
-    "last_login_counted_at": "2026-11-28T21:15:26+05:30"
+    "last_login_counted_at": "2026-11-29T00:41:48+05:30"
   },
   "#8PYP2J2YV": {
     "name": "Param2646",
@@ -345,12 +345,12 @@
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-11-29T00:27:40+05:30",
     "login_count": 4,
-    "decks_today": 0,
-    "decks_used": 8,
+    "decks_today": 4,
+    "decks_used": 12,
     "status": "Orange",
     "last_war_score": 1600,
     "decks_prev_days": 8,
-    "fame": 1300,
+    "fame": 1800,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 1,
@@ -564,8 +564,8 @@
     "name": "mr bean",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-28T23:53:32+05:30",
-    "login_count": 2,
+    "last_seen": "2026-11-29T00:42:22+05:30",
+    "login_count": 3,
     "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
@@ -575,7 +575,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 14,
-    "last_login_counted_at": "2026-11-28T23:53:32+05:30"
+    "last_login_counted_at": "2026-11-29T00:42:22+05:30"
   },
   "#GP8JUG": {
     "name": "Abhijeet",
