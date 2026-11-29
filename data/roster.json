@@ -158,12 +158,12 @@
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-11-29T15:34:14+05:30",
     "login_count": 1,
-    "decks_today": 0,
-    "decks_used": 12,
+    "decks_today": 1,
+    "decks_used": 13,
     "status": "Green",
     "last_war_score": 2400,
     "decks_prev_days": 12,
-    "fame": 1900,
+    "fame": 2000,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 15,
@@ -292,8 +292,8 @@
     "name": "Param2646",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T14:04:31+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-29T15:40:12+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Green",
@@ -303,7 +303,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 3,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T15:40:12+05:30"
   },
   "#LCYVGYRY": {
     "name": "Undead",
@@ -598,8 +598,8 @@
     "name": "Arpudham",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T10:51:31+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-29T15:37:56+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 5,
     "status": "Orange",
@@ -609,14 +609,14 @@
     "boat_attacks": 0,
     "prev_day_decks": 2,
     "prev_day_logins": 2,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T15:37:56+05:30"
   },
   "#URULYPP0C": {
     "name": "ITACHI",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T15:12:07+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-29T15:37:16+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 10,
     "status": "Green",
@@ -626,7 +626,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 7,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T15:37:16+05:30"
   },
   "#200CQJ8V": {
     "name": "ash",
