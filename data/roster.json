@@ -343,8 +343,8 @@
     "name": "Lara croft",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-30T00:24:37+05:30",
-    "login_count": 3,
+    "last_seen": "2026-11-30T01:11:13+05:30",
+    "login_count": 4,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Orange",
@@ -354,7 +354,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 1,
-    "last_login_counted_at": "2026-11-30T00:24:37+05:30"
+    "last_login_counted_at": "2026-11-30T01:11:13+05:30"
   },
   "#9LCR9QRGP": {
     "name": "\u0906\u0928\u0902\u0926 \u0915\u0941\u092e\u093e\u0930",
@@ -666,8 +666,8 @@
     "name": "Asta",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T23:31:37+05:30",
-    "login_count": 6,
+    "last_seen": "2026-11-30T01:02:55+05:30",
+    "login_count": 7,
     "decks_today": 4,
     "decks_used": 16,
     "status": "Green",
@@ -677,7 +677,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": "2026-11-29T23:31:37+05:30"
+    "last_login_counted_at": "2026-11-30T01:02:55+05:30"
   },
   "#2UQR8LV9Y": {
     "name": "raz",
