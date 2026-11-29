@@ -3,8 +3,8 @@
     "name": "sanika",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T12:24:17+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-29T15:31:53+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Green",
@@ -14,7 +14,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T15:31:53+05:30"
   },
   "#9Y808V9Q": {
     "name": "pekka warrior",
@@ -156,8 +156,8 @@
     "name": "SCALIBER_guy",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T14:19:45+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-29T15:34:14+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Green",
@@ -167,7 +167,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 15,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T15:34:14+05:30"
   },
   "#9UUJVUR0R": {
     "name": "<c4>mithil",
@@ -275,8 +275,8 @@
     "name": "Ash",
     "role": "coLeader",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T14:19:55+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-29T15:32:21+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Green",
@@ -286,7 +286,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T15:32:21+05:30"
   },
   "#8PYP2J2YV": {
     "name": "Param2646",
@@ -622,7 +622,7 @@
     "status": "Green",
     "last_war_score": 1800,
     "decks_prev_days": 10,
-    "fame": 2250,
+    "fame": 2350,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 7,
@@ -700,8 +700,8 @@
     "name": "Asta",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T13:33:40+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-29T15:34:48+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Green",
@@ -711,7 +711,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T15:34:48+05:30"
   },
   "#2UQR8LV9Y": {
     "name": "raz",
