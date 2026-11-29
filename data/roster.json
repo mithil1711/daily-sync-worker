@@ -139,8 +139,8 @@
     "name": "king of cr",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T01:27:02+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-29T23:03:30+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 11,
     "status": "Green",
@@ -150,7 +150,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 4,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T23:03:30+05:30"
   },
   "#QYYPCCVPL": {
     "name": "SCALIBER_guy",
@@ -462,18 +462,18 @@
     "name": "StealthBlack",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T19:23:19+05:30",
-    "login_count": 1,
-    "decks_today": 0,
-    "decks_used": 12,
+    "last_seen": "2026-11-29T23:02:08+05:30",
+    "login_count": 2,
+    "decks_today": 3,
+    "decks_used": 15,
     "status": "Green",
     "last_war_score": 2000,
     "decks_prev_days": 12,
-    "fame": 1700,
+    "fame": 2150,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 11,
-    "last_login_counted_at": "2026-11-29T19:23:19+05:30"
+    "last_login_counted_at": "2026-11-29T23:02:08+05:30"
   },
   "#C9Y8CY2JY": {
     "name": "PHANToM",
@@ -530,8 +530,8 @@
     "name": "mr bean",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T22:14:33+05:30",
-    "login_count": 3,
+    "last_seen": "2026-11-29T23:00:59+05:30",
+    "login_count": 4,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Green",
@@ -541,7 +541,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 14,
-    "last_login_counted_at": "2026-11-29T22:14:33+05:30"
+    "last_login_counted_at": "2026-11-29T23:00:59+05:30"
   },
   "#GP8JUG": {
     "name": "Abhijeet",
