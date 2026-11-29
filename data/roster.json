@@ -173,8 +173,8 @@
     "name": "<c4>mithil",
     "role": "leader",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T16:50:08+05:30",
-    "login_count": 3,
+    "last_seen": "2026-11-29T17:10:46+05:30",
+    "login_count": 4,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Green",
@@ -184,14 +184,14 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 18,
-    "last_login_counted_at": "2026-11-29T16:50:08+05:30"
+    "last_login_counted_at": "2026-11-29T17:10:46+05:30"
   },
   "#Q22R0VV9L": {
     "name": "Bezalel10",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-28T16:26:22+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-29T17:04:17+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Green",
@@ -201,7 +201,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T17:04:17+05:30"
   },
   "#UC808YU9G": {
     "name": "\uc2e4\ubc84\ubc1c\ub80c\ud0c0\uc778",
@@ -326,8 +326,8 @@
     "name": "DAHIWADA",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-28T15:19:19+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-29T17:15:20+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Green",
@@ -337,7 +337,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 1,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T17:15:20+05:30"
   },
   "#QPUGV0PPY": {
     "name": "Lara croft",
@@ -549,12 +549,12 @@
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-11-29T16:56:58+05:30",
     "login_count": 2,
-    "decks_today": 3,
-    "decks_used": 15,
+    "decks_today": 4,
+    "decks_used": 16,
     "status": "Orange",
     "last_war_score": 950,
     "decks_prev_days": 12,
-    "fame": 1850,
+    "fame": 1950,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
@@ -666,8 +666,8 @@
     "name": "Asta",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T15:51:54+05:30",
-    "login_count": 2,
+    "last_seen": "2026-11-29T17:12:24+05:30",
+    "login_count": 3,
     "decks_today": 4,
     "decks_used": 16,
     "status": "Green",
@@ -677,7 +677,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": "2026-11-29T15:51:54+05:30"
+    "last_login_counted_at": "2026-11-29T17:12:24+05:30"
   },
   "#2UQR8LV9Y": {
     "name": "raz",
@@ -717,7 +717,7 @@
     "name": "Sotica",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T16:58:38+05:30",
+    "last_seen": "2026-11-29T17:03:01+05:30",
     "login_count": 1,
     "decks_today": 0,
     "decks_used": 10,
@@ -814,5 +814,22 @@
     "prev_day_decks": 4,
     "prev_day_logins": 5,
     "last_login_counted_at": "2026-11-29T16:22:33+05:30"
+  },
+  "#9QRUC0JRP": {
+    "name": "sujal",
+    "role": "member",
+    "joined_at": "2026-11-25T18:08:10+05:30",
+    "last_seen": "2026-11-29T17:10:04+05:30",
+    "login_count": 1,
+    "decks_today": 2,
+    "decks_used": 10,
+    "status": "Orange",
+    "last_war_score": 1600,
+    "decks_prev_days": 8,
+    "fame": 1400,
+    "boat_attacks": 0,
+    "prev_day_decks": 4,
+    "prev_day_logins": 10,
+    "last_login_counted_at": "2026-11-29T15:23:25+05:30"
   }
 }
