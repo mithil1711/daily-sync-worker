@@ -1,1 +1,38 @@
-{}
+{
+  "#9QRUC0JRP": {
+    "name": "sujal",
+    "role": "member",
+    "joined_at": "2026-11-25T18:08:10+05:30",
+    "last_seen": "2026-11-29T15:23:25+05:30",
+    "login_count": 1,
+    "decks_today": 0,
+    "decks_used": 8,
+    "status": "Orange",
+    "last_war_score": 1600,
+    "decks_prev_days": 8,
+    "fame": 1000,
+    "boat_attacks": 0,
+    "prev_day_decks": 4,
+    "prev_day_logins": 10,
+    "last_login_counted_at": "2026-11-29T15:23:25+05:30",
+    "left_at": "2026-11-29T16:15:22+05:30"
+  },
+  "#2GJ2G2UL8": {
+    "name": "Mohit",
+    "role": "member",
+    "joined_at": "2026-11-25T18:08:10+05:30",
+    "last_seen": "2026-11-25T11:23:22+05:30",
+    "login_count": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "status": "Orange",
+    "last_war_score": 1600,
+    "decks_prev_days": 0,
+    "fame": 0,
+    "boat_attacks": 0,
+    "prev_day_decks": 0,
+    "prev_day_logins": 0,
+    "last_login_counted_at": null,
+    "left_at": "2026-11-29T16:15:22+05:30"
+  }
+}
