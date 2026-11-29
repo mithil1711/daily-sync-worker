@@ -190,8 +190,8 @@
     "name": "Bezalel10",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-30T01:41:20+05:30",
-    "login_count": 2,
+    "last_seen": "2026-11-30T02:12:26+05:30",
+    "login_count": 3,
     "decks_today": 4,
     "decks_used": 16,
     "status": "Green",
@@ -201,7 +201,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
-    "last_login_counted_at": "2026-11-30T01:41:20+05:30"
+    "last_login_counted_at": "2026-11-30T02:12:26+05:30"
   },
   "#UC808YU9G": {
     "name": "\uc2e4\ubc84\ubc1c\ub80c\ud0c0\uc778",
@@ -224,8 +224,8 @@
     "name": "John Wick",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T13:54:55+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-30T02:11:55+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Green",
@@ -235,7 +235,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 6,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-30T02:11:55+05:30"
   },
   "#PRVRU8V8": {
     "name": "Power_house",
@@ -343,8 +343,8 @@
     "name": "Lara croft",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-30T01:11:13+05:30",
-    "login_count": 4,
+    "last_seen": "2026-11-30T02:05:40+05:30",
+    "login_count": 5,
     "decks_today": 4,
     "decks_used": 16,
     "status": "Orange",
@@ -354,7 +354,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 1,
-    "last_login_counted_at": "2026-11-30T01:11:13+05:30"
+    "last_login_counted_at": "2026-11-30T02:05:40+05:30"
   },
   "#9LCR9QRGP": {
     "name": "\u0906\u0928\u0902\u0926 \u0915\u0941\u092e\u093e\u0930",
