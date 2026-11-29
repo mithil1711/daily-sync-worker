@@ -1705,10 +1705,6 @@
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
-      "#YU0YUJY0G": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen"
-      },
       "#29GGJP00C": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
@@ -1718,6 +1714,10 @@
         "clan_name": "Bluescreen"
       },
       "#2CCYRPL2": {
+        "clan_tag": "#8QQG2GG",
+        "clan_name": "Bluescreen"
+      },
+      "#YU0YUJY0G": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
@@ -2013,10 +2013,6 @@
         "clan_tag": "#YJJJCJP8",
         "clan_name": "CHICKEN DINNER!"
       },
-      "#RQ2QPPU8": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!"
-      },
       "#20Q0CPGYPL": {
         "clan_tag": "#YJJJCJP8",
         "clan_name": "CHICKEN DINNER!"
@@ -2044,6 +2040,10 @@
       "#JYPQGPJRY": {
         "clan_tag": "#YJJJCJP8",
         "clan_name": "CHICKEN DINNER!"
+      },
+      "#RQ2QPPU8": {
+        "clan_tag": "#YJJJCJP8",
+        "clan_name": "CHICKEN DINNER!"
       }
     }
   },
@@ -2052,12 +2052,12 @@
     {
       "tag": "#8QQG2GG",
       "name": "Bluescreen",
-      "points": 100
+      "points": 200
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 200
+      "points": 700
     },
     {
       "tag": "#Y8UJL0",
@@ -2067,7 +2067,7 @@
     {
       "tag": "#YJJJCJP8",
       "name": "CHICKEN DINNER!",
-      "points": 0
+      "points": 600
     },
     {
       "tag": "#R2L9VL0C",
