@@ -54,8 +54,8 @@
     "name": "Paper KEY",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T17:44:39+05:30",
-    "login_count": 3,
+    "last_seen": "2026-11-29T18:10:47+05:30",
+    "login_count": 4,
     "decks_today": 4,
     "decks_used": 16,
     "status": "Orange",
@@ -65,7 +65,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 17,
-    "last_login_counted_at": "2026-11-29T17:44:39+05:30"
+    "last_login_counted_at": "2026-11-29T18:10:47+05:30"
   },
   "#9P0VVQ9JR": {
     "name": "king karan",
@@ -309,8 +309,8 @@
     "name": "Undead",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T16:51:02+05:30",
-    "login_count": 1,
+    "last_seen": "2026-11-29T18:13:36+05:30",
+    "login_count": 2,
     "decks_today": 0,
     "decks_used": 9,
     "status": "Green",
@@ -320,7 +320,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 3,
     "prev_day_logins": 3,
-    "last_login_counted_at": "2026-11-29T16:51:02+05:30"
+    "last_login_counted_at": "2026-11-29T18:13:36+05:30"
   },
   "#CV8LQY20G": {
     "name": "DAHIWADA",
@@ -394,8 +394,8 @@
     "name": "LUCARIO",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-27T16:03:44+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-29T18:09:36+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 1,
     "status": "Green",
@@ -405,7 +405,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 1,
     "prev_day_logins": 1,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T18:09:36+05:30"
   },
   "#YLRP8JU": {
     "name": "LEO",
@@ -634,12 +634,12 @@
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-11-29T17:41:30+05:30",
     "login_count": 1,
-    "decks_today": 0,
-    "decks_used": 6,
+    "decks_today": 4,
+    "decks_used": 10,
     "status": "Green",
     "last_war_score": 1867,
     "decks_prev_days": 6,
-    "fame": 750,
+    "fame": 1450,
     "boat_attacks": 0,
     "prev_day_decks": 2,
     "prev_day_logins": 1,
@@ -717,8 +717,8 @@
     "name": "Sotica",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T17:35:14+05:30",
-    "login_count": 2,
+    "last_seen": "2026-11-29T18:10:32+05:30",
+    "login_count": 3,
     "decks_today": 0,
     "decks_used": 10,
     "status": "Orange",
@@ -728,7 +728,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 3,
-    "last_login_counted_at": "2026-11-29T17:35:14+05:30"
+    "last_login_counted_at": "2026-11-29T18:10:32+05:30"
   },
   "#VJYPYJ288": {
     "name": "DexTer15",
@@ -819,8 +819,8 @@
     "name": "sujal",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T17:33:53+05:30",
-    "login_count": 2,
+    "last_seen": "2026-11-29T18:11:04+05:30",
+    "login_count": 3,
     "decks_today": 4,
     "decks_used": 12,
     "status": "Orange",
@@ -830,6 +830,6 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 10,
-    "last_login_counted_at": "2026-11-29T17:33:53+05:30"
+    "last_login_counted_at": "2026-11-29T18:11:04+05:30"
   }
 }
