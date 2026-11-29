@@ -156,8 +156,8 @@
     "name": "SCALIBER_guy",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T20:07:25+05:30",
-    "login_count": 2,
+    "last_seen": "2026-11-29T20:36:44+05:30",
+    "login_count": 3,
     "decks_today": 4,
     "decks_used": 16,
     "status": "Green",
@@ -167,7 +167,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 15,
-    "last_login_counted_at": "2026-11-29T20:07:25+05:30"
+    "last_login_counted_at": "2026-11-29T20:36:44+05:30"
   },
   "#9UUJVUR0R": {
     "name": "<c4>mithil",
@@ -377,18 +377,18 @@
     "name": "Jeet",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T14:05:47+05:30",
-    "login_count": 0,
-    "decks_today": 0,
-    "decks_used": 12,
+    "last_seen": "2026-11-29T20:38:42+05:30",
+    "login_count": 1,
+    "decks_today": 1,
+    "decks_used": 13,
     "status": "Green",
     "last_war_score": 2100,
     "decks_prev_days": 12,
-    "fame": 1400,
+    "fame": 1600,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 1,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T20:38:42+05:30"
   },
   "#PYQ0YV2C": {
     "name": "LUCARIO",
@@ -632,8 +632,8 @@
     "name": "midladdarmaniac",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T18:23:12+05:30",
-    "login_count": 2,
+    "last_seen": "2026-11-29T20:34:39+05:30",
+    "login_count": 3,
     "decks_today": 4,
     "decks_used": 10,
     "status": "Green",
@@ -643,7 +643,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 2,
     "prev_day_logins": 1,
-    "last_login_counted_at": "2026-11-29T18:23:12+05:30"
+    "last_login_counted_at": "2026-11-29T20:34:39+05:30"
   },
   "#VLQCCPYPP": {
     "name": "Pappu",
@@ -751,7 +751,7 @@
     "name": "khushal",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T20:25:55+05:30",
+    "last_seen": "2026-11-29T20:32:52+05:30",
     "login_count": 5,
     "decks_today": 3,
     "decks_used": 11,
