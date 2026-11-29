@@ -122,8 +122,8 @@
     "name": "Super Drago",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-28T17:09:18+05:30",
-    "login_count": 1,
+    "last_seen": "2026-11-29T13:38:49+05:30",
+    "login_count": 2,
     "decks_today": 4,
     "decks_used": 12,
     "status": "Green",
@@ -133,7 +133,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
-    "last_login_counted_at": "2026-11-28T17:09:18+05:30"
+    "last_login_counted_at": "2026-11-29T13:38:49+05:30"
   },
   "#Q8VQQY9YC": {
     "name": "king of cr",
@@ -700,8 +700,8 @@
     "name": "Asta",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T02:01:01+05:30",
-    "login_count": 12,
+    "last_seen": "2026-11-29T13:33:40+05:30",
+    "login_count": 13,
     "decks_today": 4,
     "decks_used": 12,
     "status": "Green",
@@ -711,7 +711,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": "2026-11-29T02:01:01+05:30"
+    "last_login_counted_at": "2026-11-29T13:33:40+05:30"
   },
   "#2UQR8LV9Y": {
     "name": "raz",
