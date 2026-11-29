@@ -54,8 +54,8 @@
     "name": "Paper KEY",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T15:24:35+05:30",
-    "login_count": 1,
+    "last_seen": "2026-11-29T16:34:22+05:30",
+    "login_count": 2,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Orange",
@@ -65,14 +65,14 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 17,
-    "last_login_counted_at": "2026-11-29T15:24:35+05:30"
+    "last_login_counted_at": "2026-11-29T16:34:22+05:30"
   },
   "#9P0VVQ9JR": {
     "name": "king karan",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T15:14:06+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-29T16:37:39+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Orange",
@@ -82,7 +82,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T16:37:39+05:30"
   },
   "#8GCYJUVV9": {
     "name": "ROHIT",
@@ -413,12 +413,12 @@
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-11-29T16:20:22+05:30",
     "login_count": 1,
-    "decks_today": 2,
-    "decks_used": 9,
+    "decks_today": 4,
+    "decks_used": 11,
     "status": "Green",
     "last_war_score": 2500,
     "decks_prev_days": 7,
-    "fame": 1900,
+    "fame": 2100,
     "boat_attacks": 0,
     "prev_day_decks": 3,
     "prev_day_logins": 2,
