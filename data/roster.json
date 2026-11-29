@@ -88,8 +88,8 @@
     "name": "ROHIT",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T21:25:23+05:30",
-    "login_count": 2,
+    "last_seen": "2026-11-29T22:04:34+05:30",
+    "login_count": 3,
     "decks_today": 1,
     "decks_used": 11,
     "status": "Green",
@@ -99,7 +99,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
-    "last_login_counted_at": "2026-11-29T21:25:23+05:30"
+    "last_login_counted_at": "2026-11-29T22:04:34+05:30"
   },
   "#28VCP8GLJ": {
     "name": "mystical mystry",
@@ -258,8 +258,8 @@
     "name": "abhijeet empire",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T11:00:10+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-29T22:11:54+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
@@ -269,7 +269,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 3,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T22:11:54+05:30"
   },
   "#QPRG99PJ8": {
     "name": "Ash",
@@ -530,8 +530,8 @@
     "name": "mr bean",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T16:56:29+05:30",
-    "login_count": 2,
+    "last_seen": "2026-11-29T22:14:33+05:30",
+    "login_count": 3,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Green",
@@ -541,7 +541,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 14,
-    "last_login_counted_at": "2026-11-29T16:56:29+05:30"
+    "last_login_counted_at": "2026-11-29T22:14:33+05:30"
   },
   "#GP8JUG": {
     "name": "Abhijeet",
@@ -649,18 +649,18 @@
     "name": "Pappu",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T20:09:16+05:30",
-    "login_count": 1,
-    "decks_today": 2,
-    "decks_used": 14,
+    "last_seen": "2026-11-29T22:06:20+05:30",
+    "login_count": 2,
+    "decks_today": 4,
+    "decks_used": 16,
     "status": "Green",
     "last_war_score": 2500,
     "decks_prev_days": 12,
-    "fame": 2300,
+    "fame": 2500,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 6,
-    "last_login_counted_at": "2026-11-29T20:09:16+05:30"
+    "last_login_counted_at": "2026-11-29T22:06:20+05:30"
   },
   "#VC9VQUGY0": {
     "name": "Asta",
