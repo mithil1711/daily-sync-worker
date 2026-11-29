@@ -1697,10 +1697,6 @@
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
-      "#28PPCQJ9G": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen"
-      },
       "#QG0L9YV0P": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
@@ -1714,6 +1710,10 @@
         "clan_name": "Bluescreen"
       },
       "#JY9QR8GJL": {
+        "clan_tag": "#8QQG2GG",
+        "clan_name": "Bluescreen"
+      },
+      "#28PPCQJ9G": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
@@ -1853,10 +1853,6 @@
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
-      "#9U28JVG9": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le"
-      },
       "#C0GP09VRC": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
@@ -1893,6 +1889,10 @@
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
+      "#9U28JVG9": {
+        "clan_tag": "#Y8UJL0",
+        "clan_name": "B@n@n@ Roy@Le"
+      },
       "#VR0009VG8": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
@@ -1921,10 +1921,6 @@
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
-      "#VQY9GJR9V": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!"
-      },
       "#PL8GCJVUV": {
         "clan_tag": "#YJJJCJP8",
         "clan_name": "CHICKEN DINNER!"
@@ -1950,6 +1946,10 @@
         "clan_name": "CHICKEN DINNER!"
       },
       "#2RJVJ9L2": {
+        "clan_tag": "#YJJJCJP8",
+        "clan_name": "CHICKEN DINNER!"
+      },
+      "#VQY9GJR9V": {
         "clan_tag": "#YJJJCJP8",
         "clan_name": "CHICKEN DINNER!"
       },
@@ -2052,22 +2052,22 @@
     {
       "tag": "#8QQG2GG",
       "name": "Bluescreen",
-      "points": 13825
+      "points": 14025
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 13100
+      "points": 13650
     },
     {
       "tag": "#Y8UJL0",
       "name": "B@n@n@ Roy@Le",
-      "points": 8700
+      "points": 9200
     },
     {
       "tag": "#YJJJCJP8",
       "name": "CHICKEN DINNER!",
-      "points": 6400
+      "points": 7100
     },
     {
       "tag": "#R2L9VL0C",
