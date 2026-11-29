@@ -1717,10 +1717,6 @@
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
-      "#LRR2UPQJY": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen"
-      },
       "#8PQ8JJJ0J": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
@@ -1730,10 +1726,6 @@
         "clan_name": "Bluescreen"
       },
       "#QG0L9YV0P": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen"
-      },
-      "#JCURR002R": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
@@ -1753,11 +1745,19 @@
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
+      "#JCURR002R": {
+        "clan_tag": "#8QQG2GG",
+        "clan_name": "Bluescreen"
+      },
       "#JG99P88JV": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
       "#VLYULRQPQ": {
+        "clan_tag": "#8QQG2GG",
+        "clan_name": "Bluescreen"
+      },
+      "#LRR2UPQJY": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
@@ -1893,10 +1893,6 @@
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
-      "#P0VVURV9J": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le"
-      },
       "#P0V88PJLU": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
@@ -1918,6 +1914,10 @@
         "clan_name": "B@n@n@ Roy@Le"
       },
       "#VCULVYLLR": {
+        "clan_tag": "#Y8UJL0",
+        "clan_name": "B@n@n@ Roy@Le"
+      },
+      "#P0VVURV9J": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
@@ -2052,17 +2052,17 @@
     {
       "tag": "#8QQG2GG",
       "name": "Bluescreen",
-      "points": 7950
+      "points": 8600
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 7700
+      "points": 8500
     },
     {
       "tag": "#Y8UJL0",
       "name": "B@n@n@ Roy@Le",
-      "points": 5175
+      "points": 5675
     },
     {
       "tag": "#YJJJCJP8",
