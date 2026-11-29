@@ -158,12 +158,12 @@
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-11-29T09:05:50+05:30",
     "login_count": 4,
-    "decks_today": 1,
-    "decks_used": 9,
+    "decks_today": 4,
+    "decks_used": 12,
     "status": "Green",
     "last_war_score": 2400,
     "decks_prev_days": 8,
-    "fame": 1400,
+    "fame": 1900,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 15,
@@ -173,8 +173,8 @@
     "name": "<c4>mithil",
     "role": "leader",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T09:15:15+05:30",
-    "login_count": 15,
+    "last_seen": "2026-11-29T09:30:32+05:30",
+    "login_count": 16,
     "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
@@ -184,7 +184,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 18,
-    "last_login_counted_at": "2026-11-29T09:15:15+05:30"
+    "last_login_counted_at": "2026-11-29T09:30:32+05:30"
   },
   "#Q22R0VV9L": {
     "name": "Bezalel10",
@@ -428,8 +428,8 @@
     "name": "sujal",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T09:08:33+05:30",
-    "login_count": 8,
+    "last_seen": "2026-11-29T09:26:58+05:30",
+    "login_count": 9,
     "decks_today": 0,
     "decks_used": 8,
     "status": "Orange",
@@ -439,7 +439,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 10,
-    "last_login_counted_at": "2026-11-29T09:08:33+05:30"
+    "last_login_counted_at": "2026-11-29T09:26:58+05:30"
   },
   "#LQCGU8QLJ": {
     "name": "gxp",
