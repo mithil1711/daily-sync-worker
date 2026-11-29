@@ -73,12 +73,12 @@
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-11-29T19:21:48+05:30",
     "login_count": 2,
-    "decks_today": 3,
-    "decks_used": 15,
+    "decks_today": 4,
+    "decks_used": 16,
     "status": "Orange",
     "last_war_score": 1700,
     "decks_prev_days": 12,
-    "fame": 2300,
+    "fame": 2500,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
@@ -173,8 +173,8 @@
     "name": "<c4>mithil",
     "role": "leader",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T19:07:22+05:30",
-    "login_count": 7,
+    "last_seen": "2026-11-29T19:35:25+05:30",
+    "login_count": 8,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Green",
@@ -184,7 +184,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 18,
-    "last_login_counted_at": "2026-11-29T19:07:22+05:30"
+    "last_login_counted_at": "2026-11-29T19:35:25+05:30"
   },
   "#Q22R0VV9L": {
     "name": "Bezalel10",
@@ -831,5 +831,22 @@
     "prev_day_decks": 4,
     "prev_day_logins": 10,
     "last_login_counted_at": "2026-11-29T19:10:53+05:30"
+  },
+  "#UUCJC0UCR": {
+    "name": "Aman raj",
+    "role": "member",
+    "joined_at": "2026-11-29T19:45:22+05:30",
+    "last_seen": "2026-11-29T19:36:02+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "fame": 0,
+    "status": "Pending",
+    "last_war_score": null,
+    "last_war_actual_score": null,
+    "last_war_days": 4
   }
 }
