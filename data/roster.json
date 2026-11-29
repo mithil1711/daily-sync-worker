@@ -54,8 +54,8 @@
     "name": "Paper KEY",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T16:34:22+05:30",
-    "login_count": 2,
+    "last_seen": "2026-11-29T17:44:39+05:30",
+    "login_count": 3,
     "decks_today": 4,
     "decks_used": 16,
     "status": "Orange",
@@ -65,7 +65,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 17,
-    "last_login_counted_at": "2026-11-29T16:34:22+05:30"
+    "last_login_counted_at": "2026-11-29T17:44:39+05:30"
   },
   "#9P0VVQ9JR": {
     "name": "king karan",
@@ -173,8 +173,8 @@
     "name": "<c4>mithil",
     "role": "leader",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T17:10:46+05:30",
-    "login_count": 4,
+    "last_seen": "2026-11-29T17:35:11+05:30",
+    "login_count": 5,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Green",
@@ -184,7 +184,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 18,
-    "last_login_counted_at": "2026-11-29T17:10:46+05:30"
+    "last_login_counted_at": "2026-11-29T17:35:11+05:30"
   },
   "#Q22R0VV9L": {
     "name": "Bezalel10",
@@ -328,12 +328,12 @@
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-11-29T17:18:45+05:30",
     "login_count": 1,
-    "decks_today": 2,
-    "decks_used": 14,
+    "decks_today": 4,
+    "decks_used": 16,
     "status": "Green",
     "last_war_score": 2400,
     "decks_prev_days": 12,
-    "fame": 2300,
+    "fame": 2700,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 1,
@@ -581,8 +581,8 @@
     "name": "ITACHI",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T16:29:28+05:30",
-    "login_count": 3,
+    "last_seen": "2026-11-29T17:38:34+05:30",
+    "login_count": 4,
     "decks_today": 0,
     "decks_used": 10,
     "status": "Green",
@@ -592,7 +592,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 7,
-    "last_login_counted_at": "2026-11-29T16:29:28+05:30"
+    "last_login_counted_at": "2026-11-29T17:38:34+05:30"
   },
   "#200CQJ8V": {
     "name": "ash",
@@ -632,8 +632,8 @@
     "name": "midladdarmaniac",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-28T19:36:58+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-29T17:41:30+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 6,
     "status": "Green",
@@ -643,7 +643,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 2,
     "prev_day_logins": 1,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T17:41:30+05:30"
   },
   "#VLQCCPYPP": {
     "name": "Pappu",
@@ -717,8 +717,8 @@
     "name": "Sotica",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T17:03:01+05:30",
-    "login_count": 1,
+    "last_seen": "2026-11-29T17:35:14+05:30",
+    "login_count": 2,
     "decks_today": 0,
     "decks_used": 10,
     "status": "Orange",
@@ -728,7 +728,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 3,
-    "last_login_counted_at": "2026-11-29T16:58:38+05:30"
+    "last_login_counted_at": "2026-11-29T17:35:14+05:30"
   },
   "#VJYPYJ288": {
     "name": "DexTer15",
@@ -819,8 +819,8 @@
     "name": "sujal",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T17:10:04+05:30",
-    "login_count": 1,
+    "last_seen": "2026-11-29T17:33:53+05:30",
+    "login_count": 2,
     "decks_today": 4,
     "decks_used": 12,
     "status": "Orange",
@@ -830,6 +830,6 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 10,
-    "last_login_counted_at": "2026-11-29T15:23:25+05:30"
+    "last_login_counted_at": "2026-11-29T17:33:53+05:30"
   }
 }
