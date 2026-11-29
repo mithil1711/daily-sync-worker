@@ -705,20 +705,19 @@ def get_mid_war_kick_status(war_state):
                 "kick_count": 0,
                 "banner": f"🛡️ **Mid-War Kicks: PAUSED** — Rank **#1** (+{lead:,} lead ≥ {safe_lead:,} safe buffer)",
             }
-        kick_count = 4 if is_colosseum else 3
         label = "Colosseum" if is_colosseum else "Battle Day"
         return {
             "active": True,
-            "kick_count": kick_count,
-            "banner": f"🚨 **Mid-War Kicks: ACTIVE** — Rank **#1** (+{lead:,} lead < {safe_lead:,} {label} buffer) → **Kick top {kick_count}**",
+            "kick_count": 2,
+            "banner": f"🚨 **Mid-War Kicks: ACTIVE** — Rank **#1** (+{lead:,} lead < {safe_lead:,} {label} buffer) → **Kick 2**",
         }
 
     first_points = ranked[0].get("points", 0)
     deficit = first_points - our_points
     return {
         "active": True,
-        "kick_count": 4,
-        "banner": f"🚨 **Mid-War Kicks: ACTIVE** — Rank **#{our_rank}** (-{deficit:,} behind 1st) → **Kick top 4**",
+        "kick_count": 3,
+        "banner": f"🚨 **Mid-War Kicks: ACTIVE** — Rank **#{our_rank}** (-{deficit:,} behind 1st) → **Kick 3**",
     }
 
 
@@ -842,7 +841,10 @@ def post_daily_eod_report(war_day_num, roster, war_state, socials, is_live=False
                         f"**🎯 Suggested Mid-War Kicks (Top {len(ordered_kicks)}):**\n" + "\n".join(kick_lines)
                     )
 
-        legend = "*Sorted by: Decks Used ↑ → Logins ↓ → Current War Medals (`Now`, projected for late joiners) ↑ → Last War Medals (`Prev`) ↑*"
+        legend = (
+            "**⚔️ Skipped War Battles**\n"
+            "*Sorted by: Decks Used ↑ → Logins ↓ → Current War Medals (`Now`, projected for late joiners) ↑ → Last War Medals (`Prev`) ↑*"
+        )
         sections.append(legend)
 
         if logged_in_offenders:
@@ -863,9 +865,13 @@ def post_daily_eod_report(war_day_num, roster, war_state, socials, is_live=False
 
         desc = "\n\n".join(sections)
 
-    title_prefix = "⚡ Live Mid-Day" if is_live else "📊"
+    title = (
+        f"⚡ Live Mid-Day War Day {war_day_num} — War Report"
+        if is_live
+        else f"📊 War Day {war_day_num} — EOD Report"
+    )
     send_discord_embed(
-        title=f"{title_prefix} War Day {war_day_num} — Skipped War Battles",
+        title=title,
         description=desc,
         color=0x3498DB,
         ping=not is_live and not skip_mid_war_kicks and war_day_num < 4,
