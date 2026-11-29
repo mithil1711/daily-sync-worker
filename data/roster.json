@@ -173,8 +173,8 @@
     "name": "<c4>mithil",
     "role": "leader",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T16:10:05+05:30",
-    "login_count": 1,
+    "last_seen": "2026-11-29T16:26:53+05:30",
+    "login_count": 2,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Green",
@@ -184,7 +184,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 18,
-    "last_login_counted_at": "2026-11-29T16:10:05+05:30"
+    "last_login_counted_at": "2026-11-29T16:26:53+05:30"
   },
   "#Q22R0VV9L": {
     "name": "Bezalel10",
@@ -411,18 +411,18 @@
     "name": "LEO",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-28T09:51:11+05:30",
-    "login_count": 0,
-    "decks_today": 0,
-    "decks_used": 7,
+    "last_seen": "2026-11-29T16:20:22+05:30",
+    "login_count": 1,
+    "decks_today": 2,
+    "decks_used": 9,
     "status": "Green",
     "last_war_score": 2500,
     "decks_prev_days": 7,
-    "fame": 1400,
+    "fame": 1900,
     "boat_attacks": 0,
     "prev_day_decks": 3,
     "prev_day_logins": 2,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T16:20:22+05:30"
   },
   "#LQCGU8QLJ": {
     "name": "gxp",
@@ -581,8 +581,8 @@
     "name": "ITACHI",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T16:08:05+05:30",
-    "login_count": 2,
+    "last_seen": "2026-11-29T16:29:28+05:30",
+    "login_count": 3,
     "decks_today": 0,
     "decks_used": 10,
     "status": "Green",
@@ -592,7 +592,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 7,
-    "last_login_counted_at": "2026-11-29T16:08:05+05:30"
+    "last_login_counted_at": "2026-11-29T16:29:28+05:30"
   },
   "#200CQJ8V": {
     "name": "ash",
@@ -751,7 +751,7 @@
     "name": "khushal",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T16:12:58+05:30",
+    "last_seen": "2026-11-29T16:18:23+05:30",
     "login_count": 1,
     "decks_today": 0,
     "decks_used": 8,
@@ -785,14 +785,14 @@
     "name": "Omkar",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T16:13:22+05:30",
+    "last_seen": "2026-11-29T16:17:58+05:30",
     "login_count": 1,
-    "decks_today": 0,
-    "decks_used": 12,
+    "decks_today": 4,
+    "decks_used": 16,
     "status": "Orange",
     "last_war_score": 1600,
     "decks_prev_days": 12,
-    "fame": 1900,
+    "fame": 2500,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 3,
@@ -802,8 +802,8 @@
     "name": "devansh",
     "role": "member",
     "joined_at": "2026-11-26T00:15:20+05:30",
-    "last_seen": "2026-11-29T10:08:15+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-29T16:22:33+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Green",
@@ -813,6 +813,6 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T16:22:33+05:30"
   }
 }
