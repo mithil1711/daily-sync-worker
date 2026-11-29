@@ -224,8 +224,8 @@
     "name": "John Wick",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T08:46:59+05:30",
-    "login_count": 5,
+    "last_seen": "2026-11-29T13:02:38+05:30",
+    "login_count": 6,
     "decks_today": 4,
     "decks_used": 12,
     "status": "Green",
@@ -235,7 +235,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 6,
-    "last_login_counted_at": "2026-11-29T08:46:59+05:30"
+    "last_login_counted_at": "2026-11-29T13:02:38+05:30"
   },
   "#PRVRU8V8": {
     "name": "Power_house",
@@ -309,8 +309,8 @@
     "name": "Undead",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-28T23:14:52+05:30",
-    "login_count": 1,
+    "last_seen": "2026-11-29T13:13:34+05:30",
+    "login_count": 2,
     "decks_today": 2,
     "decks_used": 8,
     "status": "Green",
@@ -320,7 +320,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 3,
     "prev_day_logins": 3,
-    "last_login_counted_at": "2026-11-28T23:14:52+05:30"
+    "last_login_counted_at": "2026-11-29T13:13:34+05:30"
   },
   "#CV8LQY20G": {
     "name": "DAHIWADA",
@@ -581,8 +581,8 @@
     "name": "Abhijeet",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T11:20:40+05:30",
-    "login_count": 3,
+    "last_seen": "2026-11-29T13:12:52+05:30",
+    "login_count": 4,
     "decks_today": 4,
     "decks_used": 12,
     "status": "Orange",
@@ -592,7 +592,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
-    "last_login_counted_at": "2026-11-29T11:20:40+05:30"
+    "last_login_counted_at": "2026-11-29T13:12:52+05:30"
   },
   "#20UGJC2Y9P": {
     "name": "Arpudham",
