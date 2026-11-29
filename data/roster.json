@@ -54,8 +54,8 @@
     "name": "Paper KEY",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T18:10:47+05:30",
-    "login_count": 4,
+    "last_seen": "2026-11-29T18:50:21+05:30",
+    "login_count": 5,
     "decks_today": 4,
     "decks_used": 16,
     "status": "Orange",
@@ -65,7 +65,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 17,
-    "last_login_counted_at": "2026-11-29T18:10:47+05:30"
+    "last_login_counted_at": "2026-11-29T18:50:21+05:30"
   },
   "#9P0VVQ9JR": {
     "name": "king karan",
@@ -445,8 +445,8 @@
     "name": "ALPHA",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T13:49:25+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-29T18:54:17+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Green",
@@ -456,7 +456,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 3,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T18:54:17+05:30"
   },
   "#QQUCLPGRC": {
     "name": "StealthBlack",
@@ -547,8 +547,8 @@
     "name": "Abhijeet",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T16:56:58+05:30",
-    "login_count": 2,
+    "last_seen": "2026-11-29T18:49:38+05:30",
+    "login_count": 3,
     "decks_today": 4,
     "decks_used": 16,
     "status": "Orange",
@@ -558,7 +558,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
-    "last_login_counted_at": "2026-11-29T16:56:58+05:30"
+    "last_login_counted_at": "2026-11-29T18:49:38+05:30"
   },
   "#20UGJC2Y9P": {
     "name": "Arpudham",
@@ -581,8 +581,8 @@
     "name": "ITACHI",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T17:38:34+05:30",
-    "login_count": 4,
+    "last_seen": "2026-11-29T18:50:23+05:30",
+    "login_count": 5,
     "decks_today": 0,
     "decks_used": 10,
     "status": "Green",
@@ -592,7 +592,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 7,
-    "last_login_counted_at": "2026-11-29T17:38:34+05:30"
+    "last_login_counted_at": "2026-11-29T18:50:23+05:30"
   },
   "#200CQJ8V": {
     "name": "ash",
@@ -802,7 +802,7 @@
     "name": "devansh",
     "role": "member",
     "joined_at": "2026-11-26T00:15:20+05:30",
-    "last_seen": "2026-11-29T18:42:53+05:30",
+    "last_seen": "2026-11-29T18:53:14+05:30",
     "login_count": 3,
     "decks_today": 1,
     "decks_used": 13,
