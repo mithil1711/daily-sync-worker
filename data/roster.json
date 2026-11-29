@@ -56,12 +56,12 @@
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-11-29T16:34:22+05:30",
     "login_count": 2,
-    "decks_today": 0,
-    "decks_used": 12,
+    "decks_today": 4,
+    "decks_used": 16,
     "status": "Orange",
     "last_war_score": 900,
     "decks_prev_days": 12,
-    "fame": 1450,
+    "fame": 2150,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 17,
@@ -88,8 +88,8 @@
     "name": "ROHIT",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-28T16:12:13+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-29T16:46:32+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 10,
     "status": "Green",
@@ -99,7 +99,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T16:46:32+05:30"
   },
   "#28VCP8GLJ": {
     "name": "mystical mystry",
@@ -173,8 +173,8 @@
     "name": "<c4>mithil",
     "role": "leader",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T16:26:53+05:30",
-    "login_count": 2,
+    "last_seen": "2026-11-29T16:50:08+05:30",
+    "login_count": 3,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Green",
@@ -184,7 +184,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 18,
-    "last_login_counted_at": "2026-11-29T16:26:53+05:30"
+    "last_login_counted_at": "2026-11-29T16:50:08+05:30"
   },
   "#Q22R0VV9L": {
     "name": "Bezalel10",
@@ -309,8 +309,8 @@
     "name": "Undead",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T13:24:10+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-29T16:51:02+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 9,
     "status": "Green",
@@ -320,7 +320,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 3,
     "prev_day_logins": 3,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T16:51:02+05:30"
   },
   "#CV8LQY20G": {
     "name": "DAHIWADA",
@@ -530,8 +530,8 @@
     "name": "mr bean",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T16:02:37+05:30",
-    "login_count": 1,
+    "last_seen": "2026-11-29T16:56:29+05:30",
+    "login_count": 2,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Green",
@@ -541,14 +541,14 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 14,
-    "last_login_counted_at": "2026-11-29T16:02:37+05:30"
+    "last_login_counted_at": "2026-11-29T16:56:29+05:30"
   },
   "#GP8JUG": {
     "name": "Abhijeet",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T15:56:55+05:30",
-    "login_count": 1,
+    "last_seen": "2026-11-29T16:56:58+05:30",
+    "login_count": 2,
     "decks_today": 3,
     "decks_used": 15,
     "status": "Orange",
@@ -558,7 +558,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
-    "last_login_counted_at": "2026-11-29T15:56:55+05:30"
+    "last_login_counted_at": "2026-11-29T16:56:58+05:30"
   },
   "#20UGJC2Y9P": {
     "name": "Arpudham",
@@ -717,8 +717,8 @@
     "name": "Sotica",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T12:39:19+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-29T16:58:38+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 10,
     "status": "Orange",
@@ -728,7 +728,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 3,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T16:58:38+05:30"
   },
   "#VJYPYJ288": {
     "name": "DexTer15",
@@ -751,8 +751,8 @@
     "name": "khushal",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T16:18:23+05:30",
-    "login_count": 1,
+    "last_seen": "2026-11-29T16:51:39+05:30",
+    "login_count": 2,
     "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
@@ -762,7 +762,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": "2026-11-29T16:12:58+05:30"
+    "last_login_counted_at": "2026-11-29T16:51:39+05:30"
   },
   "#V8CPJJV8C": {
     "name": "Wavyroast",
