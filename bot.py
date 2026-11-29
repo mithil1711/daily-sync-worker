@@ -1330,6 +1330,19 @@ def main():
                 and prev_period_type == "warDay"
             )
             if not early_finished_this_war:
+                if prev_period_type == "warDay":
+                    for plog in race_resp.get("periodLogs") or []:
+                        if plog.get("periodIndex") == prev_period_idx and plog.get("items"):
+                            war_state["daily_standings"] = [
+                                {
+                                    "tag": item["clan"]["tag"],
+                                    "points": item.get("pointsEarned", 0),
+                                }
+                                for item in plog["items"]
+                                if item.get("clan", {}).get("tag")
+                            ]
+                            break
+
                 is_day3_early_finish_now = (
                     curr_period_type == "warDay"
                     and curr_war_day_num == 4
