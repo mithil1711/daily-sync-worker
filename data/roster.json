@@ -71,8 +71,8 @@
     "name": "king karan",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T19:21:48+05:30",
-    "login_count": 2,
+    "last_seen": "2026-11-29T21:26:18+05:30",
+    "login_count": 3,
     "decks_today": 4,
     "decks_used": 16,
     "status": "Orange",
@@ -82,24 +82,24 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": "2026-11-29T19:21:48+05:30"
+    "last_login_counted_at": "2026-11-29T21:26:18+05:30"
   },
   "#8GCYJUVV9": {
     "name": "ROHIT",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T16:46:32+05:30",
-    "login_count": 1,
-    "decks_today": 0,
-    "decks_used": 10,
+    "last_seen": "2026-11-29T21:25:23+05:30",
+    "login_count": 2,
+    "decks_today": 1,
+    "decks_used": 11,
     "status": "Green",
     "last_war_score": 2600,
     "decks_prev_days": 10,
-    "fame": 2000,
+    "fame": 2200,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
-    "last_login_counted_at": "2026-11-29T16:46:32+05:30"
+    "last_login_counted_at": "2026-11-29T21:25:23+05:30"
   },
   "#28VCP8GLJ": {
     "name": "mystical mystry",
@@ -173,8 +173,8 @@
     "name": "<c4>mithil",
     "role": "leader",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T20:59:06+05:30",
-    "login_count": 10,
+    "last_seen": "2026-11-29T21:26:36+05:30",
+    "login_count": 11,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Green",
@@ -184,7 +184,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 18,
-    "last_login_counted_at": "2026-11-29T20:59:06+05:30"
+    "last_login_counted_at": "2026-11-29T21:26:36+05:30"
   },
   "#Q22R0VV9L": {
     "name": "Bezalel10",
@@ -700,8 +700,8 @@
     "name": "scarlet",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-27T22:49:33+05:30",
-    "login_count": 0,
+    "last_seen": "2026-11-29T21:30:40+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 4,
     "status": "Green",
@@ -711,7 +711,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 0,
     "prev_day_logins": 0,
-    "last_login_counted_at": null
+    "last_login_counted_at": "2026-11-29T21:30:40+05:30"
   },
   "#CRPUL809L": {
     "name": "Sotica",
