@@ -71,18 +71,18 @@
     "name": "king karan",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T08:15:57+05:30",
-    "login_count": 6,
-    "decks_today": 1,
-    "decks_used": 9,
+    "last_seen": "2026-11-29T08:35:22+05:30",
+    "login_count": 7,
+    "decks_today": 2,
+    "decks_used": 10,
     "status": "Orange",
     "last_war_score": 1700,
     "decks_prev_days": 8,
-    "fame": 1400,
+    "fame": 1500,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": "2026-11-29T08:15:57+05:30"
+    "last_login_counted_at": "2026-11-29T08:35:22+05:30"
   },
   "#8GCYJUVV9": {
     "name": "ROHIT",
@@ -564,8 +564,8 @@
     "name": "mr bean",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T08:24:09+05:30",
-    "login_count": 4,
+    "last_seen": "2026-11-29T08:45:05+05:30",
+    "login_count": 5,
     "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
@@ -575,7 +575,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 14,
-    "last_login_counted_at": "2026-11-29T08:24:09+05:30"
+    "last_login_counted_at": "2026-11-29T08:45:05+05:30"
   },
   "#GP8JUG": {
     "name": "Abhijeet",
