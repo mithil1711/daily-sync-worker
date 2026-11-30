@@ -580,7 +580,7 @@ def vet_new_joiner(member, war_start, war_end, target_season, target_section, wa
     battles = api_get(f"/players/{encode_tag(tag)}/battlelog")
     if battles is None:
         return "Pending", None, True
-    
+
     badge, in_social = get_social_badge(tag, load_json(SOCIALS_FILE, {}))
     social_note = get_social_vetting_note(in_social)
 
@@ -595,26 +595,54 @@ def vet_new_joiner(member, war_start, war_end, target_season, target_section, wa
     warning_lines.extend(spy_alerts)
     warning_block = ("\n".join(warning_lines) + "\n\n") if warning_lines else ""
 
-    war_window_clans = set()
+    war_window_clans = []
+    clan_names = {}
+    oldest_bt = None
+    unclanned_window_battles = 0
+
     for b in battles:
         bt = parse_cr_time(b.get("battleTime"))
-        if bt and war_start <= bt < war_end:
-            clan_info = b.get("team", [{}])[0].get("clan")
-            if clan_info and clan_info.get("tag"):
-                war_window_clans.add(clan_info["tag"])
+        if bt:
+            if oldest_bt is None or bt < oldest_bt:
+                oldest_bt = bt
+            if war_start <= bt < war_end:
+                clan_info = b.get("team", [{}])[0].get("clan")
+                if clan_info and clan_info.get("tag"):
+                    c_tag = clan_info["tag"]
+                    if c_tag not in war_window_clans:
+                        war_window_clans.append(c_tag)
+                    if clan_info.get("name"):
+                        clan_names[c_tag] = clan_info["name"]
+                else:
+                    unclanned_window_battles += 1
 
     if not war_window_clans:
-        footer_note = (
-            "*(Check RoyaleAPI before accepting.)*"
+        action_suffix = (
+            "before accepting."
             if is_applicant
-            else f"*(If you keep them, run `/score tag:{tag} medals:<score>` in Discord.)*"
+            else f"& run `/score tag:{tag} medals:<score>`."
         )
+        full_window_covered = oldest_bt is not None and oldest_bt <= war_start
+
+        if unclanned_window_battles > 0 and full_window_covered:
+            status_line = "**Status:** Not part of any clan during last war window."
+            check_line = f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})** for **latest moving avg** {action_suffix}"
+        else:
+            status_line = (
+                "**Status:** Partial battlelog (unclanned in recent battles; earlier war battles may be truncated)."
+                if unclanned_window_battles > 0
+                else "**Status:** No battles found in last war window."
+            )
+            check_line = (
+                f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})** for **exact last week war medals** "
+                f"(or **latest moving avg** if not in a clan that week) {action_suffix}"
+            )
+
         desc = (
             f"{warning_block}"
             f"**Player:** {name} {badge} (`{tag}`)\n"
-            f"**Status:** No clan battles found in last war window.\n"
-            f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})**\n"
-            f"{footer_note}"
+            f"{status_line}\n"
+            f"{check_line}"
             f"{social_note}"
         )
         spy_prefix = "🚨 SPY | " if spy_alerts else ""
@@ -631,6 +659,9 @@ def vet_new_joiner(member, war_start, war_end, target_season, target_section, wa
     clan_notes = []
 
     for c_tag in war_window_clans:
+        c_name = clan_names.get(c_tag, "")
+        c_label = f"{c_name} (`{c_tag}`)" if c_name else f"`{c_tag}`"
+
         rlog = api_get(f"/clans/{encode_tag(c_tag)}/riverracelog?limit=3")
         if rlog is None:
             # Transient API failure on previous clan's war log: defer and retry instead of grading at 0
@@ -643,31 +674,48 @@ def vet_new_joiner(member, war_start, war_end, target_season, target_section, wa
                 break
 
         if not matched_war:
-            clan_notes.append(f"`{c_tag}` (did not participate in war)")
+            clan_notes.append(f"{c_label} (did not participate in war)")
             continue
 
         found_in_standing = False
         for standing in matched_war.get("standings", []):
             if standing["clan"]["tag"] == c_tag:
+                s_name = standing["clan"].get("name") or c_name
+                s_label = f"{s_name} (`{c_tag}`)" if s_name else f"`{c_tag}`"
                 for p in standing["clan"].get("participants", []):
                     if p["tag"] == tag:
                         total_fame += p.get("fame", 0)
                         total_decks += p.get("decksUsed", 0)
-                        clan_notes.append(f"{standing['clan']['name']} (`{c_tag}`): {p.get('fame', 0)} medals ({p.get('decksUsed', 0)} decks)")
+                        clan_notes.append(f"{s_label}: {p.get('fame', 0)} medals ({p.get('decksUsed', 0)} decks)")
                         found_in_standing = True
                         break
-        if not found_in_standing:
-            clan_notes.append(f"`{c_tag}`: 0 medals (left mid-war or 0 attacks)")
+                if not found_in_standing:
+                    clan_notes.append(f"{s_label}: 0 medals (left mid-war or 0 attacks)")
+                break
+        else:
+            clan_notes.append(f"{c_label}: 0 medals (left mid-war or 0 attacks)")
 
     status, verdict, color = classify_score(total_fame)
     if spy_alerts:
         color = 0xE74C3C
+
+    truncation_note = ""
+    if status != "Green" and oldest_bt and oldest_bt > war_start:
+        action_hint = "before deciding" if is_applicant else "before kicking"
+        score_hint = "" if is_applicant else " & run `/score`"
+        truncation_note = (
+            f"\n\n⚠️ **Partial Battlelog** (reaches back to {fmt_ist_date(oldest_bt)} — earlier clan(s) may be missing):\n"
+            f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})** {action_hint}:\n"
+            f"• **An unlisted clan is shown?** Add its score to the total above (≤16 decks){score_hint}.\n"
+            f"• **Only a clan listed above is shown?** Earlier clan is untracked — check **latest moving avg**{score_hint}."
+        )
 
     desc = (
         f"{warning_block}"
         f"**Player:** {name} {badge} (`{tag}`) | **Verdict:** {verdict}\n"
         f"**Last War Cumulative Score:** **{total_fame} medals** ({total_decks} decks)\n"
         f"**Clans Checked:**\n• " + "\n• ".join(clan_notes)
+        + f"{truncation_note}"
         + f"{social_note}"
     )
     spy_prefix = "🚨 SPY | " if spy_alerts else ""
@@ -964,6 +1012,9 @@ def _grade_and_post_eow(roster, socials, participants, war_end, total_war_days=4
         roster[tag]["last_war_score"] = e["normalized_4d"]
         roster[tag]["last_war_actual_score"] = e["actual"]
         roster[tag]["last_war_days"] = total_war_days
+        roster[tag].pop("needs_vetting", None)
+        roster[tag].pop("vetting_queued_at", None)
+        roster[tag].pop("vetting_delay_alerted", None)
 
         if role == "leader":
             roster[tag]["status"] = "Green"
@@ -1064,7 +1115,10 @@ def post_end_of_war_verdict(roster, socials, now_ist, deck_snapshot=None):
 
 def post_early_end_of_war_verdict(roster, socials, race_resp, clan_finish_time, deck_snapshot=None):
     participants = {
-        p["tag"]: p
+        p["tag"]: {
+            **p,
+            "decksUsed": max(0, p.get("decksUsed", 0) - p.get("decksUsedToday", 0)),
+        }
         for p in race_resp.get("clan", {}).get("participants", [])
     }
     return _grade_and_post_eow(
@@ -1252,7 +1306,7 @@ def handle_vet_applicant(player_tag):
 
     # Reuse the exact same vetting logic (does not modify roster.json)
     _, _, retry_needed = vet_new_joiner(
-        {"tag": player["tag"], "name": f"[Applicant] {player['name']}"},
+        {"tag": player["tag"], "name": player["name"]},
         war_start,
         war_end,
         target_season,
@@ -1267,6 +1321,23 @@ def handle_vet_applicant(player_tag):
             color=0xE67E22,
             ping=False,
         )
+
+def did_finish_by_day3(race_resp, curr_period_idx):
+    """Return True if our clan crossed 10,000 Movement Points on or before Battle Day 3."""
+    if curr_period_idx is None:
+        return False
+    day3_period_idx = curr_period_idx - 1
+    for plog in race_resp.get("periodLogs") or []:
+        if plog.get("periodIndex") == day3_period_idx:
+            for item in plog.get("items") or []:
+                if (item.get("clan") or {}).get("tag") == CLAN_TAG:
+                    end_points = item.get("progressEndOfDay")
+                    if end_points is not None:
+                        return end_points >= 10000
+                    break
+            break
+    # Fallback if periodLogs lacks progressEndOfDay: finished boats earn 0 periodPoints on Day 4
+    return race_resp.get("clan", {}).get("periodPoints", 0) == 0
 
 
 # ==========================================
@@ -1367,6 +1438,7 @@ def main():
                     curr_period_type == "warDay"
                     and curr_war_day_num == 4
                     and clan_finish_time is not None
+                    and did_finish_by_day3(race_resp, curr_period_idx)
                 )
                 post_daily_eod_report(
                     war_day_num,
@@ -1487,6 +1559,7 @@ def main():
         curr_period_type == "warDay"
         and curr_war_day_num == 4
         and clan_finish_time is not None
+        and did_finish_by_day3(race_resp, curr_period_idx)
         and curr_section_idx is not None
         and war_state.get("early_eow_section") != curr_section_idx
     ):
@@ -1664,8 +1737,8 @@ def main():
                         title=f"🔎 Pending Player Rejoined: {m['name']}",
                         description=(
                             f"**Player:** {m['name']} ({format_role(m['role'])}) {badge} (`{tag}`)\n"
-                            f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})**\n"
-                            f"*(Still unvetted — run `/score tag:{tag} medals:<score>` in Discord.)*"
+                            f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})** for **exact last week war medals** "
+                            f"(or **latest moving avg** if not in a clan that week) & run `/score tag:{tag} medals:<score>`."
                             f"{social_note}"
                         ),
                         color=0x95A5A6,
@@ -1787,4 +1860,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main()  
