@@ -173,7 +173,7 @@
     "name": "<c4>mithil",
     "role": "leader",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-30T14:00:16+05:30",
+    "last_seen": "2026-11-30T14:10:32+05:30",
     "login_count": 25,
     "decks_today": 4,
     "decks_used": 16,
@@ -581,8 +581,8 @@
     "name": "ITACHI",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-30T03:20:17+05:30",
-    "login_count": 6,
+    "last_seen": "2026-11-30T14:12:26+05:30",
+    "login_count": 7,
     "decks_today": 0,
     "decks_used": 10,
     "status": "Green",
@@ -592,7 +592,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 7,
-    "last_login_counted_at": "2026-11-30T03:20:17+05:30"
+    "last_login_counted_at": "2026-11-30T14:12:26+05:30"
   },
   "#200CQJ8V": {
     "name": "ash",
@@ -649,8 +649,8 @@
     "name": "Pappu",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-30T11:59:17+05:30",
-    "login_count": 3,
+    "last_seen": "2026-11-30T14:06:16+05:30",
+    "login_count": 4,
     "decks_today": 4,
     "decks_used": 16,
     "status": "Green",
@@ -660,7 +660,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 6,
-    "last_login_counted_at": "2026-11-30T11:59:17+05:30"
+    "last_login_counted_at": "2026-11-30T14:06:16+05:30"
   },
   "#VC9VQUGY0": {
     "name": "Asta",
@@ -802,8 +802,8 @@
     "name": "sujal",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-30T13:08:12+05:30",
-    "login_count": 8,
+    "last_seen": "2026-11-30T14:15:21+05:30",
+    "login_count": 9,
     "decks_today": 4,
     "decks_used": 12,
     "status": "Orange",
@@ -813,7 +813,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 10,
-    "last_login_counted_at": "2026-11-30T13:08:12+05:30"
+    "last_login_counted_at": "2026-11-30T14:15:21+05:30"
   },
   "#UUCJC0UCR": {
     "name": "Aman raj",
