@@ -1,1 +1,23 @@
-{}
+{
+  "#PYQ0YV2C": {
+    "name": "LUCARIO",
+    "role": "elder",
+    "joined_at": "2026-11-25T18:08:10+05:30",
+    "last_seen": "2026-11-29T18:09:36+05:30",
+    "login_count": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "status": "Red",
+    "last_war_score": 100,
+    "decks_prev_days": 0,
+    "fame": 0,
+    "boat_attacks": 0,
+    "prev_day_decks": 1,
+    "prev_day_logins": 1,
+    "last_login_counted_at": null,
+    "last_war_actual_score": 100,
+    "last_war_days": 4,
+    "training_decks": 0,
+    "left_at": "2026-11-30T15:45:20+05:30"
+  }
+}
