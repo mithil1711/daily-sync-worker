@@ -173,8 +173,8 @@
     "name": "<c4>mithil",
     "role": "leader",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-30T14:10:32+05:30",
-    "login_count": 25,
+    "last_seen": "2026-11-30T14:23:15+05:30",
+    "login_count": 26,
     "decks_today": 4,
     "decks_used": 16,
     "status": "Green",
@@ -184,7 +184,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 18,
-    "last_login_counted_at": "2026-11-30T14:00:16+05:30"
+    "last_login_counted_at": "2026-11-30T14:23:15+05:30"
   },
   "#Q22R0VV9L": {
     "name": "Bezalel10",
@@ -530,8 +530,8 @@
     "name": "mr bean",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-30T10:42:06+05:30",
-    "login_count": 6,
+    "last_seen": "2026-11-30T14:25:46+05:30",
+    "login_count": 7,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Green",
@@ -541,7 +541,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 14,
-    "last_login_counted_at": "2026-11-30T10:42:06+05:30"
+    "last_login_counted_at": "2026-11-30T14:25:46+05:30"
   },
   "#GP8JUG": {
     "name": "Abhijeet",
@@ -581,7 +581,7 @@
     "name": "ITACHI",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-30T14:12:26+05:30",
+    "last_seen": "2026-11-30T14:20:51+05:30",
     "login_count": 7,
     "decks_today": 0,
     "decks_used": 10,
@@ -666,8 +666,8 @@
     "name": "Asta",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-30T12:31:31+05:30",
-    "login_count": 9,
+    "last_seen": "2026-11-30T14:26:40+05:30",
+    "login_count": 10,
     "decks_today": 4,
     "decks_used": 16,
     "status": "Green",
@@ -677,7 +677,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": "2026-11-30T12:31:31+05:30"
+    "last_login_counted_at": "2026-11-30T14:26:40+05:30"
   },
   "#2UQR8LV9Y": {
     "name": "raz",
@@ -819,9 +819,9 @@
     "name": "Aman raj",
     "role": "member",
     "joined_at": "2026-11-29T19:45:22+05:30",
-    "last_seen": "2026-11-30T13:51:12+05:30",
-    "login_count": 2,
-    "last_login_counted_at": "2026-11-30T13:51:12+05:30",
+    "last_seen": "2026-11-30T14:19:03+05:30",
+    "login_count": 3,
+    "last_login_counted_at": "2026-11-30T14:19:03+05:30",
     "decks_prev_days": 0,
     "decks_today": 0,
     "decks_used": 0,
