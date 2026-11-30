@@ -232,6 +232,14 @@ def get_social_badge(tag, socials):
     mapping = {"Discord": "[DC]", "Instagram": "[IG]", "Both": "[DC+IG]", "None": "[None]"}
     return mapping.get(status, "[None]"), status != "None"
 
+def get_social_vetting_note(in_social):
+    if not in_social:
+        return ""
+    return (
+        f"\n\n**💬 Social Member: Check whether they will be able to collect min {SAFE_THRESHOLD} medals "
+        f"and approve if they agree irrespective of their status, and adjust their score if needed using `/score`.**"
+    )
+
 
 def get_social_priority(tag, socials):
     """Return (score_bonus, protection_tier): None=(0,0), IG=(50,1), DC=(100,2), Both=(100,3)."""
@@ -572,6 +580,9 @@ def vet_new_joiner(member, war_start, war_end, target_season, target_section, wa
     battles = api_get(f"/players/{encode_tag(tag)}/battlelog")
     if battles is None:
         return "Pending", None, True
+    
+    badge, in_social = get_social_badge(tag, load_json(SOCIALS_FILE, {}))
+    social_note = get_social_vetting_note(in_social)
 
     # Zero-extra-API-call safety checks: Today's Deck Check + Opponent Spy Check
     warning_lines = []
@@ -600,10 +611,11 @@ def vet_new_joiner(member, war_start, war_end, target_season, target_section, wa
         )
         desc = (
             f"{warning_block}"
-            f"**Player:** {name} (`{tag}`)\n"
+            f"**Player:** {name} {badge} (`{tag}`)\n"
             f"**Status:** No clan battles found in last war window.\n"
             f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})**\n"
             f"{footer_note}"
+            f"{social_note}"
         )
         spy_prefix = "🚨 SPY | " if spy_alerts else ""
         send_discord_embed(
@@ -653,9 +665,10 @@ def vet_new_joiner(member, war_start, war_end, target_season, target_section, wa
 
     desc = (
         f"{warning_block}"
-        f"**Player:** {name} (`{tag}`) | **Verdict:** {verdict}\n"
+        f"**Player:** {name} {badge} (`{tag}`) | **Verdict:** {verdict}\n"
         f"**Last War Cumulative Score:** **{total_fame} medals** ({total_decks} decks)\n"
         f"**Clans Checked:**\n• " + "\n• ".join(clan_notes)
+        + f"{social_note}"
     )
     spy_prefix = "🚨 SPY | " if spy_alerts else ""
     send_discord_embed(
@@ -1098,9 +1111,10 @@ def handle_manual_score(player_tag, score):
     save_json(ROSTER_FILE, roster)
 
     name = roster[tag]["name"]
+    badge = get_social_badge(tag, socials)[0]
     send_discord_embed(
         title=f"📝 Manual Score Recorded: {name} — {verdict}",
-        description=f"**Player:** {name} (`{tag}`)\n**Recorded Score:** **{score} medals**\n**Assigned Category:** {verdict}",
+        description=f"**Player:** {name} {badge} (`{tag}`)\n**Recorded Score:** **{score} medals**\n**Assigned Category:** {verdict}",
         color=color,
     )
 
@@ -1544,11 +1558,12 @@ def main():
         if not roster[tag].get("vetting_delay_alerted"):
             queued_dt = parse_cr_time(roster[tag].get("vetting_queued_at"))
             if queued_dt and (now_ist - queued_dt) >= timedelta(hours=1):
+                badge = get_social_badge(tag, socials)[0]
                 rapi_url = f"https://royaleapi.com/player/{tag.replace('#', '')}"
                 send_discord_embed(
                     title=f"⏳ Auto-Vetting Delayed: {member['name']}",
                     description=(
-                        f"**Player:** {member['name']} (`{tag}`)\n"
+                        f"**Player:** {member['name']} {badge} (`{tag}`)\n"
                         f"Auto-vetting has been delayed over 1 hour due to Supercell API / pending EOW. The bot will keep retrying automatically.\n"
                         f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})** or run `/score tag:{tag} medals:<score>` manually."
                     ),
@@ -1622,7 +1637,8 @@ def main():
 
                 restored_status = restored.get("status")
                 if restored_status == "Red":
-                    badge = get_social_badge(tag, socials)[0]
+                    badge, in_social = get_social_badge(tag, socials)
+                    social_note = get_social_vetting_note(in_social)
                     left_dt = parse_cr_time(prev_left_at)
                     left_str = fmt_ist_date(left_dt) if left_dt else "Recently"
                     prev_score = restored.get("last_war_score")
@@ -1634,13 +1650,15 @@ def main():
                             f"**Previous War Score:** {score_str}\n"
                             f"**Left Clan:** {left_str}\n"
                             f"*(Restored as `Red` from 7-day archive.)*"
+                            f"{social_note}"
                         ),
                         color=0xE74C3C,
                     )
                 if restored.get("needs_vetting"):
                     try_vet_member(tag, m)
                 elif restored_status == "Pending":
-                    badge = get_social_badge(tag, socials)[0]
+                    badge, in_social = get_social_badge(tag, socials)
+                    social_note = get_social_vetting_note(in_social)
                     rapi_url = f"https://royaleapi.com/player/{tag.replace('#', '')}"
                     send_discord_embed(
                         title=f"🔎 Pending Player Rejoined: {m['name']}",
@@ -1648,6 +1666,7 @@ def main():
                             f"**Player:** {m['name']} ({format_role(m['role'])}) {badge} (`{tag}`)\n"
                             f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})**\n"
                             f"*(Still unvetted — run `/score tag:{tag} medals:<score>` in Discord.)*"
+                            f"{social_note}"
                         ),
                         color=0x95A5A6,
                         url=rapi_url,
