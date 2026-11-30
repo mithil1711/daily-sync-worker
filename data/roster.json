@@ -156,8 +156,8 @@
     "name": "SCALIBER_guy",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-30T00:44:43+05:30",
-    "login_count": 5,
+    "last_seen": "2026-11-30T09:30:23+05:30",
+    "login_count": 6,
     "decks_today": 4,
     "decks_used": 16,
     "status": "Green",
@@ -167,14 +167,14 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 15,
-    "last_login_counted_at": "2026-11-30T00:44:43+05:30"
+    "last_login_counted_at": "2026-11-30T09:30:23+05:30"
   },
   "#9UUJVUR0R": {
     "name": "<c4>mithil",
     "role": "leader",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-30T08:21:09+05:30",
-    "login_count": 16,
+    "last_seen": "2026-11-30T09:28:10+05:30",
+    "login_count": 17,
     "decks_today": 0,
     "decks_used": 12,
     "status": "Green",
@@ -184,7 +184,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 18,
-    "last_login_counted_at": "2026-11-30T08:21:09+05:30"
+    "last_login_counted_at": "2026-11-30T09:28:10+05:30"
   },
   "#Q22R0VV9L": {
     "name": "Bezalel10",
@@ -428,7 +428,7 @@
     "name": "gxp",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-30T09:15:15+05:30",
+    "last_seen": "2026-11-30T09:21:15+05:30",
     "login_count": 2,
     "decks_today": 4,
     "decks_used": 16,
@@ -683,8 +683,8 @@
     "name": "raz",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-30T08:20:19+05:30",
-    "login_count": 2,
+    "last_seen": "2026-11-30T09:22:27+05:30",
+    "login_count": 3,
     "decks_today": 4,
     "decks_used": 15,
     "status": "Green",
@@ -694,7 +694,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 3,
     "prev_day_logins": 1,
-    "last_login_counted_at": "2026-11-30T08:20:19+05:30"
+    "last_login_counted_at": "2026-11-30T09:22:27+05:30"
   },
   "#CRPUL809L": {
     "name": "Sotica",
@@ -734,8 +734,8 @@
     "name": "khushal",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-30T04:15:36+05:30",
-    "login_count": 8,
+    "last_seen": "2026-11-30T09:19:24+05:30",
+    "login_count": 9,
     "decks_today": 4,
     "decks_used": 12,
     "status": "Green",
@@ -745,7 +745,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": "2026-11-30T04:15:36+05:30"
+    "last_login_counted_at": "2026-11-30T09:19:24+05:30"
   },
   "#V8CPJJV8C": {
     "name": "Wavyroast",
