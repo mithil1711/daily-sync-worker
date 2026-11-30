@@ -71,8 +71,8 @@
     "name": "king karan",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T22:53:12+05:30",
-    "login_count": 4,
+    "last_seen": "2026-11-30T05:43:29+05:30",
+    "login_count": 5,
     "decks_today": 4,
     "decks_used": 16,
     "status": "Orange",
@@ -82,7 +82,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": "2026-11-29T22:53:12+05:30"
+    "last_login_counted_at": "2026-11-30T05:43:29+05:30"
   },
   "#8GCYJUVV9": {
     "name": "ROHIT",
@@ -445,18 +445,18 @@
     "name": "ALPHA",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T18:54:17+05:30",
-    "login_count": 1,
-    "decks_today": 0,
-    "decks_used": 12,
+    "last_seen": "2026-11-30T05:36:18+05:30",
+    "login_count": 2,
+    "decks_today": 2,
+    "decks_used": 14,
     "status": "Green",
     "last_war_score": 3000,
     "decks_prev_days": 12,
-    "fame": 1850,
+    "fame": 2050,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 3,
-    "last_login_counted_at": "2026-11-29T18:54:17+05:30"
+    "last_login_counted_at": "2026-11-30T05:36:18+05:30"
   },
   "#QQUCLPGRC": {
     "name": "StealthBlack",
