@@ -685,12 +685,12 @@
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-11-30T08:20:19+05:30",
     "login_count": 2,
-    "decks_today": 2,
-    "decks_used": 13,
+    "decks_today": 4,
+    "decks_used": 15,
     "status": "Green",
     "last_war_score": 2500,
     "decks_prev_days": 11,
-    "fame": 1900,
+    "fame": 2200,
     "boat_attacks": 0,
     "prev_day_decks": 3,
     "prev_day_logins": 1,
@@ -700,8 +700,8 @@
     "name": "Sotica",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T20:12:52+05:30",
-    "login_count": 5,
+    "last_seen": "2026-11-30T08:37:37+05:30",
+    "login_count": 6,
     "decks_today": 0,
     "decks_used": 10,
     "status": "Orange",
@@ -711,7 +711,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 3,
-    "last_login_counted_at": "2026-11-29T20:12:52+05:30"
+    "last_login_counted_at": "2026-11-30T08:37:37+05:30"
   },
   "#VJYPYJ288": {
     "name": "DexTer15",
@@ -802,8 +802,8 @@
     "name": "sujal",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-11-29T19:18:01+05:30",
-    "login_count": 4,
+    "last_seen": "2026-11-30T08:38:24+05:30",
+    "login_count": 5,
     "decks_today": 4,
     "decks_used": 12,
     "status": "Orange",
@@ -813,7 +813,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 10,
-    "last_login_counted_at": "2026-11-29T19:10:53+05:30"
+    "last_login_counted_at": "2026-11-30T08:38:24+05:30"
   },
   "#UUCJC0UCR": {
     "name": "Aman raj",
