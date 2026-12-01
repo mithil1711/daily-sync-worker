@@ -601,10 +601,10 @@
   },
   "#VC22U2Y8C": {
     "name": "mr bean",
-    "role": "elder",
+    "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-12-01T23:35:48+05:30",
-    "login_count": 6,
+    "last_seen": "2026-12-02T02:25:53+05:30",
+    "login_count": 7,
     "decks_today": 0,
     "decks_used": 0,
     "status": "Green",
@@ -614,7 +614,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 14,
-    "last_login_counted_at": "2026-12-01T23:35:48+05:30",
+    "last_login_counted_at": "2026-12-02T02:25:53+05:30",
     "last_war_actual_score": 2500,
     "last_war_days": 4,
     "training_decks": 0
