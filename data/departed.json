@@ -94,5 +94,23 @@
     "last_war_actual_score": null,
     "last_war_days": 4,
     "left_at": "2026-12-02T13:30:35+05:30"
+  },
+  "#LVJQVJR": {
+    "name": "dead pool",
+    "role": "member",
+    "joined_at": "2026-12-02T21:00:36+05:30",
+    "last_seen": "2026-12-02T20:47:02+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "fame": 0,
+    "status": "Pending",
+    "last_war_score": null,
+    "last_war_actual_score": null,
+    "last_war_days": 4,
+    "left_at": "2026-12-02T21:15:30+05:30"
   }
 }
