@@ -1565,9 +1565,21 @@
       }
     },
     "current_week_players": {
+      "#VQV98VLUJ": {
+        "clan_tag": "#8QQG2GG",
+        "clan_name": "Bluescreen"
+      },
       "#VRRQP28VG": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
+      },
+      "#20VC0VP0PJ": {
+        "clan_tag": "#8QQG2GG",
+        "clan_name": "Bluescreen"
+      },
+      "#G9P909LC": {
+        "clan_tag": "#Y8UJL0",
+        "clan_name": "B@n@n@ Roy@Le"
       },
       "#88P0J8YJ": {
         "clan_tag": "#Y8UJL0",
@@ -1608,6 +1620,10 @@
       "#VQ2RGRC0J": {
         "clan_tag": "#YJJJCJP8",
         "clan_name": "CHICKEN DINNER!"
+      },
+      "#JYPQGPJRY": {
+        "clan_tag": "#YJJJCJP8",
+        "clan_name": "CHICKEN DINNER!"
       }
     }
   },
@@ -1616,7 +1632,7 @@
     {
       "tag": "#8QQG2GG",
       "name": "Bluescreen",
-      "points": 500
+      "points": 1550
     },
     {
       "tag": "#QVRR8VR2",
@@ -1626,12 +1642,12 @@
     {
       "tag": "#Y8UJL0",
       "name": "B@n@n@ Roy@Le",
-      "points": 3550
+      "points": 3950
     },
     {
       "tag": "#YJJJCJP8",
       "name": "CHICKEN DINNER!",
-      "points": 2450
+      "points": 3350
     },
     {
       "tag": "#R2L9VL0C",
