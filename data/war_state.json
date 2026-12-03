@@ -1564,7 +1564,16 @@
         "weeks_ago": 10
       }
     },
-    "current_week_players": {}
+    "current_week_players": {
+      "#VP0PR0V0Y": {
+        "clan_tag": "#Y8UJL0",
+        "clan_name": "B@n@n@ Roy@Le"
+      },
+      "#29RYUP2Q": {
+        "clan_tag": "#YJJJCJP8",
+        "clan_name": "CHICKEN DINNER!"
+      }
+    }
   },
   "section_index": 4,
   "daily_standings": [
@@ -1581,12 +1590,12 @@
     {
       "tag": "#Y8UJL0",
       "name": "B@n@n@ Roy@Le",
-      "points": 0
+      "points": 500
     },
     {
       "tag": "#YJJJCJP8",
       "name": "CHICKEN DINNER!",
-      "points": 0
+      "points": 600
     },
     {
       "tag": "#R2L9VL0C",
