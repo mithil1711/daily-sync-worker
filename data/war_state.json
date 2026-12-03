@@ -1565,6 +1565,10 @@
       }
     },
     "current_week_players": {
+      "#QQ8CPUQG": {
+        "clan_tag": "#Y8UJL0",
+        "clan_name": "B@n@n@ Roy@Le"
+      },
       "#VP0PR0V0Y": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
@@ -1585,12 +1589,12 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 0
+      "points": 100
     },
     {
       "tag": "#Y8UJL0",
       "name": "B@n@n@ Roy@Le",
-      "points": 500
+      "points": 700
     },
     {
       "tag": "#YJJJCJP8",
