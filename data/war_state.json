@@ -1565,13 +1565,29 @@
       }
     },
     "current_week_players": {
-      "#QQ8CPUQG": {
+      "#VRRQP28VG": {
+        "clan_tag": "#8QQG2GG",
+        "clan_name": "Bluescreen"
+      },
+      "#P0VVURV9J": {
+        "clan_tag": "#Y8UJL0",
+        "clan_name": "B@n@n@ Roy@Le"
+      },
+      "#8R92CGQPR": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
       "#VP0PR0V0Y": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
+      },
+      "#QQ8CPUQG": {
+        "clan_tag": "#Y8UJL0",
+        "clan_name": "B@n@n@ Roy@Le"
+      },
+      "#RQ2QPPU8": {
+        "clan_tag": "#YJJJCJP8",
+        "clan_name": "CHICKEN DINNER!"
       },
       "#29RYUP2Q": {
         "clan_tag": "#YJJJCJP8",
@@ -1584,22 +1600,22 @@
     {
       "tag": "#8QQG2GG",
       "name": "Bluescreen",
-      "points": 0
+      "points": 500
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 100
+      "points": 1500
     },
     {
       "tag": "#Y8UJL0",
       "name": "B@n@n@ Roy@Le",
-      "points": 700
+      "points": 1850
     },
     {
       "tag": "#YJJJCJP8",
       "name": "CHICKEN DINNER!",
-      "points": 600
+      "points": 1050
     },
     {
       "tag": "#R2L9VL0C",
