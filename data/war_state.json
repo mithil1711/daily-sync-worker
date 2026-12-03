@@ -1565,7 +1565,15 @@
       }
     },
     "current_week_players": {
+      "#PCYJUJ0R": {
+        "clan_tag": "#8QQG2GG",
+        "clan_name": "Bluescreen"
+      },
       "#QVY22G9QU": {
+        "clan_tag": "#8QQG2GG",
+        "clan_name": "Bluescreen"
+      },
+      "#2P9U9LJUV": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
@@ -1614,6 +1622,10 @@
         "clan_name": "Bluescreen"
       },
       "#RGVU29QQ": {
+        "clan_tag": "#Y8UJL0",
+        "clan_name": "B@n@n@ Roy@Le"
+      },
+      "#9U28JVG9": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
@@ -1716,7 +1728,7 @@
     {
       "tag": "#8QQG2GG",
       "name": "Bluescreen",
-      "points": 6550
+      "points": 7100
     },
     {
       "tag": "#QVRR8VR2",
@@ -1726,7 +1738,7 @@
     {
       "tag": "#Y8UJL0",
       "name": "B@n@n@ Roy@Le",
-      "points": 6500
+      "points": 6600
     },
     {
       "tag": "#YJJJCJP8",
