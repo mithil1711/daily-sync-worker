@@ -1565,7 +1565,7 @@
       }
     },
     "current_week_players": {
-      "#VR8JLCYYQ": {
+      "#QVY22G9QU": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
@@ -1582,6 +1582,10 @@
         "clan_name": "Bluescreen"
       },
       "#29GGJP00C": {
+        "clan_tag": "#8QQG2GG",
+        "clan_name": "Bluescreen"
+      },
+      "#VR8JLCYYQ": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
@@ -1700,12 +1704,12 @@
     {
       "tag": "#8QQG2GG",
       "name": "Bluescreen",
-      "points": 5450
+      "points": 6050
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 12700
+      "points": 13100
     },
     {
       "tag": "#Y8UJL0",
