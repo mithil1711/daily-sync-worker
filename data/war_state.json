@@ -1,8 +1,8 @@
 {
-  "period_index": 30,
-  "period_type": "training",
-  "day_start_ist": "2026-12-02T15:20:21+05:30",
-  "war_week_start_ist": "2026-11-26T15:20:23+05:30",
+  "period_index": 31,
+  "period_type": "colosseum",
+  "day_start_ist": "2026-12-03T15:20:23+05:30",
+  "war_week_start_ist": "2026-12-03T15:20:23+05:30",
   "opponent_spy_cache": {
     "week_key": "4|#8QQG2GG|#R2L9VL0C|#Y8UJL0|#YJJJCJP8",
     "incomplete": false,
@@ -1569,23 +1569,28 @@
   "section_index": 4,
   "daily_standings": [
     {
-      "tag": "#QVRR8VR2",
-      "points": 25800
-    },
-    {
       "tag": "#8QQG2GG",
-      "points": 22275
+      "name": "Bluescreen",
+      "points": 0
     },
     {
-      "tag": "#YJJJCJP8",
-      "points": 16400
+      "tag": "#QVRR8VR2",
+      "name": "Indian Warriors",
+      "points": 0
     },
     {
       "tag": "#Y8UJL0",
-      "points": 12750
+      "name": "B@n@n@ Roy@Le",
+      "points": 0
+    },
+    {
+      "tag": "#YJJJCJP8",
+      "name": "CHICKEN DINNER!",
+      "points": 0
     },
     {
       "tag": "#R2L9VL0C",
+      "name": "Bolivia6to",
       "points": 0
     }
   ]
