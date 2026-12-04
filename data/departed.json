@@ -112,5 +112,23 @@
     "last_war_actual_score": null,
     "last_war_days": 4,
     "left_at": "2026-12-02T21:15:30+05:30"
+  },
+  "#VRQVJY0LJ": {
+    "name": "papa",
+    "role": "member",
+    "joined_at": "2026-12-02T22:30:42+05:30",
+    "last_seen": "2026-12-04T14:18:54+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 3,
+    "decks_today": 0,
+    "decks_used": 3,
+    "training_decks": 0,
+    "fame": 450,
+    "status": "Orange",
+    "last_war_score": 1430,
+    "last_war_actual_score": null,
+    "last_war_days": 4,
+    "left_at": "2026-12-04T17:00:29+05:30"
   }
 }
