@@ -1585,10 +1585,6 @@
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
-      "#JCURR002R": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen"
-      },
       "#JY9QR8GJL": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
@@ -1658,6 +1654,10 @@
         "clan_name": "Bluescreen"
       },
       "#2Q8GCQ0YQ": {
+        "clan_tag": "#8QQG2GG",
+        "clan_name": "Bluescreen"
+      },
+      "#JCURR002R": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
@@ -1741,11 +1741,11 @@
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
-      "#Y9VPJQCG": {
+      "#PJ0G08J2J": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
-      "#PJ0G08J2J": {
+      "#Y9VPJQCG": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
@@ -1757,15 +1757,15 @@
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
-      "#VJCJ8220U": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le"
-      },
       "#8R92CGQPR": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
       "#VLC0RVYJ0": {
+        "clan_tag": "#Y8UJL0",
+        "clan_name": "B@n@n@ Roy@Le"
+      },
+      "#VJCJ8220U": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
@@ -1905,10 +1905,6 @@
         "clan_tag": "#YJJJCJP8",
         "clan_name": "CHICKEN DINNER!"
       },
-      "#2CRGQGRYG": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!"
-      },
       "#20LQG90LU9": {
         "clan_tag": "#YJJJCJP8",
         "clan_name": "CHICKEN DINNER!"
@@ -1921,11 +1917,15 @@
         "clan_tag": "#YJJJCJP8",
         "clan_name": "CHICKEN DINNER!"
       },
-      "#28UURLQLC": {
+      "#JYPQGPJRY": {
         "clan_tag": "#YJJJCJP8",
         "clan_name": "CHICKEN DINNER!"
       },
-      "#JYPQGPJRY": {
+      "#2CRGQGRYG": {
+        "clan_tag": "#YJJJCJP8",
+        "clan_name": "CHICKEN DINNER!"
+      },
+      "#28UURLQLC": {
         "clan_tag": "#YJJJCJP8",
         "clan_name": "CHICKEN DINNER!"
       }
@@ -1936,22 +1936,22 @@
     {
       "tag": "#8QQG2GG",
       "name": "Bluescreen",
-      "points": 23800
+      "points": 24000
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 32950
+      "points": 33150
     },
     {
       "tag": "#Y8UJL0",
       "name": "B@n@n@ Roy@Le",
-      "points": 14900
+      "points": 15100
     },
     {
       "tag": "#YJJJCJP8",
       "name": "CHICKEN DINNER!",
-      "points": 21500
+      "points": 22400
     },
     {
       "tag": "#R2L9VL0C",
