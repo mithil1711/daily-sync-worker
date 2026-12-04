@@ -1617,11 +1617,11 @@
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
-      "#9GQL2Q9UY": {
+      "#JCURR002R": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
-      "#JCURR002R": {
+      "#9GQL2Q9UY": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
@@ -1841,10 +1841,6 @@
         "clan_tag": "#YJJJCJP8",
         "clan_name": "CHICKEN DINNER!"
       },
-      "#YU9Y9PLU": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!"
-      },
       "#VQ2RGRC0J": {
         "clan_tag": "#YJJJCJP8",
         "clan_name": "CHICKEN DINNER!"
@@ -1854,6 +1850,10 @@
         "clan_name": "CHICKEN DINNER!"
       },
       "#9PL8R98UC": {
+        "clan_tag": "#YJJJCJP8",
+        "clan_name": "CHICKEN DINNER!"
+      },
+      "#YU9Y9PLU": {
         "clan_tag": "#YJJJCJP8",
         "clan_name": "CHICKEN DINNER!"
       },
@@ -1944,7 +1944,7 @@
     {
       "tag": "#8QQG2GG",
       "name": "Bluescreen",
-      "points": 39400
+      "points": 39500
     },
     {
       "tag": "#QVRR8VR2",
@@ -1959,7 +1959,7 @@
     {
       "tag": "#YJJJCJP8",
       "name": "CHICKEN DINNER!",
-      "points": 32850
+      "points": 32950
     },
     {
       "tag": "#R2L9VL0C",
