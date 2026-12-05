@@ -1589,15 +1589,11 @@
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
-      "#QG0L9YV0P": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen"
-      },
       "#2Q8GCQ0YQ": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
-      "#CUY0Q9G0V": {
+      "#QG0L9YV0P": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
@@ -1650,6 +1646,10 @@
         "clan_name": "Bluescreen"
       },
       "#2LL28UR82": {
+        "clan_tag": "#8QQG2GG",
+        "clan_name": "Bluescreen"
+      },
+      "#CUY0Q9G0V": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
@@ -1773,10 +1773,6 @@
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
-      "#9U28JVG9": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le"
-      },
       "#VCULVYLLR": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
@@ -1802,6 +1798,10 @@
         "clan_name": "B@n@n@ Roy@Le"
       },
       "#2LU992VCJ": {
+        "clan_tag": "#Y8UJL0",
+        "clan_name": "B@n@n@ Roy@Le"
+      },
+      "#9U28JVG9": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
@@ -1980,7 +1980,7 @@
     {
       "tag": "#8QQG2GG",
       "name": "Bluescreen",
-      "points": 55400
+      "points": 56000
     },
     {
       "tag": "#QVRR8VR2",
@@ -1990,7 +1990,7 @@
     {
       "tag": "#Y8UJL0",
       "name": "B@n@n@ Roy@Le",
-      "points": 34000
+      "points": 34500
     },
     {
       "tag": "#YJJJCJP8",
