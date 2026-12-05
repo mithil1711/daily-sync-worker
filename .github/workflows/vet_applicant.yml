@@ -7,6 +7,11 @@ on:
         description: 'Applicant Player Tag (e.g. #2PP)'
         required: true
         type: string
+      committed:
+        description: 'Committed Discord applicant (Spy + War Deck check only)'
+        required: false
+        default: 'false'
+        type: string
 
 jobs:
   vet:
@@ -30,4 +35,9 @@ jobs:
           KICK_THRESHOLD: ${{ vars.KICK_THRESHOLD }}
           SAFE_THRESHOLD: ${{ vars.SAFE_THRESHOLD }}
           ELDER_SAFE_THRESHOLD: ${{ vars.ELDER_SAFE_THRESHOLD }}
-        run: python bot.py --vet-tag "${{ inputs.player_tag }}"
+        run: |
+          if [ "${{ inputs.committed }}" = "true" ]; then
+            python bot.py --vet-tag "${{ inputs.player_tag }}" --committed
+          else
+            python bot.py --vet-tag "${{ inputs.player_tag }}"
+          fi
