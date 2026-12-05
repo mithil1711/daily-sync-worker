@@ -908,7 +908,9 @@ def post_daily_eod_report(war_day_num, roster, war_state, socials, is_live=False
                             f"{i}. **{k['name']}** {k['badge']} (`{k['tag']}`) — {reason_tag}"
                         )
                     sections.append(
-                        f"**🎯 Suggested Mid-War Kicks (Top {len(ordered_kicks)}):**\n" + "\n".join(kick_lines)
+                        f"**🎯 Suggested Mid-War Kicks (Top {len(ordered_kicks)}):**\n"
+                        f"*⚠️ Kick **one by one** after getting a replacement — do not kick all at once.*\n"
+                        + "\n".join(kick_lines)
                     )
 
         legend = (
