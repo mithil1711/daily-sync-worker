@@ -1641,10 +1641,6 @@
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
-      "#20VVC8JCG": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen"
-      },
       "#UCJ2QRJG": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
@@ -1686,6 +1682,10 @@
         "clan_name": "Bluescreen"
       },
       "#YU0YUJY0G": {
+        "clan_tag": "#8QQG2GG",
+        "clan_name": "Bluescreen"
+      },
+      "#20VVC8JCG": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
@@ -1952,7 +1952,7 @@
     {
       "tag": "#8QQG2GG",
       "name": "Bluescreen",
-      "points": 41300
+      "points": 41500
     },
     {
       "tag": "#QVRR8VR2",
