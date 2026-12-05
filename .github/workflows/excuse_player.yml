@@ -1,0 +1,55 @@
+name: Excuse Player (Missed War)
+
+on:
+  workflow_dispatch:
+    inputs:
+      player_tag:
+        description: 'Player Tag (e.g. #2PP)'
+        required: true
+        type: string
+      days:
+        description: 'Comma-separated Battle Days (e.g. 1,2 or 1,2,3,4)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+
+jobs:
+  excuse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull latest main
+        run: git pull --ff-only origin main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Record war excuse & protect roster
+        env:
+          CR_API_TOKEN: ${{ secrets.CR_API_TOKEN }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          CLAN_TAG: ${{ vars.CLAN_TAG }}
+          KICK_THRESHOLD: ${{ vars.KICK_THRESHOLD }}
+          SAFE_THRESHOLD: ${{ vars.SAFE_THRESHOLD }}
+          ELDER_SAFE_THRESHOLD: ${{ vars.ELDER_SAFE_THRESHOLD }}
+          ADMIN_ROLE_ID: ${{ vars.ADMIN_ROLE_ID }}
+        run: python bot.py --excuse-tag "${{ inputs.player_tag }}" --excuse-days "${{ inputs.days }}"
+
+      - name: Commit updated data
+        run: |
+          git config user.name "CW2 Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/roster.json data/war_state.json data/socials.json
+          git diff --staged --quiet || git commit -m "Excuse ${{ inputs.player_tag }} for Battle Day(s) ${{ inputs.days }}"
+          git push
