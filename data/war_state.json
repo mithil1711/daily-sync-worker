@@ -1933,10 +1933,6 @@
         "clan_tag": "#YJJJCJP8",
         "clan_name": "CHICKEN DINNER!"
       },
-      "#RQ2QPPU8": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!"
-      },
       "#UJR9LPR0V": {
         "clan_tag": "#YJJJCJP8",
         "clan_name": "CHICKEN DINNER!"
@@ -1954,6 +1950,10 @@
         "clan_name": "CHICKEN DINNER!"
       },
       "#29RYUP2Q": {
+        "clan_tag": "#YJJJCJP8",
+        "clan_name": "CHICKEN DINNER!"
+      },
+      "#RQ2QPPU8": {
         "clan_tag": "#YJJJCJP8",
         "clan_name": "CHICKEN DINNER!"
       },
@@ -1993,7 +1993,7 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 96300
+      "points": 96500
     },
     {
       "tag": "#Y8UJL0",
@@ -2003,7 +2003,7 @@
     {
       "tag": "#YJJJCJP8",
       "name": "CHICKEN DINNER!",
-      "points": 64850
+      "points": 65150
     },
     {
       "tag": "#R2L9VL0C",
