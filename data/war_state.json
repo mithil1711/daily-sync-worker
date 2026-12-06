@@ -1741,10 +1741,6 @@
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
-      "#9CQ2QQ0C9": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le"
-      },
       "#GV0VJ9998": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
@@ -1762,6 +1758,10 @@
         "clan_name": "B@n@n@ Roy@Le"
       },
       "#2QGCYLJV8": {
+        "clan_tag": "#Y8UJL0",
+        "clan_name": "B@n@n@ Roy@Le"
+      },
+      "#9CQ2QQ0C9": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
@@ -1953,10 +1953,6 @@
         "clan_tag": "#YJJJCJP8",
         "clan_name": "CHICKEN DINNER!"
       },
-      "#20L2GCJV2L": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!"
-      },
       "#JYPQGPJRY": {
         "clan_tag": "#YJJJCJP8",
         "clan_name": "CHICKEN DINNER!"
@@ -1966,6 +1962,10 @@
         "clan_name": "CHICKEN DINNER!"
       },
       "#PL9Q98VJ": {
+        "clan_tag": "#YJJJCJP8",
+        "clan_name": "CHICKEN DINNER!"
+      },
+      "#20L2GCJV2L": {
         "clan_tag": "#YJJJCJP8",
         "clan_name": "CHICKEN DINNER!"
       },
@@ -1993,17 +1993,17 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 82200
+      "points": 82300
     },
     {
       "tag": "#Y8UJL0",
       "name": "B@n@n@ Roy@Le",
-      "points": 37000
+      "points": 37300
     },
     {
       "tag": "#YJJJCJP8",
       "name": "CHICKEN DINNER!",
-      "points": 57800
+      "points": 58000
     },
     {
       "tag": "#R2L9VL0C",
