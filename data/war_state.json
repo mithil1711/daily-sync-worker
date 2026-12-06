@@ -1,7 +1,7 @@
 {
-  "period_index": 33,
+  "period_index": 34,
   "period_type": "colosseum",
-  "day_start_ist": "2026-12-05T15:20:23+05:30",
+  "day_start_ist": "2026-12-06T15:20:22+05:30",
   "war_week_start_ist": "2026-12-03T15:20:23+05:30",
   "opponent_spy_cache": {
     "week_key": "4|#8QQG2GG|#R2L9VL0C|#Y8UJL0|#YJJJCJP8",
@@ -1653,15 +1653,15 @@
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
-      "#9GQL2Q9UY": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen"
-      },
       "#VRRQP28VG": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
       "#VLYULRQPQ": {
+        "clan_tag": "#8QQG2GG",
+        "clan_name": "Bluescreen"
+      },
+      "#9GQL2Q9UY": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
@@ -1797,11 +1797,11 @@
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
-      "#P0V88PJLU": {
+      "#2LU992VCJ": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
-      "#2LU992VCJ": {
+      "#P0V88PJLU": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
@@ -1988,17 +1988,17 @@
     {
       "tag": "#8QQG2GG",
       "name": "Bluescreen",
-      "points": 61900
+      "points": 62000
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 80300
+      "points": 80400
     },
     {
       "tag": "#Y8UJL0",
       "name": "B@n@n@ Roy@Le",
-      "points": 36900
+      "points": 37000
     },
     {
       "tag": "#YJJJCJP8",
