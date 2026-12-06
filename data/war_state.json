@@ -1577,11 +1577,11 @@
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
-      "#C0Y0JJQUR": {
+      "#PQJC2PPJ9": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
-      "#PQJC2PPJ9": {
+      "#C0Y0JJQUR": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
@@ -1637,10 +1637,6 @@
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
-      "#JG99P88JV": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen"
-      },
       "#RYVU02CCR": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
@@ -1662,6 +1658,10 @@
         "clan_name": "Bluescreen"
       },
       "#V8JV98GQV": {
+        "clan_tag": "#8QQG2GG",
+        "clan_name": "Bluescreen"
+      },
+      "#JG99P88JV": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
@@ -1988,12 +1988,12 @@
     {
       "tag": "#8QQG2GG",
       "name": "Bluescreen",
-      "points": 73800
+      "points": 74200
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 96800
+      "points": 97200
     },
     {
       "tag": "#Y8UJL0",
