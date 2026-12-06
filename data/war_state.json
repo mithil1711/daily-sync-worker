@@ -1613,11 +1613,11 @@
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
-      "#ULG0VLQJR": {
+      "#PCYJUJ0R": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
-      "#PCYJUJ0R": {
+      "#ULG0VLQJR": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
@@ -1693,15 +1693,15 @@
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
-      "#JQRRCJ0R9": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen"
-      },
       "#VQV98VLUJ": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
       "#92PJP8V8": {
+        "clan_tag": "#8QQG2GG",
+        "clan_name": "Bluescreen"
+      },
+      "#JQRRCJ0R9": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
@@ -1745,10 +1745,6 @@
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
-      "#C0GP09VRC": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le"
-      },
       "#PV298LJVG": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
@@ -1777,15 +1773,19 @@
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
+      "#C0GP09VRC": {
+        "clan_tag": "#Y8UJL0",
+        "clan_name": "B@n@n@ Roy@Le"
+      },
       "#VYY80GVL": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
-      "#VR0009VG8": {
+      "#2LU992VCJ": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
-      "#2LU992VCJ": {
+      "#VR0009VG8": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
@@ -1988,17 +1988,17 @@
     {
       "tag": "#8QQG2GG",
       "name": "Bluescreen",
-      "points": 71350
+      "points": 71900
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 94550
+      "points": 94950
     },
     {
       "tag": "#Y8UJL0",
       "name": "B@n@n@ Roy@Le",
-      "points": 43650
+      "points": 44650
     },
     {
       "tag": "#YJJJCJP8",
