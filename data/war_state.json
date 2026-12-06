@@ -1721,11 +1721,11 @@
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
-      "#UQ2CCCU08": {
+      "#YU0YUJY0G": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
-      "#YU0YUJY0G": {
+      "#UQ2CCCU08": {
         "clan_tag": "#8QQG2GG",
         "clan_name": "Bluescreen"
       },
@@ -1793,10 +1793,6 @@
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
-      "#P0V88PJLU": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le"
-      },
       "#9U28JVG9": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
@@ -1806,10 +1802,6 @@
         "clan_name": "B@n@n@ Roy@Le"
       },
       "#QQ8CPUQG": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le"
-      },
-      "#Y9VPJQCG": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
@@ -1833,7 +1825,15 @@
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
+      "#Y9VPJQCG": {
+        "clan_tag": "#Y8UJL0",
+        "clan_name": "B@n@n@ Roy@Le"
+      },
       "#UCJG9VGLY": {
+        "clan_tag": "#Y8UJL0",
+        "clan_name": "B@n@n@ Roy@Le"
+      },
+      "#P0V88PJLU": {
         "clan_tag": "#Y8UJL0",
         "clan_name": "B@n@n@ Roy@Le"
       },
@@ -1988,17 +1988,17 @@
     {
       "tag": "#8QQG2GG",
       "name": "Bluescreen",
-      "points": 67600
+      "points": 67700
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 88050
+      "points": 88850
     },
     {
       "tag": "#Y8UJL0",
       "name": "B@n@n@ Roy@Le",
-      "points": 39000
+      "points": 40000
     },
     {
       "tag": "#YJJJCJP8",
