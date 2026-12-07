@@ -1691,32 +1691,34 @@ def main():
                 and prev_period_type == "warDay"
             )
             if not early_finished_this_war:
-                if prev_period_type == "warDay":
-                    for plog in race_resp.get("periodLogs") or []:
-                        if plog.get("periodIndex") == prev_period_idx and plog.get("items"):
-                            war_state["daily_standings"] = [
-                                {
-                                    "tag": item["clan"]["tag"],
-                                    "points": item.get("pointsEarned", 0),
-                                }
-                                for item in plog["items"]
-                                if item.get("clan", {}).get("tag")
-                            ]
-                            break
-
                 is_day3_early_finish_now = (
                     curr_period_type == "warDay"
                     and curr_war_day_num == 4
                     and clan_finish_time is not None
                     and did_finish_by_day3(race_resp, curr_period_idx)
                 )
-                post_daily_eod_report(
-                    war_day_num,
-                    roster,
-                    war_state,
-                    socials,
-                    skip_mid_war_kicks=is_day3_early_finish_now,
-                )
+                is_finishing_day = (curr_period_type == "training") or is_day3_early_finish_now
+
+                if not is_finishing_day:
+                    if prev_period_type == "warDay":
+                        for plog in race_resp.get("periodLogs") or []:
+                            if plog.get("periodIndex") == prev_period_idx and plog.get("items"):
+                                war_state["daily_standings"] = [
+                                    {
+                                        "tag": item["clan"]["tag"],
+                                        "points": item.get("pointsEarned", 0),
+                                    }
+                                    for item in plog["items"]
+                                    if item.get("clan", {}).get("tag")
+                                ]
+                                break
+
+                    post_daily_eod_report(
+                        war_day_num,
+                        roster,
+                        war_state,
+                        socials,
+                    )
 
             if curr_period_type == "training":
                 if not early_finished_this_war:
@@ -1757,6 +1759,7 @@ def main():
                         store[tag]["decks_prev_days"] = 0
                         store[tag]["decks_used"] = 0
                         store[tag]["training_decks"] = 0
+                        store[tag]["fame"] = 0
             else:
                 for store in (roster, departed):
                     for tag in store:
@@ -1781,6 +1784,7 @@ def main():
                 for tag in store:
                     store[tag]["decks_prev_days"] = 0
                     store[tag]["decks_used"] = 0
+                    store[tag]["fame"] = 0
             send_clan_setting_reminder(
                 "Invite Only",
                 "Battle Day 1 has started! Switch clan settings to **Invite Only** to block opponent minis and mid-day hoppers.",
@@ -1987,21 +1991,33 @@ def main():
                     restored["last_seen"] = curr_last_seen_ist
                 prev_decks = restored.get("decks_prev_days", 0) if curr_period_type in WAR_PERIOD_TYPES else 0
                 restored["decks_prev_days"] = prev_decks
-                restored["decks_today"] = today_decks
                 if curr_period_type == "training":
-                    restored["training_decks"] = api_decks_used
+                    restored["training_decks"] = max(restored.get("training_decks") or 0, api_decks_used)
                     restored["decks_used"] = 0
+                    restored["decks_today"] = 0
+                    restored["fame"] = 0
                 elif curr_period_type in WAR_PERIOD_TYPES:
-                    if curr_war_day_num == 1:
-                        restored["training_decks"] = max(0, api_decks_used - today_decks)
+                    restored["decks_today"] = max(restored.get("decks_today", 0), today_decks)
+                    if (
+                        curr_war_day_num == 1
+                        and api_decks_used >= today_decks
+                        and (api_decks_used > 0 or restored.get("training_decks") is None)
+                    ):
+                        restored["training_decks"] = max(
+                            restored.get("training_decks") or 0,
+                            api_decks_used - today_decks,
+                        )
                     t_decks = restored.get("training_decks")
                     if t_decks is not None:
-                        restored["decks_used"] = max(0, api_decks_used - t_decks)
+                        computed_decks_used = max(0, api_decks_used - t_decks)
                     else:
-                        restored["decks_used"] = prev_decks + today_decks
+                        computed_decks_used = prev_decks + restored["decks_today"]
+                    restored["decks_used"] = max(restored.get("decks_used", 0), computed_decks_used)
+                    restored["fame"] = max(restored.get("fame", 0), fame_map.get(tag, 0))
                 else:
+                    restored["decks_today"] = today_decks
                     restored["decks_used"] = prev_decks + today_decks
-                restored["fame"] = fame_map.get(tag, 0)
+                    restored["fame"] = fame_map.get(tag, 0)
 
                 if is_preapproved:
                     restored["status"] = "Green"
@@ -2117,21 +2133,33 @@ def main():
                 roster[tag]["last_seen"] = curr_last_seen_ist
             prev_decks = roster[tag].get("decks_prev_days", 0) if curr_period_type in WAR_PERIOD_TYPES else 0
             roster[tag]["decks_prev_days"] = prev_decks
-            roster[tag]["decks_today"] = today_decks
             if curr_period_type == "training":
-                roster[tag]["training_decks"] = api_decks_used
+                roster[tag]["training_decks"] = max(roster[tag].get("training_decks") or 0, api_decks_used)
                 roster[tag]["decks_used"] = 0
+                roster[tag]["decks_today"] = 0
+                roster[tag]["fame"] = 0
             elif curr_period_type in WAR_PERIOD_TYPES:
-                if curr_war_day_num == 1:
-                    roster[tag]["training_decks"] = max(0, api_decks_used - today_decks)
+                roster[tag]["decks_today"] = max(roster[tag].get("decks_today", 0), today_decks)
+                if (
+                    curr_war_day_num == 1
+                    and api_decks_used >= today_decks
+                    and (api_decks_used > 0 or roster[tag].get("training_decks") is None)
+                ):
+                    roster[tag]["training_decks"] = max(
+                        roster[tag].get("training_decks") or 0,
+                        api_decks_used - today_decks,
+                    )
                 t_decks = roster[tag].get("training_decks")
                 if t_decks is not None:
-                    roster[tag]["decks_used"] = max(0, api_decks_used - t_decks)
+                    computed_decks_used = max(0, api_decks_used - t_decks)
                 else:
-                    roster[tag]["decks_used"] = prev_decks + today_decks
+                    computed_decks_used = prev_decks + roster[tag]["decks_today"]
+                roster[tag]["decks_used"] = max(roster[tag].get("decks_used", 0), computed_decks_used)
+                roster[tag]["fame"] = max(roster[tag].get("fame", 0), fame_map.get(tag, 0))
             else:
+                roster[tag]["decks_today"] = today_decks
                 roster[tag]["decks_used"] = prev_decks + today_decks
-            roster[tag]["fame"] = fame_map.get(tag, 0)
+                roster[tag]["fame"] = fame_map.get(tag, 0)
 
             if roster[tag].get("needs_vetting"):
                 try_vet_member(tag, m)
