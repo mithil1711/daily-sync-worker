@@ -79,5 +79,41 @@
     "last_war_actual_score": null,
     "last_war_days": 4,
     "left_at": "2026-12-07T17:15:27+05:30"
+  },
+  "#9GUJPL8LJ": {
+    "name": "M.I.T\u2122AnshuL",
+    "role": "member",
+    "joined_at": "2026-12-07T20:15:21+05:30",
+    "last_seen": "2026-12-07T20:07:53+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "fame": 0,
+    "status": "Orange",
+    "last_war_score": 1700,
+    "last_war_actual_score": null,
+    "last_war_days": 4,
+    "left_at": "2026-12-07T21:15:23+05:30"
+  },
+  "#8VLJJ20V": {
+    "name": "Gagan Ram",
+    "role": "member",
+    "joined_at": "2026-12-07T20:45:26+05:30",
+    "last_seen": "2026-12-07T20:42:29+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "fame": 0,
+    "status": "Pending",
+    "last_war_score": null,
+    "last_war_actual_score": null,
+    "last_war_days": 4,
+    "left_at": "2026-12-07T21:15:23+05:30"
   }
 }
