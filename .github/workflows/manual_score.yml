@@ -40,9 +40,9 @@ jobs:
           CR_API_TOKEN: ${{ secrets.CR_API_TOKEN }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           CLAN_TAG: ${{ vars.CLAN_TAG }}
-          KICK_THRESHOLD: ${{ vars.KICK_THRESHOLD }}
-          SAFE_THRESHOLD: ${{ vars.SAFE_THRESHOLD }}
-          ELDER_SAFE_THRESHOLD: ${{ vars.ELDER_SAFE_THRESHOLD }}
+          KICK_THRESHOLD: ${{ vars.KICK_THRESHOLD || '900' }}
+          SAFE_THRESHOLD: ${{ vars.SAFE_THRESHOLD || '1800' }}
+          ELDER_SAFE_THRESHOLD: ${{ vars.ELDER_SAFE_THRESHOLD || '2400' }}
           ADMIN_ROLE_ID: ${{ vars.ADMIN_ROLE_ID }}
         run: python bot.py --manual-tag "${{ inputs.player_tag }}" --manual-score "${{ inputs.medals }}"
 
@@ -51,5 +51,8 @@ jobs:
           git config user.name "CW2 Bot"
           git config user.email "bot@users.noreply.github.com"
           git add data/roster.json
-          git diff --staged --quiet || git commit -m "Manual score for ${{ inputs.player_tag }}"
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "Manual score for ${{ inputs.player_tag }}"
+            git pull --rebase --autostash origin main
+            git push
+          fi
