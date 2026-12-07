@@ -4,10 +4,11 @@
   "day_start_ist": "2026-12-07T15:40:23+05:30",
   "war_week_start_ist": "2026-12-03T15:20:23+05:30",
   "opponent_spy_cache": {
-    "week_key": "0|#G0PCJCY8|#GJ0G9Q9|#PPVG8J0J",
+    "week_key": "0|#G0PCJCY8|#GJ0G9Q9|#LGCPCG8R|#PPVG8J0J",
     "incomplete": false,
     "opponents": {
       "#PPVG8J0J": "Battlefiel RD",
+      "#LGCPCG8R": "poder mexicano",
       "#G0PCJCY8": "Game of thrones",
       "#GJ0G9Q9": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
     },
@@ -360,6 +361,411 @@
       "#PYULP8RVC": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD",
+        "weeks_ago": 10
+      },
+      "#JVJYQCU2J": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#UJQRC8G8P": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#88UV9R8R": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#2UPC2JV9L": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#QUQJ220VL": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#UR8YGCLCJ": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#JGCGG2R98": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#U229UPR8G": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#8U89L00RC": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#UPUYYL0C": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#QY2YGPGQR": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#L9GUJPVC8": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#JJVYQUGPR": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#LCGVVLJQ": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#9JJJ299YR": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#YR0GP090Q": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#LJ8J8R2GC": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#VJ8LLPP0Q": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#UYC8RCL0R": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#P82QUY92R": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#L9GYVC0RR": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#J282CRCU9": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#CR2YP90JC": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#V999VG9QY": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#R82G0GP2L": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#280QU89RC": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#PPGYGLLLJ": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#VQRCCP8UL": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#YYPR9P89": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#UL0Q00LG8": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#2220PRR8C2": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#PRPG89JVL": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#QGQ09GUYG": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#J2UCCLV2V": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#VQ02P9VG9": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#22R8QGUYC": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#GUVCP22JC": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#2CLCQJ29L": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#VGCJCVCPG": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#VQQVVGCJV": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#GJC9G22U0": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#22CY2J0Q": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 1
+      },
+      "#PPJQCR0P": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 2
+      },
+      "#U0Q8YCPPL": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 2
+      },
+      "#CUG2QJ9PL": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 2
+      },
+      "#P288888": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 2
+      },
+      "#208VJC0C2Q": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 2
+      },
+      "#2G2Q000CL": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 2
+      },
+      "#20UYG2RU9C": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 3
+      },
+      "#GUC0GQUU9": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 3
+      },
+      "#20LQP0PR9Y": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 3
+      },
+      "#V88PVP989": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 3
+      },
+      "#8VQJVCRGP": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 4
+      },
+      "#P2QCRP9RY": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 4
+      },
+      "#VYCCRGQJV": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 4
+      },
+      "#99GYPCLJY": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 4
+      },
+      "#28VQQV8QL": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 4
+      },
+      "#RQRUQJGL": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 5
+      },
+      "#8LY0YJ0L2": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 5
+      },
+      "#28L2CUYGU": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 5
+      },
+      "#V0JPCRUVV": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 5
+      },
+      "#RV8LGUPCQ": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 5
+      },
+      "#229YQ2L8QL": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 5
+      },
+      "#228YVJLUQU": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 6
+      },
+      "#PGRV9JJR": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 6
+      },
+      "#GVJ09V0G": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 6
+      },
+      "#YJ0RVVLJR": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 7
+      },
+      "#80G08QLYJ": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 7
+      },
+      "#YC90G092Q": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 7
+      },
+      "#VPJYRPJ2C": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 8
+      },
+      "#UPPY229V9": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 8
+      },
+      "#VLCLYUG02": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 8
+      },
+      "#JRVRV8JCJ": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 8
+      },
+      "#QCQV8J2L2": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 9
+      },
+      "#222RY2PCUR": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 9
+      },
+      "#Y8PYRUC9Q": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 9
+      },
+      "#UVL228L8C": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 9
+      },
+      "#C0RC8LVVR": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 10
+      },
+      "#J89CPP0CG": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 10
+      },
+      "#8VC9C9RJU": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
+        "weeks_ago": 10
+      },
+      "#2LGV88V8V": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano",
         "weeks_ago": 10
       },
       "#JQ0GQVCG9": {
