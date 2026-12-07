@@ -9,6 +9,17 @@ import requests
 # ==========================================
 # CONFIGURATION (Loaded from GitHub Secrets & Variables)
 # ==========================================
+def get_int_env(name, default):
+    raw = os.environ.get(name, "").strip()
+    if not raw:
+        return default
+    try:
+        return int(raw)
+    except ValueError:
+        print(f"[CONFIG WARNING] Invalid integer for {name}='{raw}'; using default {default}.")
+        return default
+
+
 API_TOKEN = os.environ["CR_API_TOKEN"]
 WEBHOOK_URL = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
 CLAN_TAG = os.environ["CLAN_TAG"].strip().upper()
@@ -16,9 +27,9 @@ if not CLAN_TAG.startswith("#"):
     CLAN_TAG = "#" + CLAN_TAG
 ADMIN_ROLE_ID = os.environ.get("ADMIN_ROLE_ID", "").strip()
 
-KICK_THRESHOLD = int(os.environ.get("KICK_THRESHOLD", 900))
-SAFE_THRESHOLD = int(os.environ.get("SAFE_THRESHOLD", 1800))
-ELDER_SAFE_THRESHOLD = int(os.environ.get("ELDER_SAFE_THRESHOLD", 2400))
+KICK_THRESHOLD = get_int_env("KICK_THRESHOLD", 900)
+SAFE_THRESHOLD = get_int_env("SAFE_THRESHOLD", 1800)
+ELDER_SAFE_THRESHOLD = get_int_env("ELDER_SAFE_THRESHOLD", 2400)
 BUFFER_MINUTES = 45
 LOGIN_COOLDOWN_MINUTES = 14
 EOW_FRESHNESS_HOURS = 48
@@ -115,6 +126,24 @@ def format_role(role):
         "elder": "Elder",
         "member": "Member",
     }.get(role, role.capitalize())
+
+
+def filter_valid_battles(battles):
+    """Skip empty or malformed Supercell battlelog entries and return (valid_battles, skipped_count)."""
+    if not isinstance(battles, list):
+        return [], 0
+    valid = []
+    skipped = 0
+    for b in battles:
+        if not isinstance(b, dict):
+            skipped += 1
+            continue
+        team = b.get("team")
+        if not isinstance(team, list) or not team or not isinstance(team[0], dict):
+            skipped += 1
+            continue
+        valid.append(b)
+    return valid, skipped
 
 
 def is_early_war_finished(war_state):
@@ -364,12 +393,15 @@ def check_today_war_decks_elsewhere(battles, war_state):
 
     decks_used = 0
     for b in battles:
-        if b.get("type") not in WAR_BATTLE_TYPES:
+        if not isinstance(b, dict) or b.get("type") not in WAR_BATTLE_TYPES:
             continue
         bt = parse_cr_time(b.get("battleTime"))
         if not bt or bt < day_start:
             continue
-        team_info = b.get("team", [{}])[0]
+        team = b.get("team")
+        if not isinstance(team, list) or not team or not isinstance(team[0], dict):
+            continue
+        team_info = team[0]
         clan_tag = (team_info.get("clan") or {}).get("tag")
         if clan_tag == CLAN_TAG:
             continue
@@ -388,7 +420,12 @@ def check_opponent_spy(tag, battles, war_state):
     alerts = []
     seen_battlelog_opps = set()
     for b in battles:
-        clan_info = (b.get("team", [{}])[0].get("clan") or {})
+        if not isinstance(b, dict):
+            continue
+        team = b.get("team")
+        if not isinstance(team, list) or not team or not isinstance(team[0], dict):
+            continue
+        clan_info = (team[0].get("clan") or {})
         c_tag = clan_info.get("tag")
         if c_tag in opponents and c_tag not in seen_battlelog_opps:
             seen_battlelog_opps.add(c_tag)
@@ -588,9 +625,11 @@ def vet_new_joiner(member, war_start, war_end, target_season, target_section, wa
     clean_tag = tag.replace("#", "")
     rapi_url = f"https://royaleapi.com/player/{clean_tag}"
 
-    battles = api_get(f"/players/{encode_tag(tag)}/battlelog")
-    if battles is None:
+    raw_battles = api_get(f"/players/{encode_tag(tag)}/battlelog")
+    if raw_battles is None:
         return "Pending", None, True, None
+
+    battles, skipped_battles = filter_valid_battles(raw_battles)
 
     badge, in_social = get_social_badge(tag, load_json(SOCIALS_FILE, {}))
     social_note = get_social_vetting_note(in_social)
@@ -603,6 +642,11 @@ def vet_new_joiner(member, war_start, war_end, target_season, target_section, wa
         )
     spy_alerts = check_opponent_spy(tag, battles, war_state)
     warning_lines.extend(spy_alerts)
+    if skipped_battles > 0:
+        entry_word = "entry" if skipped_battles == 1 else "entries"
+        warning_lines.append(
+            f"ℹ️ **Battlelog Notice:** Skipped **{skipped_battles}** empty/malformed battle {entry_word} returned by Supercell."
+        )
     warning_block = ("\n".join(warning_lines) + "\n\n") if warning_lines else ""
 
     war_window_clans = []
@@ -616,7 +660,7 @@ def vet_new_joiner(member, war_start, war_end, target_season, target_section, wa
             if oldest_bt is None or bt < oldest_bt:
                 oldest_bt = bt
             if war_start <= bt < war_end:
-                clan_info = b.get("team", [{}])[0].get("clan")
+                clan_info = b["team"][0].get("clan")
                 if clan_info and clan_info.get("tag"):
                     c_tag = clan_info["tag"]
                     if c_tag not in war_window_clans:
@@ -829,7 +873,8 @@ def post_daily_eod_report(war_day_num, roster, war_state, socials, is_live=False
 
         logins = info.get("login_count", 0)
         last_seen = parse_cr_time(info.get("last_seen"))
-        logged_in_today = logins > 0 or (last_seen and day_start and last_seen >= day_start)
+        logged_in_today = logins > 0 or decks > 0 or (last_seen and day_start and last_seen >= day_start)
+        effective_logins = max(logins, 1) if logged_in_today else logins
 
         current_medals = info.get("fame", 0)
         elongated_medals = round(current_medals * (war_day_num / avail_days))
@@ -857,7 +902,7 @@ def post_daily_eod_report(war_day_num, roster, war_state, socials, is_live=False
             "role": info.get("role", "member"),
             "decks": decks,
             "skipped": 4 - decks,
-            "logins": logins,
+            "logins": effective_logins,
             "elongated_medals": elongated_medals,
             "now_str": now_str,
             "prev_medals_sort": prev_medals_sort,
@@ -936,7 +981,8 @@ def post_daily_eod_report(war_day_num, roster, war_state, socials, is_live=False
 
         if logged_in_offenders:
             active_lines = [
-                f"• **{o['name']}** {o['badge']} (`{o['tag']}`){' 🛡️ *Excused*' if o['excused_today'] else ''} — **{o['logins']} logins** (Last: {o['last_seen_str']}) | "
+                f"• **{o['name']}** {o['badge']} (`{o['tag']}`){' 🛡️ *Excused*' if o['excused_today'] else ''} — "
+                f"**{o['logins']} {'login' if o['logins'] == 1 else 'logins'}** (Last: {o['last_seen_str']}) | "
                 f"Skipped **{o['skipped']}** ({o['decks']}/4) | Now: {o['now_str']} | Prev: **{o['prev_medals_str']}**"
                 for o in logged_in_offenders
             ]
@@ -1118,20 +1164,20 @@ def _grade_and_post_eow(roster, socials, participants, war_end, total_war_days=4
             ping=False,
         )
 
-    return war_end
+    return war_end, pinged
 
 
 def post_end_of_war_verdict(roster, socials, now_ist, deck_snapshot=None, excused_tags=None):
     rlog = api_get(f"/clans/{encode_tag(CLAN_TAG)}/riverracelog?limit=1")
     if not rlog or not rlog.get("items"):
         print("[EOW DEFERRED] Failed to fetch riverracelog; will retry on next run.")
-        return None
+        return None, False
 
     latest = rlog["items"][0]
     war_end = parse_cr_time(latest.get("createdDate"))
     if not war_end or (now_ist - war_end) > timedelta(hours=EOW_FRESHNESS_HOURS):
         print(f"[EOW DEFERRED] Stale riverracelog (createdDate={latest.get('createdDate')}); will retry on next run.")
-        return None
+        return None, False
 
     participants = {}
     for standing in latest.get("standings", []):
@@ -1213,7 +1259,7 @@ def handle_manual_score(player_tag, score):
         color=color,
     )
 
-    if status in ("Orange", "Green"):
+    if status in ("Red", "Orange", "Green"):
         members_resp = api_get(f"/clans/{encode_tag(CLAN_TAG)}/members")
         if members_resp and members_resp.get("items"):
             live_tags = {m["tag"] for m in members_resp["items"]}
@@ -1335,8 +1381,8 @@ def handle_vet_applicant(player_tag, committed=False):
     war_state = load_json(WAR_STATE_FILE, {})
 
     if committed:
-        battles = api_get(f"/players/{encode_tag(tag)}/battlelog")
-        if battles is None:
+        raw_battles = api_get(f"/players/{encode_tag(tag)}/battlelog")
+        if raw_battles is None:
             send_discord_embed(
                 title=f"⚠️ Safety Check Interrupted: {player['name']}",
                 description=f"Temporary API error while fetching battlelog for `{player['tag']}`. Please retry.",
@@ -1344,6 +1390,14 @@ def handle_vet_applicant(player_tag, committed=False):
                 ping=False,
             )
             return
+
+        battles, skipped_battles = filter_valid_battles(raw_battles)
+        skipped_note = (
+            f"\nℹ️ **Battlelog Notice:** Skipped **{skipped_battles}** empty/malformed battle "
+            f"{'entry' if skipped_battles == 1 else 'entries'} returned by Supercell."
+            if skipped_battles > 0
+            else ""
+        )
 
         warning_lines = []
         decks_elsewhere = check_today_war_decks_elsewhere(battles, war_state)
@@ -1362,6 +1416,7 @@ def handle_vet_applicant(player_tag, committed=False):
                     f"**Player:** {player['name']} (`{player['tag']}`)\n"
                     f"**Commitment:** ✅ Confirmed ({SAFE_THRESHOLD}+ medals)\n\n"
                     + "\n".join(warning_lines)
+                    + skipped_note
                 ),
                 color=0xE74C3C if spy_alerts else 0xE67E22,
             )
@@ -1372,7 +1427,8 @@ def handle_vet_applicant(player_tag, committed=False):
                     f"**Player:** {player['name']} (`{player['tag']}`)\n"
                     f"**Spy Check:** ✅ Clean\n"
                     f"**Today's War Decks:** ✅ Clean (0/4 used elsewhere)\n"
-                    f"**Commitment:** ✅ Confirmed ({SAFE_THRESHOLD}+ medals)\n\n"
+                    f"**Commitment:** ✅ Confirmed ({SAFE_THRESHOLD}+ medals)"
+                    f"{skipped_note}\n\n"
                     f"👉 Accept in-game and tap **✅ Approve & Set Safe** in `#join-requests`."
                 ),
                 color=0x2ECC71,
@@ -1759,7 +1815,7 @@ def main():
                         if ex.get("section_index") == prev_sec
                     ]
                     eow_attempted_this_run = True
-                    eow_war_end = post_end_of_war_verdict(
+                    eow_war_end, eow_pinged = post_end_of_war_verdict(
                         roster, socials, now_ist, deck_snapshot, excused_tags=excused_tags
                     )
                     if eow_war_end:
@@ -1777,7 +1833,7 @@ def main():
                     send_clan_setting_reminder(
                         "Open",
                         "War Week has ended! Switch clan settings back to **Open** for Training Day recruiting.",
-                        ping=(eow_war_end is None),
+                        ping=(eow_war_end is None or not eow_pinged),
                     )
                 for store in (roster, departed):
                     for tag in store:
@@ -1794,7 +1850,9 @@ def main():
                         )
         elif curr_period_type in WAR_PERIOD_TYPES:
             war_state.pop("early_eow_section", None)
-            if war_state.pop("pending_eow", None):
+            expired_pending = war_state.pop("pending_eow", None)
+            if expired_pending:
+                clear_excuses_for_section(war_state, expired_pending.get("section_index"))
                 send_discord_embed(
                     title="⚠️ End-of-War Verdict Expired",
                     description=(
@@ -1839,7 +1897,7 @@ def main():
             clear_excuses_for_section(war_state, pending.get("section_index"))
             war_state.pop("pending_eow", None)
         else:
-            eow_war_end = post_end_of_war_verdict(
+            eow_war_end, _ = post_end_of_war_verdict(
                 roster,
                 socials,
                 now_ist,
@@ -1889,7 +1947,7 @@ def main():
             t for t, ex in (war_state.get("excused_players") or {}).items()
             if ex.get("section_index") == curr_section_idx
         ]
-        early_war_end = post_early_end_of_war_verdict(
+        early_war_end, early_pinged = post_early_end_of_war_verdict(
             roster, socials, race_resp, clan_finish_time, deck_snapshot, excused_tags=excused_tags
         )
         war_state["early_eow_section"] = curr_section_idx
@@ -1899,7 +1957,7 @@ def main():
         send_clan_setting_reminder(
             "Open",
             "The clan crossed **10,000 Movement Points** on Battle Day 3! Switch clan settings back to **Open** for recruiting (Day 4 is now treated as Training Day 0).",
-            ping=False,
+            ping=(not early_pinged),
         )
 
     refresh_opponent_spy_cache(race_resp, war_state)
