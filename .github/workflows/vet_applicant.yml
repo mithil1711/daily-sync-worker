@@ -32,9 +32,9 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           CLAN_TAG: ${{ vars.CLAN_TAG }}
           ADMIN_ROLE_ID: ${{ vars.ADMIN_ROLE_ID }}
-          KICK_THRESHOLD: ${{ vars.KICK_THRESHOLD }}
-          SAFE_THRESHOLD: ${{ vars.SAFE_THRESHOLD }}
-          ELDER_SAFE_THRESHOLD: ${{ vars.ELDER_SAFE_THRESHOLD }}
+          KICK_THRESHOLD: ${{ vars.KICK_THRESHOLD || '900' }}
+          SAFE_THRESHOLD: ${{ vars.SAFE_THRESHOLD || '1800' }}
+          ELDER_SAFE_THRESHOLD: ${{ vars.ELDER_SAFE_THRESHOLD || '2400' }}
         run: |
           if [ "${{ inputs.committed }}" = "true" ]; then
             python bot.py --vet-tag "${{ inputs.player_tag }}" --committed
