@@ -1,1572 +1,1266 @@
 {
-  "period_index": 34,
-  "period_type": "colosseum",
-  "day_start_ist": "2026-12-06T15:20:22+05:30",
+  "period_index": 0,
+  "period_type": "training",
+  "day_start_ist": "2026-12-07T15:40:23+05:30",
   "war_week_start_ist": "2026-12-03T15:20:23+05:30",
   "opponent_spy_cache": {
-    "week_key": "4|#8QQG2GG|#R2L9VL0C|#Y8UJL0|#YJJJCJP8",
+    "week_key": "0|#G0PCJCY8|#GJ0G9Q9|#PPVG8J0J",
     "incomplete": false,
     "opponents": {
-      "#8QQG2GG": "Bluescreen",
-      "#Y8UJL0": "B@n@n@ Roy@Le",
-      "#YJJJCJP8": "CHICKEN DINNER!",
-      "#R2L9VL0C": "Bolivia6to"
+      "#PPVG8J0J": "Battlefiel RD",
+      "#G0PCJCY8": "Game of thrones",
+      "#GJ0G9Q9": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
     },
     "players": {
-      "#99G0Q80CL": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#VGGG2CRYY": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#V28R09QVU": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#8U0YYU9": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#VRRQP28VG": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#YCL2GJ89": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#UQ2CCCU08": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#PYGQJU20": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#20LPLY8U0L": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#9LJ9G2UCP": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#UCJ2QRJG": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#88VR29JC": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#QL2QGLCQV": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#JC2QUQC88": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#20VVC8JCG": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#90Y8YYCL": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#V8JV98GQV": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#20VPP0YRUY": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#VR8JLCYYQ": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#80QQ88JQ": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#9GQL2Q9UY": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#LU98U2P2G": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#8PQ8JJJ0J": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#J0Y9QQ89Y": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#PQJC2PPJ9": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#V9VUVURC2": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#YU0YUJY0G": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#LQJQG2UR": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#VQV98VLUJ": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#8CVY2QLLP": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#QG0L9YV0P": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#8PUQGG0UQ": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#JCURR002R": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#QP2G2L80Y": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#J90YPLL2Q": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#8RVR22VU0": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#PG8GGLGV9": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#9R8UJRQ82": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#VJPV89Q9P": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#20PG0VG9Y9": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#2LL28UR82": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#8RGY8QCVQ": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#JY9QR8GJL": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#8RVLQ8V9Q": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#JR2R088QU": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#9G9YLCPCV": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#CUY0Q9G0V": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#JCRJPJ2QU": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#29GGJP00C": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#GCVP22Y8U": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#92PJP8V8": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#JVQR0VP2": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#JG99P88JV": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#90C8R2P99": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#VLYULRQPQ": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#RP20LRCY": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#LRR2UPQJY": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#8JJ889Y": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#2Q8GCQ0YQ": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#UGJLP2JU9": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#2CCYRPL2": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#2Y9CVRY2U": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#28PPCQJ9G": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#GR9CQRRV": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#20VC0VP0PJ": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#CJ8RYVQU2": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#RYVU02CCR": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#9GJY0GGYJ": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#89YJURYJY": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#98L8U02P": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#RJV9J9929": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#VPPC9UJ0J": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#PCYJUJ0R": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#U8LQYJ00P": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#2P9U9LJUV": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#2VRPUL28P": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#PJPYRLV8": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#UQR02CYJP": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#JQRRCJ0R9": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#U2JCPULQ": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#YVJ2Y9U0": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#JC9U0C809": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 1
       },
-      "#JPPQJ2L2J": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#Q0UGPLRJ9": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
+        "weeks_ago": 1
+      },
+      "#P02Y0QPL2": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
+        "weeks_ago": 1
+      },
+      "#UCCLL8202": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
+        "weeks_ago": 1
+      },
+      "#92C0U02U": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 2
       },
-      "#CU9RP009J": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#QRQULVPP": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 2
       },
-      "#8C2U0PJQ": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
-        "weeks_ago": 2
-      },
-      "#208QPRLP00": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#GL9YGYJYR": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 3
       },
-      "#PJUP2CGRC": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
+      "#9UQQU2UP": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 3
       },
-      "#VG8RYR9U9": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
-        "weeks_ago": 3
-      },
-      "#U29YVP9GL": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
-        "weeks_ago": 3
-      },
-      "#VJCG8VL9Q": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
-        "weeks_ago": 3
-      },
-      "#G9URJGP9V": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
-        "weeks_ago": 5
-      },
-      "#20G2UPLQGC": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
-        "weeks_ago": 5
-      },
-      "#29PYL0L9P": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
-        "weeks_ago": 6
-      },
-      "#JPYPPL9QJ": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
-        "weeks_ago": 6
-      },
-      "#U9QV99QVY": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
-        "weeks_ago": 6
-      },
-      "#9CVGPRPR0": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
-        "weeks_ago": 6
-      },
-      "#CUL0GYYUC": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
-        "weeks_ago": 7
-      },
-      "#JU2L9YJ9P": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
-        "weeks_ago": 7
-      },
-      "#UJV00G00L": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
-        "weeks_ago": 8
-      },
-      "#2J8UPUJ8": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
-        "weeks_ago": 8
-      },
-      "#PR9VPC0": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
-        "weeks_ago": 8
-      },
-      "#99Q0QQGPJ": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
-        "weeks_ago": 9
-      },
-      "#LPUYY2J8J": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
-        "weeks_ago": 9
-      },
-      "#V0JUVU0U0": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
-        "weeks_ago": 10
-      },
-      "#QPGYVPP2L": {
-        "clan_tag": "#8QQG2GG",
-        "clan_name": "Bluescreen",
-        "weeks_ago": 10
-      },
-      "#88P0J8YJ": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#8Q9PYLPUV": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#PV298LJVG": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#8GYUCV0V": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#200U8G28C0": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#28QJPUCPP": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#UCJG9VGLY": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#RPYP9Y0J": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#VYY80GVL": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#9VU2LGULR": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#C0GP09VRC": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#YJ2UYQRP": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#2R2UGQJV2": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#Y9VPJQCG": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#PJ0G08J2J": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#R90R2VP9P": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#VLC0RVYJ0": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#QQ8CPUQG": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#9U28JVG9": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#VR0009VG8": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#VJCJ8220U": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#8R92CGQPR": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#2LU992VCJ": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#PY29Q2YVG": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#P0V88PJLU": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#P0VVURV9J": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#VP0PR0V0Y": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#VCULVYLLR": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 1
-      },
-      "#RGVU29QQ": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 2
-      },
-      "#9UY0GC2G": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 2
-      },
-      "#2JVQGVRQ": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 2
-      },
-      "#2QGCYLJV8": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 2
-      },
-      "#YGYP09JJ": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 3
-      },
-      "#P9UP0PG88": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 3
-      },
-      "#RPV9G2JC": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 3
-      },
-      "#URUU82U80": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 3
-      },
-      "#GV0VJ9998": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 3
-      },
-      "#PPPGU9G9P": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 3
-      },
-      "#88Y8RL0P": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
+      "#2QP8P09LQ": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 4
       },
-      "#PPV92RL09": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
+      "#2PJ9VGPPU": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 4
       },
-      "#CG80RLGJ0": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
+      "#8PUVC9J8V": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
+        "weeks_ago": 4
+      },
+      "#9RPGJ28CQ": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
+        "weeks_ago": 4
+      },
+      "#RQV2QCRPR": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 5
       },
-      "#V9JGUCRRG": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 5
-      },
-      "#200YQU20PJ": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 5
-      },
-      "#98LLRQ8YJ": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 5
-      },
-      "#CVCQRGU8P": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 5
-      },
-      "#YYV9JVQQR": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
+      "#9QJR2QQUG": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 6
       },
-      "#VJ90YP2L8": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
+      "#2UQU28YG2": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 6
       },
-      "#V2QGQUGC": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
+      "#9RCR8UJJ8": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 6
       },
-      "#YY8UJ": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
+      "#R20VRVPPR": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 6
       },
-      "#V0YR0GLJ8": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
+      "#UPRPVQPRV": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
+        "weeks_ago": 6
+      },
+      "#CQU29R2QL": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
+        "weeks_ago": 6
+      },
+      "#2YVVYUG0Y": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
+        "weeks_ago": 6
+      },
+      "#GQCPCVRG": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
+        "weeks_ago": 6
+      },
+      "#RLCR220UC": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 7
       },
-      "#VJGCGCR9U": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
+      "#ULJCPVQ9": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 7
       },
-      "#20PQRPJYPJ": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
+      "#2UR8RUY8R": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 7
       },
-      "#9L2U98L9Y": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 7
-      },
-      "#JR2292UYP": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 8
-      },
-      "#2Y0U8GJRY": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 8
-      },
-      "#U88QUY2LL": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 8
-      },
-      "#R8G8UQ0U": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
+      "#GYCQLPLJ": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 9
       },
-      "#VYQR0GJ": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
+      "#J0YCPGP9Y": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 9
       },
-      "#JVJC8UVL": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
+      "#VRJYVR09": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 10
       },
-      "#8QUCV0JJ2": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
+      "#VJPCP0P9G": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 10
       },
-      "#GJLPQ2LGL": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
+      "#VPYYLRPJ8": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 10
       },
-      "#VR2G098UG": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
+      "#PYULP8RVC": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD",
         "weeks_ago": 10
       },
-      "#VGVR9G2YR": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 10
-      },
-      "#LCQL8R2PL": {
-        "clan_tag": "#Y8UJL0",
-        "clan_name": "B@n@n@ Roy@Le",
-        "weeks_ago": 10
-      },
-      "#VUU9Y0G8J": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#JQ0GQVCG9": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#29RYUP2Q": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#CJJQ88Y9G": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#9CPV8UVGQ": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#V8VP8RCG8": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#VQY9GJR9V": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#2J2RU2VRG": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#PL8GCJVUV": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#9GU9RQ8LU": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#Y8LRPGP2": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#28RPY900": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#GGQV2U8VJ": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#LYL98YQQU": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#28UURLQLC": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#9QLQJC92L": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#2029PCUYPQ": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#UGGGUPRJG": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#2CRGQGRYG": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#GQCUR8928": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#9RVLRLR8": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#UP8LYQCRC": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#2JLQJRLY": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#CYRRRC8GL": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#2RJVJ9L2": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#20VVQ0G9": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#P0PRYV82G": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#UU0JCYV0U": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#VQ2RGRC0J": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#LYQ2L0CY9": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#8RRGY2P9Q": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#V20Q9LQJV": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#20L2GCJV2L": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#RC82YPQVG": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#G9JUC9GUY": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#PLVYRJVL": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#P8PGGQVUC": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#8UGPJUPYR": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#YU9Y9PLU": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#QP88UVVUV": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#8JUJ9G9V": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#UGGRGU9VU": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#20Q0CPGYPL": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#VYLR0YVCG": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#V8V0QCYCL": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#U8VR2JGRG": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#29LPGLJ2J": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#VRR2UCQGV": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#20LQG90LU9": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#PCYR0GPR": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#8QQ82RGU": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#JJV202RQ0": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#CLU082YL8": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#CJRGUYRRC": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#RQ2QPPU8": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#GRYJQJCRP": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#9PL8R98UC": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#JCU80VRCV": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#JYPQGPJRY": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#P00CRR0U": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#PL9Q98VJ": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#8PYULQJYJ": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 1
       },
-      "#220J99L0JL": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#8UL2Q0UY": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 1
+      },
+      "#U2VQQVJVG": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 1
+      },
+      "#88UYQ822Q": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 1
+      },
+      "#VP2YRJC9C": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 1
+      },
+      "#UJLYV9RYP": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 1
+      },
+      "#UP0QCVCGR": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 1
+      },
+      "#8G2GJJY9J": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 1
+      },
+      "#8V9VCUU2L": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 1
+      },
+      "#2PQ88G0V0": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 1
+      },
+      "#RCYVCVCRL": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 1
+      },
+      "#208LQU8JVG": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 1
+      },
+      "#9RUGRGLU8": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 1
+      },
+      "#UYPG8G9Q9": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 1
+      },
+      "#VVJ0YLPRG": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 1
+      },
+      "#2080RPJUU0": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 1
+      },
+      "#VRYLG228J": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 1
+      },
+      "#YJUQJ9V9": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 1
+      },
+      "#PR00P9VPG": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 2
       },
-      "#8YC02YUU": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#JUL9C00Q0": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 2
       },
-      "#QG8RYUCYL": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#CUPLQYCQ2": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 2
+      },
+      "#JR989LUQQ": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 2
+      },
+      "#VG89RRV02": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 2
+      },
+      "#UGLQ0YUCR": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 3
       },
-      "#J8RRJ2GG2": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#URGR2RYL2": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 4
+      },
+      "#Q8U8PYC": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 4
+      },
+      "#C2LG22YQR": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 4
+      },
+      "#CV8PRUVLC": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 5
       },
-      "#20CP82R0LJ": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#VGC00Y88U": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 5
       },
-      "#RCQLU2LGJ": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
-        "weeks_ago": 5
-      },
-      "#V09PY8CY": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
-        "weeks_ago": 5
-      },
-      "#PUGYYYL0": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
-        "weeks_ago": 5
-      },
-      "#9VUQ2PRCL": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#90LRQPRGC": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 6
       },
-      "#VRQRGL09C": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#RLCCVQQGG": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 6
       },
-      "#80PQRQGYQ": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#QL0GULQR": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 6
       },
-      "#2U200Y909": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
-        "weeks_ago": 6
-      },
-      "#CVGCQP0UG": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
-        "weeks_ago": 6
-      },
-      "#8PLVYYJJQ": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
-        "weeks_ago": 6
-      },
-      "#LCULYUCV": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
-        "weeks_ago": 6
-      },
-      "#202Y28VY9Y": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#UU2LLUYVJ": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 7
       },
-      "#UU9CV08QR": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#YVL2RUGY": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 7
+      },
+      "#JQ8GCU89P": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 7
+      },
+      "#8VJ8QC29P": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 7
+      },
+      "#VY22QU0YU": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 7
+      },
+      "#200LVPYUPU": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 7
+      },
+      "#UCUYPGG9P": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 7
+      },
+      "#UVR2PL288": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 8
       },
-      "#J9Q2U8UJR": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#QG8UYQ8P": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 8
       },
-      "#VVRGQCCCP": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
-        "weeks_ago": 8
-      },
-      "#QJGU2UJLQ": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
-        "weeks_ago": 8
-      },
-      "#VJ22GLJRL": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
-        "weeks_ago": 8
-      },
-      "#PL98PPU9Q": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#UV90YVC": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 9
       },
-      "#RRGLL0GVC": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#98YLQ2VJJ": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 9
       },
-      "#P92QYQJ8R": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#2YP0PCPGJ": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 9
       },
-      "#2QGCRY22C": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#U29Q20VU9": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 9
       },
-      "#20GPJUQ9L0": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#V0GCGQQJQ": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 9
       },
-      "#PPGYGG9PU": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
-        "weeks_ago": 9
-      },
-      "#J2PYC2CR8": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
-        "weeks_ago": 9
-      },
-      "#R0J0UGR99": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
-        "weeks_ago": 9
-      },
-      "#UVV9YRJY9": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#2LGULPJCP": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 10
       },
-      "#9Y8UYYGL": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#2LJC8PQJ2": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 10
       },
-      "#CC98JC99C": {
-        "clan_tag": "#YJJJCJP8",
-        "clan_name": "CHICKEN DINNER!",
+      "#CPC2YGRJ9": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
         "weeks_ago": 10
       },
-      "#VV9QL8LL9": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#980QY8900": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones",
+        "weeks_ago": 10
+      },
+      "#222VV2YRL": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 1
       },
-      "#2P99Y0Q8J": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#Y88LQ82CP": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 1
       },
-      "#L80RLC8LQ": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#UJ0GCGVCV": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 1
       },
-      "#809P2LQ2Q": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#VGUYCVQYR": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 1
       },
-      "#QYP0C2QVC": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#28R0RPC09": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 1
       },
-      "#9P8JC8L8C": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#Q2GVRYJG2": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 1
       },
-      "#CRGVPGRLC": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#UGY8U8JYP": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 1
       },
-      "#9QU80GVP8": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#YCGQJ909": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 1
       },
-      "#90998RCUV": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#8CUVCC0V9": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 1
       },
-      "#99VCPL2LV": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#RLJ8RRJPU": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 1
       },
-      "#CQJGGY08": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#RQJV9LV98": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 1
       },
-      "#U8PJU09LG": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#UY2990C8Y": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 1
       },
-      "#JPC2YYQPY": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#8UUGJCRY": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 1
       },
-      "#2P9UQ8JPV": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#PQJUPQYRG": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#8Q2JVUPR": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#20JRYR8GU": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#22P0URYCG": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#8JJYVRPY": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#YL000Q2PU": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#YRYQYR20": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#92YU8J0C9": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#28VLU2JJG": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#UQ92CJP": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#LYYVYRVP9": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#YQR8JLGG0": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#9YURRRRVL": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#Q9J8GV2UJ": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#8U20LCULP": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#L9Y2QQ9VU": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#RRU0PQRLC": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#R9V0PG2JV": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#Y99C2RQLL": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#CP9UCUUQ2": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#8JQC8RLCG": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#V9L928CCV": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 1
+      },
+      "#98QJG9J9R": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 2
       },
-      "#8UU289R0U": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#UUJ9Y2JLC": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 2
       },
-      "#CUC88U222": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#2CPG22CGJ": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 2
       },
-      "#PRPU8YLG": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#8R2Y9RYQR": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 2
       },
-      "#J080V8YGQ": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#UUP98PYCY": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 2
       },
-      "#V9R0RYVPV": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#80YUVVUQ": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 2
       },
-      "#U2JJRL92V": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#JV2LJ0QV": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 2
       },
-      "#CUCRC0J9L": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#9CJ8CRCUU": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 2
       },
-      "#299G229UQ": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#CCYR9CVQJ": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 2
       },
-      "#JPRG9L0QP": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 2
-      },
-      "#202G9J0JVV": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 2
-      },
-      "#G20P9UYG": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 2
-      },
-      "#9UJRC8UGG": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 2
-      },
-      "#URVP22088": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 2
-      },
-      "#VL20GRY0J": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 2
-      },
-      "#89URLL2PL": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 2
-      },
-      "#8LRJPLC9L": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 2
-      },
-      "#2LC9VPJQ8": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 2
-      },
-      "#V2YY8JPRQ": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 2
-      },
-      "#LCJ9LQVL": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 2
-      },
-      "#JL9LPGUL": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 2
-      },
-      "#PCV8G088": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 2
-      },
-      "#GPPQ0QLYR": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 2
-      },
-      "#VUQPYUG0": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 2
-      },
-      "#9G290J2LG": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 2
-      },
-      "#90CPJ2V0": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 2
-      },
-      "#980CGC9V9": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 2
-      },
-      "#JUQ82JYCG": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 2
-      },
-      "#GJ9CR20Q": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#82JCPPPP9": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 3
       },
-      "#8GC928G80": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#G208ULCLP": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 3
       },
-      "#VGLRP998L": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#209LVCP092": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 3
       },
-      "#99CVQRRJC": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#C9GQV2V2G": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 3
       },
-      "#YCLGPLQ2R": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#VJR0PL8VJ": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 3
       },
-      "#QVYCVY929": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#2LLQL0YY0": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 3
       },
-      "#YGCGV88RC": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#2UPUVU8CQ": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 3
+      },
+      "#820UVYQYQ": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 3
+      },
+      "#JPCPRG992": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 4
       },
-      "#9CUUCGQPL": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#9VU02JPPU": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 4
       },
-      "#UVYL0P2QU": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#20LUG9GP8P": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 4
       },
-      "#LURQ2RVYC": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#99R09V229": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 4
       },
-      "#VRJY90VUJ": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 4
-      },
-      "#YPR8CJ2LV": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 4
-      },
-      "#RRYG8PLV2": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 4
-      },
-      "#V0GQG8R9P": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 4
-      },
-      "#JQPPCCYVL": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 4
-      },
-      "#UP8JUL0UV": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 4
-      },
-      "#UJGRGGR2R": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 4
-      },
-      "#20VLRR82P": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 4
-      },
-      "#U992L8QUV": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 4
-      },
-      "#98VR2VVUR": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#UCJLRCQV": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 5
       },
-      "#828JQ2U28": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#2C0QLCVYC": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 5
       },
-      "#CY8QV0LR2": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#G8Y9LLC8U": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 5
       },
-      "#2VPV0LY2U": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#GL2QGJJGP": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 5
       },
-      "#U2UL0RLYL": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#209U2PLU20": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 5
       },
-      "#980Y9GJC": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#20GLUUU209": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 5
       },
-      "#89GLLV88U": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#VJ2JGLRGJ": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 5
       },
-      "#VVY2UP28Y": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#VYYQVC2VU": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 5
       },
-      "#JYUYV908U": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#JRCVRGVYY": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 5
       },
-      "#8VCCPJCYR": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#YPYPCULLJ": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 5
       },
-      "#2L88UU9PQ": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#GJYUUJVQR": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 5
       },
-      "#9GVRLR2GR": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#2RVGPGVR2": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 5
       },
-      "#2QJUQYQP9": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#VUPRGCY2R": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 5
+      },
+      "#YUPPCC9C8": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 6
       },
-      "#82UVCQL9": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#JJPPGQU8": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 6
       },
-      "#JC8YU0Y9Y": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#Y2YP8J0GL": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 6
       },
-      "#CR9G8LVLC": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#YCGRRV9J0": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 6
       },
-      "#2L2PV9YY": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#Q9LQ9RP9J": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 6
       },
-      "#9P8PU2RUQ": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#UL2LY08VC": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 6
+      },
+      "#2UVG228GQ": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 6
+      },
+      "#GL8U9L0UR": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 6
+      },
+      "#QGUV0Q9YC": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 7
       },
-      "#UQP82Q0VY": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#UVRJ8LLR9": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 7
       },
-      "#URJ92JLU0": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#2GCLVV29J": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 7
       },
-      "#2000C890P0": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#VPGLRGPQJ": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 7
       },
-      "#2LRGU298Y": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#20PJRUG0YQ": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 7
       },
-      "#20YRJ8QCP": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#200CU829V9": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 7
       },
-      "#CGU8QYQ0J": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#URPR228Q9": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 7
       },
-      "#200RRCUQQY": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#99RPVG2GV": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 7
       },
-      "#JPP29V0C8": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#QVGR8J0G2": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
+        "weeks_ago": 7
+      },
+      "#GLLQGRUQY": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 8
       },
-      "#2PU9PGQ22": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#PPQRGPRPP": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 8
       },
-      "#UY288V2L8": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#20CJLU22UU": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 8
       },
-      "#JLUR998G": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#8Y9JJQ2C8": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 8
       },
-      "#8GQVUC0P2": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 8
-      },
-      "#2J8PVCQ8": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 8
-      },
-      "#2PVVJ920Q": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 8
-      },
-      "#V9RCJ298U": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 8
-      },
-      "#ULYP8Y9PY": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 8
-      },
-      "#PGU0UC9PY": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 8
-      },
-      "#8GV0LLG2J": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 8
-      },
-      "#ULLUU2GQC": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 8
-      },
-      "#PPP0QVRLQ": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 8
-      },
-      "#UYVQQQ20R": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#G2VJQVPU8": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 9
       },
-      "#V00GPU2P": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#VYQJ9L0J9": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 9
       },
-      "#8U82JCLCU": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#RP89V2LVC": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 9
       },
-      "#8YL890P9": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#LUPYV9GVY": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 9
       },
-      "#9R08C902Y": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#YGPCPGRU8": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 9
       },
-      "#YYY2LP0PV": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#9UUQYJGL8": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 9
       },
-      "#VUC0C8PP8": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#2VUPCYQGV": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 9
       },
-      "#JVUYCJGYR": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 9
-      },
-      "#G880Q9LQU": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 9
-      },
-      "#8G8R9RY8G": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#Q9JP88QVV": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 10
       },
-      "#V8P02CLJ8": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 10
-      },
-      "#JUP0LRRQJ": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 10
-      },
-      "#RQPLU999Q": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 10
-      },
-      "#PP8VUJ0LL": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 10
-      },
-      "#UQ2VC9YPU": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 10
-      },
-      "#VGCQU9GYP": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 10
-      },
-      "#VCLQPV98G": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 10
-      },
-      "#2Y9Y0220C": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 10
-      },
-      "#28PYV2VLP": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 10
-      },
-      "#90YGRGGGL": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
-        "weeks_ago": 10
-      },
-      "#9URLRJ9CQ": {
-        "clan_tag": "#R2L9VL0C",
-        "clan_name": "Bolivia6to",
+      "#JC0LV2LY0": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
         "weeks_ago": 10
       }
     },
     "current_week_players": {}
   },
-  "section_index": 4,
+  "section_index": 0,
   "daily_standings": [
     {
       "tag": "#8QQG2GG",
