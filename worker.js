@@ -92,7 +92,7 @@ export default {
       }
 
       if (cmd === "report") {
-        const gh = await dispatchWorkflow(env, "cw2_bot.yml", { report: "true" });
+        const gh = await dispatchWorkflow(env, "cw2_bot.yml", { force_report: "true" });
         return jsonResponse({
           type: 4,
           data: {
@@ -749,7 +749,11 @@ function normalizeCRTag(raw) {
 
 function checkCardAge(messageTimestamp, maxHours) {
   if (!messageTimestamp) return null;
-  const ageHours = (Date.now() - new Date(messageTimestamp).getTime()) / 36e5;
+  const tsMs = new Date(messageTimestamp).getTime();
+  if (!Number.isFinite(tsMs)) {
+    return `⚠️ **Card Timestamp Invalid:** Could not verify how old this request is. Ask the player to submit a fresh request or use \`/score\` manually.`;
+  }
+  const ageHours = (Date.now() - tsMs) / 36e5;
   if (ageHours > maxHours) {
     const daysOld = Math.floor(ageHours / 24);
     return `⚠️ **Card Expired (${daysOld}d old):** This request is older than ${maxHours}h and cannot be auto-approved. Ask the player to submit a fresh request or use \`/score\` manually.`;
