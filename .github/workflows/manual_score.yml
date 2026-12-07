@@ -7,7 +7,7 @@ on:
         description: 'Player Tag (e.g. #2PP)'
         required: true
         type: string
-      last_war_score:
+      medals:
         description: 'Last War Medals from RoyaleAPI (e.g. 1400)'
         required: true
         type: number
@@ -44,7 +44,7 @@ jobs:
           SAFE_THRESHOLD: ${{ vars.SAFE_THRESHOLD }}
           ELDER_SAFE_THRESHOLD: ${{ vars.ELDER_SAFE_THRESHOLD }}
           ADMIN_ROLE_ID: ${{ vars.ADMIN_ROLE_ID }}
-        run: python bot.py --manual-tag "${{ inputs.player_tag }}" --manual-score "${{ inputs.last_war_score }}"
+        run: python bot.py --manual-tag "${{ inputs.player_tag }}" --manual-score "${{ inputs.medals }}"
 
       - name: Commit updated roster
         run: |
