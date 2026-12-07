@@ -471,6 +471,8 @@ def post_hold_kick_suggestion(roster, war_state, socials, trigger_name, trigger_
             "badge": get_social_badge(tag, socials)[0],
             "url": f"https://royaleapi.com/player/{tag.replace('#', '')}",
             "needs_vetting": bool(info.get("needs_vetting")),
+            "partial_score": info.get("partial_score"),
+            "partial_decks": info.get("partial_decks", 0),
         }
         for tag, info in roster.items()
         if info.get("status") == "Pending"
@@ -481,7 +483,12 @@ def post_hold_kick_suggestion(roster, war_state, socials, trigger_name, trigger_
             if m["needs_vetting"]:
                 action_note = "⏳ *Auto-vetting queued for next poll*"
             else:
-                action_note = f"[RoyaleAPI]({m['url']}) — `/score tag:{m['tag']} medals:<score>`"
+                captured_note = (
+                    f"Captured: **{m['partial_score']} medals** ({m['partial_decks']} decks) | "
+                    if m["partial_score"] is not None
+                    else ""
+                )
+                action_note = f"{captured_note}[RoyaleAPI]({m['url']}) — `/score tag:{m['tag']} medals:<score>`"
             pending_lines.append(
                 f"• **{m['name']}** ({m['role']}) {m['badge']} (`{m['tag']}`) — {action_note}"
             )
@@ -583,7 +590,7 @@ def vet_new_joiner(member, war_start, war_end, target_season, target_section, wa
 
     battles = api_get(f"/players/{encode_tag(tag)}/battlelog")
     if battles is None:
-        return "Pending", None, True
+        return "Pending", None, True, None
 
     badge, in_social = get_social_badge(tag, load_json(SOCIALS_FILE, {}))
     social_note = get_social_vetting_note(in_social)
@@ -655,7 +662,7 @@ def vet_new_joiner(member, war_start, war_end, target_season, target_section, wa
             color=0xE74C3C if spy_alerts else 0x95A5A6,
             url=rapi_url,
         )
-        return "Pending", None, False
+        return "Pending", None, False, None
 
     total_fame = 0
     total_decks = 0
@@ -667,7 +674,7 @@ def vet_new_joiner(member, war_start, war_end, target_season, target_section, wa
 
         rlog = api_get(f"/clans/{encode_tag(c_tag)}/riverracelog?limit=3")
         if rlog is None:
-            return "Pending", None, True
+            return "Pending", None, True, None
 
         matched_war = None
         for item in rlog.get("items", []):
@@ -698,19 +705,25 @@ def vet_new_joiner(member, war_start, war_end, target_season, target_section, wa
             clan_notes.append(f"{c_label}: 0 medals (left mid-war or 0 attacks)")
 
     status, verdict, color = classify_score(total_fame)
-    if spy_alerts:
-        color = 0xE74C3C
+    is_partial_pending = status != "Green" and oldest_bt is not None and oldest_bt > war_start
 
     truncation_note = ""
-    if status != "Green" and oldest_bt and oldest_bt > war_start:
-        action_hint = "before deciding" if is_applicant else "before kicking"
+    if is_partial_pending:
+        status = "Pending"
+        verdict = "⚪ PENDING"
+        color = 0x95A5A6
+        action_hint = "before deciding" if is_applicant else "to finalize"
         score_hint = "" if is_applicant else " & run `/score`"
         truncation_note = (
             f"\n\n⚠️ **Partial Battlelog** (reaches back to {fmt_ist_date(oldest_bt)} — earlier clan(s) may be missing):\n"
             f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})** {action_hint}:\n"
-            f"• **An unlisted clan is shown?** Add its score to the total above (≤16 decks){score_hint}.\n"
-            f"• **Only a clan listed above is shown?** Earlier clan is untracked — check **latest moving avg**{score_hint}."
+            f"• **Unlisted last-week clan shown?** Add its score to the **{total_fame}** captured above (≤16 battle decks){score_hint}.\n"
+            f"• **RoyaleAPI is stale / missing last week (or shows no other clan)?** Trust the **{total_fame}** captured from Supercell{score_hint} "
+            f"(only use **latest moving avg** if an earlier clan is clearly untracked)."
         )
+
+    if spy_alerts:
+        color = 0xE74C3C
 
     desc = (
         f"{warning_block}"
@@ -725,8 +738,10 @@ def vet_new_joiner(member, war_start, war_end, target_season, target_section, wa
         title=f"{spy_prefix}{'Applicant' if is_applicant else 'New Joiner'} Vetting: {name} — {verdict}",
         description=desc,
         color=color,
+        url=rapi_url if is_partial_pending else None,
     )
-    return status, total_fame, False
+    partial_info = {"score": total_fame, "decks": total_decks} if is_partial_pending else None
+    return status, (None if is_partial_pending else total_fame), False, partial_info
 
 
 # ==========================================
@@ -1026,6 +1041,8 @@ def _grade_and_post_eow(roster, socials, participants, war_end, total_war_days=4
         roster[tag].pop("needs_vetting", None)
         roster[tag].pop("vetting_queued_at", None)
         roster[tag].pop("vetting_delay_alerted", None)
+        roster[tag].pop("partial_score", None)
+        roster[tag].pop("partial_decks", None)
 
         if role == "leader":
             roster[tag]["status"] = "Green"
@@ -1184,6 +1201,8 @@ def handle_manual_score(player_tag, score):
     roster[tag].pop("needs_vetting", None)
     roster[tag].pop("vetting_queued_at", None)
     roster[tag].pop("vetting_delay_alerted", None)
+    roster[tag].pop("partial_score", None)
+    roster[tag].pop("partial_decks", None)
     save_json(ROSTER_FILE, roster)
 
     name = roster[tag]["name"]
@@ -1370,7 +1389,7 @@ def handle_vet_applicant(player_tag, committed=False):
         )
         return
 
-    _, _, retry_needed = vet_new_joiner(
+    _, _, retry_needed, _ = vet_new_joiner(
         {"tag": player["tag"], "name": player["name"]},
         war_start,
         war_end,
@@ -1415,6 +1434,8 @@ def handle_approve_joiner(player_tag):
         roster[tag].pop("needs_vetting", None)
         roster[tag].pop("vetting_queued_at", None)
         roster[tag].pop("vetting_delay_alerted", None)
+        roster[tag].pop("partial_score", None)
+        roster[tag].pop("partial_decks", None)
         save_json(ROSTER_FILE, roster)
 
         name = roster[tag]["name"]
@@ -1459,6 +1480,8 @@ def handle_approve_joiner(player_tag):
         departed[tag].pop("needs_vetting", None)
         departed[tag].pop("vetting_queued_at", None)
         departed[tag].pop("vetting_delay_alerted", None)
+        departed[tag].pop("partial_score", None)
+        departed[tag].pop("partial_decks", None)
         save_json(DEPARTED_FILE, departed)
 
     preapproved = war_state.setdefault("preapproved_joiners", {})
@@ -1524,6 +1547,8 @@ def handle_excuse_player(player_tag, days_str):
     if is_post_eow_save:
         roster[tag]["status"] = "Green"
         roster[tag]["last_war_score"] = max(roster[tag].get("last_war_score") or 0, SAFE_THRESHOLD)
+        roster[tag].pop("partial_score", None)
+        roster[tag].pop("partial_decks", None)
         save_json(ROSTER_FILE, roster)
         send_discord_embed(
             title=f"🛡️ Post-EOW Excuse Approved: {name}",
@@ -1947,7 +1972,7 @@ def main():
         if war_start is None:
             war_start, war_end, target_season, target_section = get_last_completed_war_window()
         if war_start:
-            status, score, retry_needed = vet_new_joiner(
+            status, score, retry_needed, partial_info = vet_new_joiner(
                 member,
                 war_start,
                 war_end,
@@ -1960,6 +1985,12 @@ def main():
                 return
             roster[tag]["status"] = status
             roster[tag]["last_war_score"] = score
+            if partial_info:
+                roster[tag]["partial_score"] = partial_info["score"]
+                roster[tag]["partial_decks"] = partial_info["decks"]
+            else:
+                roster[tag].pop("partial_score", None)
+                roster[tag].pop("partial_decks", None)
             roster[tag].pop("needs_vetting", None)
             roster[tag].pop("vetting_queued_at", None)
             roster[tag].pop("vetting_delay_alerted", None)
@@ -2025,6 +2056,8 @@ def main():
                     restored.pop("needs_vetting", None)
                     restored.pop("vetting_queued_at", None)
                     restored.pop("vetting_delay_alerted", None)
+                    restored.pop("partial_score", None)
+                    restored.pop("partial_decks", None)
 
                 roster[tag] = restored
 
@@ -2053,12 +2086,24 @@ def main():
                     badge, in_social = get_social_badge(tag, socials)
                     social_note = get_social_vetting_note(in_social)
                     rapi_url = f"https://royaleapi.com/player/{tag.replace('#', '')}"
+                    p_score = restored.get("partial_score")
+                    p_decks = restored.get("partial_decks", 0)
+                    if p_score is not None:
+                        pending_detail = (
+                            f"**Captured Last War (Partial):** **{p_score} medals** ({p_decks} decks)\n"
+                            f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})** — add any unlisted last-week clan to **{p_score}** "
+                            f"(or use **{p_score}** directly if RoyaleAPI is stale/missing last week) & run `/score tag:{tag} medals:<score>`."
+                        )
+                    else:
+                        pending_detail = (
+                            f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})** for **exact last week war medals** "
+                            f"(or **latest moving avg** if not in a clan that week) & run `/score tag:{tag} medals:<score>`."
+                        )
                     send_discord_embed(
                         title=f"🔎 Pending Player Rejoined: {m['name']}",
                         description=(
                             f"**Player:** {m['name']} ({format_role(m['role'])}) {badge} (`{tag}`)\n"
-                            f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})** for **exact last week war medals** "
-                            f"(or **latest moving avg** if not in a clan that week) & run `/score tag:{tag} medals:<score>`."
+                            f"{pending_detail}"
                             f"{social_note}"
                         ),
                         color=0x95A5A6,
