@@ -49,9 +49,16 @@ jobs:
           SAFE_THRESHOLD: ${{ vars.SAFE_THRESHOLD || '1800' }}
           ELDER_SAFE_THRESHOLD: ${{ vars.ELDER_SAFE_THRESHOLD || '2400' }}
           ADMIN_ROLE_ID: ${{ vars.ADMIN_ROLE_ID }}
-        run: python bot.py --excuse-tag "${{ inputs.player_tag }}" --excuse-days "${{ inputs.days }}" --excuse-week "${{ inputs.war_week }}"
+          PLAYER_TAG: ${{ inputs.player_tag }}
+          EXCUSE_DAYS: ${{ inputs.days }}
+          WAR_WEEK: ${{ inputs.war_week }}
+        run: python bot.py --excuse-tag "$PLAYER_TAG" --excuse-days "$EXCUSE_DAYS" --excuse-week "$WAR_WEEK"
 
       - name: Commit updated data
+        env:
+          PLAYER_TAG: ${{ inputs.player_tag }}
+          EXCUSE_DAYS: ${{ inputs.days }}
+          WAR_WEEK: ${{ inputs.war_week }}
         run: |
           git config user.name "CW2 Bot"
           git config user.email "bot@users.noreply.github.com"
@@ -61,7 +68,8 @@ jobs:
             fi
           done
           if ! git diff --staged --quiet; then
-            git commit -m "Excuse ${{ inputs.player_tag }} (${{ inputs.war_week || 'current' }}, Battle Day(s) ${{ inputs.days }})"
+            WEEK_LABEL="${WAR_WEEK:-current}"
+            git commit -m "Excuse $PLAYER_TAG ($WEEK_LABEL, Battle Day(s) $EXCUSE_DAYS)"
             git pull --rebase --autostash origin main
             git push
           fi
