@@ -7,6 +7,11 @@ on:
         description: 'Approved Player Tag (e.g. #2PP)'
         required: true
         type: string
+      social_source:
+        description: 'Submission source (discord or instagram)'
+        required: false
+        default: 'discord'
+        type: string
 
 permissions:
   contents: write
@@ -41,11 +46,13 @@ jobs:
           ELDER_SAFE_THRESHOLD: ${{ vars.ELDER_SAFE_THRESHOLD || '2400' }}
           ADMIN_ROLE_ID: ${{ vars.ADMIN_ROLE_ID }}
           PLAYER_TAG: ${{ inputs.player_tag }}
-        run: python bot.py --approve-tag "$PLAYER_TAG"
+          SOCIAL_SOURCE: ${{ inputs.social_source }}
+        run: python bot.py --approve-tag "$PLAYER_TAG" --social-source "$SOCIAL_SOURCE"
 
       - name: Commit updated data
         env:
           PLAYER_TAG: ${{ inputs.player_tag }}
+          SOCIAL_SOURCE: ${{ inputs.social_source }}
         run: |
           git config user.name "CW2 Bot"
           git config user.email "bot@users.noreply.github.com"
@@ -55,7 +62,8 @@ jobs:
             fi
           done
           if ! git diff --staged --quiet; then
-            git commit -m "Pre-approve committed joiner $PLAYER_TAG"
+            SRC_LABEL="${SOCIAL_SOURCE:-discord}"
+            git commit -m "Pre-approve committed joiner $PLAYER_TAG ($SRC_LABEL)"
             git pull --rebase --autostash origin main
             git push
           fi
