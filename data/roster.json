@@ -958,5 +958,23 @@
     "last_war_score": 1300,
     "last_war_actual_score": null,
     "last_war_days": 4
+  },
+  "#YYL28J9RU": {
+    "name": "Nami_Haitham",
+    "role": "member",
+    "joined_at": "2026-12-09T02:00:30+05:30",
+    "last_seen": "2026-12-09T01:58:51+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "daily_decks": {},
+    "fame": 0,
+    "status": "Pending",
+    "last_war_score": null,
+    "last_war_actual_score": null,
+    "last_war_days": 4
   }
 }
