@@ -1,1 +1,36 @@
-{}
+{
+  "#LCYVGYRY": {
+    "tag": "#LCYVGYRY",
+    "name": "Undead",
+    "role": "member",
+    "left_at": "2026-12-08T21:15:30+05:30",
+    "exit_cycle_week": "2026-12-10",
+    "appeal_war_week": "2026-12-03",
+    "appeal_war_week_label": "Dec 03 \u2013 Dec 07",
+    "appeal_days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "appeal_days_label": "Full War (All Battle Days)",
+    "phase_type": "training",
+    "phase_label": "Training Day",
+    "exit_timing": "post_war",
+    "eval_days": 4,
+    "avail_days": 4,
+    "actual_score": 900,
+    "projected_score": 900,
+    "was_projected": false,
+    "override_score": 900,
+    "status_at_exit": "Orange",
+    "day_breakdown": "",
+    "skipped_last_day": false,
+    "was_excused": false,
+    "appeal_required": true,
+    "override_status": "Orange",
+    "appeal_approved": false,
+    "summary": "Training Day \u2014 Status: Orange (900 medals)",
+    "instant_detected": false
+  }
+}

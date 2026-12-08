@@ -205,5 +205,26 @@
     "last_war_actual_score": null,
     "last_war_days": 4,
     "left_at": "2026-12-08T16:00:26+05:30"
+  },
+  "#LCYVGYRY": {
+    "name": "Undead",
+    "role": "member",
+    "joined_at": "2026-11-25T18:08:10+05:30",
+    "last_seen": "2026-12-08T13:10:57+05:30",
+    "login_count": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "status": "Orange",
+    "last_war_score": 900,
+    "decks_prev_days": 0,
+    "fame": 0,
+    "boat_attacks": 0,
+    "prev_day_decks": 3,
+    "prev_day_logins": 3,
+    "last_login_counted_at": null,
+    "last_war_actual_score": 900,
+    "last_war_days": 4,
+    "training_decks": 0,
+    "left_at": "2026-12-08T21:15:30+05:30"
   }
 }
