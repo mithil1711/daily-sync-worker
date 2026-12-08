@@ -187,5 +187,23 @@
     "last_war_actual_score": null,
     "last_war_days": 4,
     "left_at": "2026-12-08T15:15:22+05:30"
+  },
+  "#Y2LGJ92GP": {
+    "name": "Tyson",
+    "role": "member",
+    "joined_at": "2026-12-08T15:45:21+05:30",
+    "last_seen": "2026-12-08T15:41:49+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "fame": 0,
+    "status": "Red",
+    "last_war_score": 0,
+    "last_war_actual_score": null,
+    "last_war_days": 4,
+    "left_at": "2026-12-08T16:00:26+05:30"
   }
 }
