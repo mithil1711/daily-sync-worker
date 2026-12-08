@@ -139,13 +139,13 @@ export default {
                 title: "📝 Missed War Excuses & Kick Appeals",
                 color: 0xE67E22,
                 description:
-                  "Use this channel for **both** war excuses and war-kick appeals:\n\n" +
+                  "Use this channel for **both** war excuses and war-kick appeals (for yourself or on behalf of an **Instagram** clan member):\n\n" +
                   "• **🛡️ Still in Clan (Avoid Kick):** Going to miss upcoming Battle Days, or already missed attacks in the current / previous war.\n" +
                   "• **🔄 Kicked for Missing War (Mid-War or After Day 4):** Want to rejoin after a war kick? Submit your appeal here instead of `#join-requests`. Once a Co-Leader approves your card, simply send a join request in-game (72h Safe rejoin pass applied automatically).\n\n" +
                   "**Before you submit:**\n" +
-                  "• You must confirm you will complete the clan's **minimum required war medals** next war week.\n" +
-                  "• Select the exact **War Week** and **Battle Day(s)** you missed or will miss, and explain your reason.\n" +
-                  "• Co-Leaders will tap **✅ Approve & Protect** or **❌ Reject** on your card.",
+                  "• You must confirm the player will complete the clan's **minimum required war medals** next war week.\n" +
+                  "• Select the exact **War Week** and **Battle Day(s)** missed or to be missed, and explain the reason.\n" +
+                  "• Co-Leaders will tap **✅ Approve & Protect** or **❌ Reject** on the card.",
               },
             ],
             components: [
@@ -177,8 +177,8 @@ export default {
                 color: 0x3498DB,
                 description:
                   `⚠️ **Kicked for missing war (during Battle Days or after Day 4)?**\n` +
-                  `Do **not** apply here — submit your appeal in **${APPEALS_CHANNEL}** instead.\n\n` +
-                  "**🙋 Join / Rejoin Myself:** Joining as a new member, or rejoining after leaving peacefully (not kicked for war)? Confirm the minimum war medal requirement and submit your Player Tag for fast-track approval.\n\n" +
+                  `Do **not** apply here — submit an appeal in **${APPEALS_CHANNEL}** instead.\n\n` +
+                  "**🙋 Join / Rejoin (Discord or IG Proxy):** Joining as a new member, rejoining peacefully, or submitting on behalf of an **Instagram** member? Confirm the minimum war medal requirement and submit the Player Tag for fast-track approval.\n\n" +
                   "**🛡️ Forward In-Game Request:** Elders / Co-Leaders can forward an in-game join request tag here for automatic full vetting.",
               },
             ],
@@ -220,12 +220,49 @@ export default {
           type: 4,
           data: {
             flags: 64,
-            content: "**Do you confirm you will complete the clan's minimum required war medals next war week?**",
+            content: "**Who is this missed-war excuse or kick appeal for?**",
             components: [
               {
                 type: 1,
                 components: [
-                  { type: 2, style: 3, custom_id: "missed_war_commit_yes", label: "Yes, I commit" },
+                  {
+                    type: 2,
+                    style: 3,
+                    custom_id: "missed_war_src:discord",
+                    label: "Myself (Discord)",
+                    emoji: { name: "🙋" },
+                  },
+                  {
+                    type: 2,
+                    style: 1,
+                    custom_id: "missed_war_src:instagram",
+                    label: "Instagram Member (Proxy)",
+                    emoji: { name: "📸" },
+                  },
+                ],
+              },
+            ],
+          },
+        });
+      }
+
+      if (customId.startsWith("missed_war_src:")) {
+        const source = normalizeSocialSource(customId.split(":")[1]);
+        const promptText =
+          source === "instagram"
+            ? "**Has the Instagram member confirmed they will complete the clan's minimum required war medals next war week?**"
+            : "**Do you confirm you will complete the clan's minimum required war medals next war week?**";
+        const yesLabel = source === "instagram" ? "Yes, they confirmed" : "Yes, I commit";
+
+        return jsonResponse({
+          type: 7,
+          data: {
+            content: promptText,
+            components: [
+              {
+                type: 1,
+                components: [
+                  { type: 2, style: 3, custom_id: `missed_war_commit_yes:${source}`, label: yesLabel },
                   { type: 2, style: 4, custom_id: "missed_war_commit_no", label: "No" },
                 ],
               },
@@ -244,19 +281,21 @@ export default {
         });
       }
 
-      if (customId === "missed_war_commit_yes") {
+      if (customId === "missed_war_commit_yes" || customId.startsWith("missed_war_commit_yes:")) {
+        const source = normalizeSocialSource(customId.split(":")[1]);
         const weekOptions = getWarWeekOptions();
+        const proxyTag = source === "instagram" ? " *(Instagram Proxy)*" : "";
         return jsonResponse({
           type: 7,
           data: {
-            content: "**Step 1 of 2 — Select the War Week (Thu–Mon) for your excuse or kick appeal:**",
+            content: `**Step 1 of 2${proxyTag} — Select the War Week (Thu–Mon) for this excuse or kick appeal:**`,
             components: [
               {
                 type: 1,
                 components: [
                   {
                     type: 3,
-                    custom_id: "missed_war_week_select",
+                    custom_id: `missed_war_week_select:${source}`,
                     placeholder: "Choose the War Week...",
                     min_values: 1,
                     max_values: 1,
@@ -269,22 +308,24 @@ export default {
         });
       }
 
-      if (customId === "missed_war_week_select") {
+      if (customId === "missed_war_week_select" || customId.startsWith("missed_war_week_select:")) {
+        const source = normalizeSocialSource(customId.split(":")[1]);
         const selectedWeek = (interaction.data?.values || [])[0] || "";
         const weekLabel = formatWarWeekLabel(selectedWeek);
+        const proxyTag = source === "instagram" ? " *(Instagram Proxy)*" : "";
         return jsonResponse({
           type: 7,
           data: {
             content:
-              `**Step 2 of 2 — War Week:** \`${weekLabel}\`\n` +
-              `**Select the Battle Day(s) you missed or will miss:** *(pick Full War for post-Day-4 kicks, or select multiple days)*`,
+              `**Step 2 of 2${proxyTag} — War Week:** \`${weekLabel}\`\n` +
+              `**Select the Battle Day(s) missed or to be missed:** *(pick Full War for post-Day-4 kicks, or select multiple days)*`,
             components: [
               {
                 type: 1,
                 components: [
                   {
                     type: 3,
-                    custom_id: `missed_war_days_select:${selectedWeek}`,
+                    custom_id: `missed_war_days_select:${selectedWeek}:${source}`,
                     placeholder: "Choose Battle Day(s)...",
                     min_values: 1,
                     max_values: 5,
@@ -308,13 +349,17 @@ export default {
       }
 
       if (customId === "missed_war_days_select" || customId.startsWith("missed_war_days_select:")) {
-        const selectedWeek = customId.includes(":") ? (customId.split(":")[1] || "") : "";
+        const parts = customId.split(":");
+        const selectedWeek = parts[1] || "";
+        const source = normalizeSocialSource(parts[2]);
         const selectedDays = normalizeDaysCsv(interaction.data?.values || []);
+        const isIg = source === "instagram";
+
         return jsonResponse({
           type: 9,
           data: {
-            custom_id: `missed_war_modal:${selectedWeek}:${selectedDays}`,
-            title: "Missed War Excuse / Appeal",
+            custom_id: `missed_war_modal:${selectedWeek}:${selectedDays}:${source}`,
+            title: isIg ? "IG Proxy: Missed War / Appeal" : "Missed War Excuse / Appeal",
             components: [
               {
                 type: 1,
@@ -322,7 +367,7 @@ export default {
                   {
                     type: 4,
                     custom_id: "player_tag",
-                    label: "Player Tag Only (No Name)",
+                    label: isIg ? "Instagram Member's Player Tag Only" : "Player Tag Only (No Name)",
                     style: 1,
                     placeholder: "e.g. #2PP0G89",
                     required: true,
@@ -338,7 +383,9 @@ export default {
                     custom_id: "reason",
                     label: "Reason for Missing",
                     style: 2,
-                    placeholder: "Briefly explain why you missed or will miss war attacks...",
+                    placeholder: isIg
+                      ? "Briefly explain the IG member's reason for missing war attacks..."
+                      : "Briefly explain why you missed or will miss war attacks...",
                     required: true,
                     max_length: 400,
                   },
@@ -356,13 +403,54 @@ export default {
           data: {
             flags: 64,
             content:
-              `**Do you commit to completing the clan's minimum required war medals every war week?**\n` +
-              `*(If you were kicked for missing war, cancel here and appeal in **${APPEALS_CHANNEL}** instead.)*`,
+              `**Who is this join / rejoin request for?**\n` +
+              `*(If the player was kicked for missing war, cancel here and appeal in **${APPEALS_CHANNEL}** instead.)*`,
             components: [
               {
                 type: 1,
                 components: [
-                  { type: 2, style: 3, custom_id: "join_self_commit_yes", label: "Yes, I commit" },
+                  {
+                    type: 2,
+                    style: 3,
+                    custom_id: "join_self_src:discord",
+                    label: "Myself (Discord)",
+                    emoji: { name: "🙋" },
+                  },
+                  {
+                    type: 2,
+                    style: 1,
+                    custom_id: "join_self_src:instagram",
+                    label: "Instagram Member (Proxy)",
+                    emoji: { name: "📸" },
+                  },
+                ],
+              },
+            ],
+          },
+        });
+      }
+
+      if (customId.startsWith("join_self_src:")) {
+        const source = normalizeSocialSource(customId.split(":")[1]);
+        const isIg = source === "instagram";
+        const promptText = isIg
+          ? `**Has the Instagram member committed to completing the clan's minimum required war medals every war week?**\n*(If they were kicked for missing war, cancel here and submit their appeal in **${APPEALS_CHANNEL}** instead.)*`
+          : `**Do you commit to completing the clan's minimum required war medals every war week?**\n*(If you were kicked for missing war, cancel here and appeal in **${APPEALS_CHANNEL}** instead.)*`;
+
+        return jsonResponse({
+          type: 7,
+          data: {
+            content: promptText,
+            components: [
+              {
+                type: 1,
+                components: [
+                  {
+                    type: 2,
+                    style: 3,
+                    custom_id: `join_self_commit_yes:${source}`,
+                    label: isIg ? "Yes, they commit" : "Yes, I commit",
+                  },
                   { type: 2, style: 4, custom_id: "join_self_commit_no", label: "No" },
                 ],
               },
@@ -381,12 +469,14 @@ export default {
         });
       }
 
-      if (customId === "join_self_commit_yes") {
+      if (customId === "join_self_commit_yes" || customId.startsWith("join_self_commit_yes:")) {
+        const source = normalizeSocialSource(customId.split(":")[1]);
+        const isIg = source === "instagram";
         return jsonResponse({
           type: 9,
           data: {
-            custom_id: "join_self_modal",
-            title: "Join / Rejoin Request",
+            custom_id: `join_self_modal:${source}`,
+            title: isIg ? "IG Proxy: Join / Rejoin Request" : "Join / Rejoin Request",
             components: [
               {
                 type: 1,
@@ -394,7 +484,7 @@ export default {
                   {
                     type: 4,
                     custom_id: "player_tag",
-                    label: "Player Tag Only (No Name)",
+                    label: isIg ? "Instagram Member's Player Tag Only" : "Player Tag Only (No Name)",
                     style: 1,
                     placeholder: "e.g. #2PP0G89",
                     required: true,
@@ -448,7 +538,8 @@ export default {
         }
 
         const adminId = interaction.member?.user?.id || interaction.user?.id;
-        const [action, rawTag] = customId.split(":");
+        const [action, rawTag, rawSource] = customId.split(":");
+        const source = normalizeSocialSource(rawSource);
         const existingEmbed = interaction.message?.embeds?.[0] || { description: "" };
 
         if (isCardAlreadyActioned(existingEmbed)) {
@@ -465,7 +556,10 @@ export default {
           }
 
           runInBackground((async () => {
-            const gh = await dispatchWorkflow(env, "approve_joiner.yml", { player_tag: rawTag });
+            const gh = await dispatchWorkflow(env, "approve_joiner.yml", {
+              player_tag: rawTag,
+              social_source: source,
+            });
             if (!gh.ok) {
               await sendFollowupMessage(interaction, {
                 flags: 64,
@@ -473,13 +567,14 @@ export default {
               });
               return;
             }
+            const socialLabel = source === "instagram" ? "Instagram" : "Discord";
             await editOriginalInteraction(interaction, {
               embeds: [
                 {
                   ...existingEmbed,
                   color: 0x2ECC71,
                   description: `${existingEmbed.description}\n\n✅ **Approved & Set Safe** by <@${adminId}>`,
-                  footer: { text: "Pre-approved in bot (Green / SAFE_THRESHOLD + Discord social synced)." },
+                  footer: { text: `Pre-approved in bot (Green / SAFE_THRESHOLD + ${socialLabel} social synced).` },
                 },
               ],
               components: [],
@@ -538,6 +633,7 @@ export default {
         const rawTag = parts[1];
         const daysCsv = parts[2] || "1,2,3,4";
         const weekStr = parts[3] || "";
+        const source = normalizeSocialSource(parts[4]);
         const existingEmbed = interaction.message?.embeds?.[0] || { description: "" };
 
         if (isCardAlreadyActioned(existingEmbed)) {
@@ -556,6 +652,7 @@ export default {
           const workflowInputs = {
             player_tag: rawTag,
             days: daysCsv,
+            social_source: source,
           };
           if (weekStr) {
             workflowInputs.war_week = weekStr;
@@ -570,13 +667,17 @@ export default {
               });
               return;
             }
+            const footerText =
+              source === "instagram"
+                ? "Queued in bot (Instagram social synced + excuse/72h Safe rejoin pass — check admin channel)."
+                : "Queued in bot (excuse applied or 72h Safe rejoin pass granted — check admin channel).";
             await editOriginalInteraction(interaction, {
               embeds: [
                 {
                   ...existingEmbed,
                   color: 0x2ECC71,
                   description: `${existingEmbed.description}\n\n✅ **Approved & Protected** by <@${adminId}>`,
-                  footer: { text: "Queued in bot (excuse applied or 72h Safe rejoin pass granted — check admin channel)." },
+                  footer: { text: footerText },
                 },
               ],
               components: [],
@@ -614,7 +715,7 @@ export default {
         }
       }
 
-      // Missed War / Kick Appeal Modal (supports both new `modal:week:days` and legacy `modal:days`)
+      // Missed War / Kick Appeal Modal (supports `modal:week:days:source`, `modal:week:days`, and legacy `modal:days`)
       if (modalId && modalId.startsWith("missed_war_modal:")) {
         const tag = normalizeCRTag(fields.player_tag);
         if (!tag) {
@@ -624,7 +725,7 @@ export default {
               flags: 64,
               content:
                 `❌ **Invalid Player Tag:** \`${(fields.player_tag || "").trim()}\`\n` +
-                `Enter **only your Clash Royale tag** (valid characters: \`0 2 8 9 P Y L Q G R J C U V\` — note: use zero \`0\`, not letter \`O\`).`,
+                `Enter **only the Clash Royale tag** (valid characters: \`0 2 8 9 P Y L Q G R J C U V\` — note: use zero \`0\`, not letter \`O\`).`,
             },
           });
         }
@@ -632,13 +733,19 @@ export default {
         const modalParts = modalId.split(":");
         let weekStr = "";
         let daysCsv = "1,2,3,4";
-        if (modalParts.length >= 3) {
+        let source = "discord";
+        if (modalParts.length >= 4) {
+          weekStr = modalParts[1] || "";
+          daysCsv = normalizeDaysCsv([modalParts[2] || "1,2,3,4"]);
+          source = normalizeSocialSource(modalParts[3]);
+        } else if (modalParts.length === 3) {
           weekStr = modalParts[1] || "";
           daysCsv = normalizeDaysCsv([modalParts[2] || "1,2,3,4"]);
         } else {
           daysCsv = normalizeDaysCsv([modalParts[1] || "1,2,3,4"]);
         }
 
+        const isIg = source === "instagram";
         const dayNums = daysCsv.split(",").filter(Boolean);
         const daysLabel = dayNums.length === 4 ? "All Battle Days (1–4)" : dayNums.map(d => `Battle Day ${d}`).join(", ");
         const weekLine = weekStr ? `**War Week:** ${formatWarWeekLabel(weekStr)}\n` : "";
@@ -652,10 +759,14 @@ export default {
             const isKickAppeal = Boolean(exitRec && exitRec.appeal_required && !exitRec.appeal_approved);
             const exitLine = exitRec ? `\n**📋 Bot Exit Record:** ${formatExitRecordCompact(exitRec)}` : "";
 
-            const cardTitle = isKickAppeal ? "🔄 Missed War Kick Appeal" : "📝 Missed War Excuse / Appeal";
+            const proxySuffix = isIg ? " (IG Proxy)" : "";
+            const cardTitle = (isKickAppeal ? "🔄 Missed War Kick Appeal" : "📝 Missed War Excuse / Appeal") + proxySuffix;
             const cardFooter = isKickAppeal
               ? "Co-Leaders: Approving clears their exit record & grants a 72h Safe rejoin pass."
               : "Co-Leaders: Tap Approve & Protect or Reject.";
+            const submitterLines = isIg
+              ? `**Submitted By (IG Proxy):** <@${userId}>\n**Social Source:** Instagram (\`[IG]\`)\n`
+              : `**Discord Member:** <@${userId}>\n`;
 
             await editOriginalInteraction(interaction, {
               allowed_mentions: { parse: [] },
@@ -664,7 +775,7 @@ export default {
                   title: cardTitle,
                   color: 0xE67E22,
                   description:
-                    `**Discord Member:** <@${userId}>\n` +
+                    `${submitterLines}` +
                     `**Player Tag:** \`${tag}\`\n` +
                     `${weekLine}` +
                     `**Battle Day(s):** ${daysLabel}\n` +
@@ -682,14 +793,14 @@ export default {
                     {
                       type: 2,
                       style: 3,
-                      custom_id: `missed_war_approve:${tag}:${daysCsv}:${weekStr}`,
+                      custom_id: `missed_war_approve:${tag}:${daysCsv}:${weekStr}:${source}`,
                       label: "Approve & Protect",
                       emoji: { name: "✅" },
                     },
                     {
                       type: 2,
                       style: 4,
-                      custom_id: `missed_war_reject:${tag}:${daysCsv}:${weekStr}`,
+                      custom_id: `missed_war_reject:${tag}:${daysCsv}:${weekStr}:${source}`,
                       label: "Reject",
                       emoji: { name: "❌" },
                     },
@@ -709,8 +820,10 @@ export default {
         return jsonResponse({ type: 5 });
       }
 
-      // Join / Rejoin Myself Modal (Committed Fast-Track + Upgrade A Instant Guidance)
-      if (modalId === "join_self_modal") {
+      // Join / Rejoin Myself Modal (Committed Fast-Track + IG Proxy + Upgrade A Instant Guidance)
+      if (modalId === "join_self_modal" || (modalId && modalId.startsWith("join_self_modal:"))) {
+        const source = normalizeSocialSource(modalId.split(":")[1]);
+        const isIg = source === "instagram";
         const tag = normalizeCRTag(fields.player_tag);
         if (!tag) {
           return jsonResponse({
@@ -719,7 +832,7 @@ export default {
               flags: 64,
               content:
                 `❌ **Invalid Player Tag:** \`${(fields.player_tag || "").trim()}\`\n` +
-                `Enter **only your Clash Royale tag** (valid characters: \`0 2 8 9 P Y L Q G R J C U V\` — note: use zero \`0\`, not letter \`O\`).`,
+                `Enter **only the Clash Royale tag** (valid characters: \`0 2 8 9 P Y L Q G R J C U V\` — note: use zero \`0\`, not letter \`O\`).`,
             },
           });
         }
@@ -738,12 +851,12 @@ export default {
                 flags: 64,
                 content:
                   `⚠️ **Appeal Required Before Rejoining (\`${tag}\`)**\n` +
-                  `Our records show you left / were kicked on **${leftStr}** — ${exitRec.phase_label || "Recent War"}.\n` +
+                  `Our records show \`${tag}\` left / was kicked on **${leftStr}** — ${exitRec.phase_label || "Recent War"}.\n` +
                   `• **Status & Score at Exit:** ${statusEmoji(exitRec.status_at_exit)} **${exitRec.status_at_exit || "Not Green"}** (${scoreStr})${decksLine}\n\n` +
-                  `👉 Please submit your reason in **${APPEALS_CHANNEL}** instead by selecting:\n` +
+                  `👉 Please submit the appeal in **${APPEALS_CHANNEL}** instead by selecting:\n` +
                   `• **War Week:** \`${exitRec.appeal_war_week_label || "Relevant War Week"}\`\n` +
                   `• **Battle Day(s):** \`${exitRec.appeal_days_label || "Full War (All Battle Days)"}\`\n\n` +
-                  `*Once a Co-Leader approves your appeal there, you'll automatically get a 72h Safe rejoin pass — no need to apply here again.*`,
+                  `*Once a Co-Leader approves the appeal there, a 72h Safe rejoin pass is applied automatically — no need to apply here again.*`,
               });
               return;
             }
@@ -761,14 +874,18 @@ export default {
               return;
             }
 
+            const submitterLines = isIg
+              ? `**Submitted By (IG Proxy):** <@${userId}>\n**Social Source:** Instagram (\`[IG]\`)\n`
+              : `**Discord Member:** <@${userId}>\n`;
+
             await editOriginalInteraction(interaction, {
               allowed_mentions: { parse: [] },
               embeds: [
                 {
-                  title: "🙋 Committed Join / Rejoin Request",
+                  title: isIg ? "🙋 Committed Join / Rejoin Request (IG Proxy)" : "🙋 Committed Join / Rejoin Request",
                   color: 0x3498DB,
                   description:
-                    `**Discord Member:** <@${userId}>\n` +
+                    `${submitterLines}` +
                     `**Player Tag:** \`${tag}\`\n` +
                     `**War Medal Commitment:** ✅ Confirmed\n` +
                     `**Auto Safety Check:** 🔎 Spy Check, Exit History & Today's War Decks queued in admin channel.`,
@@ -783,14 +900,14 @@ export default {
                     {
                       type: 2,
                       style: 3,
-                      custom_id: `join_self_approve:${tag}`,
+                      custom_id: `join_self_approve:${tag}:${source}`,
                       label: "Approve & Set Safe",
                       emoji: { name: "✅" },
                     },
                     {
                       type: 2,
                       style: 4,
-                      custom_id: `join_self_reject:${tag}`,
+                      custom_id: `join_self_reject:${tag}:${source}`,
                       label: "Reject",
                       emoji: { name: "❌" },
                     },
@@ -918,6 +1035,10 @@ function isCardAlreadyActioned(embed) {
     desc.includes("✅ **Accepted") ||
     desc.includes("❌ **Rejected")
   );
+}
+
+function normalizeSocialSource(raw) {
+  return String(raw || "").trim().toLowerCase() === "instagram" ? "instagram" : "discord";
 }
 
 function normalizeCRTag(raw) {
