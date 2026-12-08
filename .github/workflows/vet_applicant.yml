@@ -35,9 +35,11 @@ jobs:
           KICK_THRESHOLD: ${{ vars.KICK_THRESHOLD || '900' }}
           SAFE_THRESHOLD: ${{ vars.SAFE_THRESHOLD || '1800' }}
           ELDER_SAFE_THRESHOLD: ${{ vars.ELDER_SAFE_THRESHOLD || '2400' }}
+          PLAYER_TAG: ${{ inputs.player_tag }}
+          COMMITTED: ${{ inputs.committed }}
         run: |
-          if [ "${{ inputs.committed }}" = "true" ]; then
-            python bot.py --vet-tag "${{ inputs.player_tag }}" --committed
+          if [ "$COMMITTED" = "true" ]; then
+            python bot.py --vet-tag "$PLAYER_TAG" --committed
           else
-            python bot.py --vet-tag "${{ inputs.player_tag }}"
+            python bot.py --vet-tag "$PLAYER_TAG"
           fi
