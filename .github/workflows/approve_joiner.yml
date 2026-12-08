@@ -46,7 +46,11 @@ jobs:
         run: |
           git config user.name "CW2 Bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/roster.json data/war_state.json data/socials.json data/departed.json
+          for f in data/roster.json data/war_state.json data/socials.json data/departed.json data/exit_history.json; do
+            if [ -f "$f" ]; then
+              git add "$f"
+            fi
+          done
           if ! git diff --staged --quiet; then
             git commit -m "Pre-approve committed joiner ${{ inputs.player_tag }}"
             git pull --rebase --autostash origin main
