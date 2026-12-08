@@ -1,3 +1,8 @@
+const APPEALS_CHANNEL = "#missed-war-appeals";
+const IST_OFFSET_MS = 5.5 * 3600 * 1000;
+const EXIT_HISTORY_MAX_MS = 14 * 24 * 3600 * 1000;
+const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
 export default {
   async fetch(request, env) {
     if (request.method !== "POST") {
@@ -111,12 +116,15 @@ export default {
             allowed_mentions: { parse: [] },
             embeds: [
               {
-                title: "📝 Missed War / Absence Notice",
+                title: "📝 Missed War Excuses & Kick Appeals",
                 color: 0xE67E22,
                 description:
-                  "Going to miss Battle Day attacks or already missed them? Submit an absence notice below to avoid being kicked.\n\n" +
-                  "• You must confirm you will complete the clan's **minimum required war medals** next week.\n" +
-                  "• Select the exact **Battle Day(s)** you missed or will miss.\n" +
+                  "Use this channel for **both** war excuses and war-kick appeals:\n\n" +
+                  "• **🛡️ Still in Clan (Avoid Kick):** Going to miss upcoming Battle Days, or already missed attacks in the current / previous war.\n" +
+                  "• **🔄 Kicked for Missing War (Mid-War or After Day 4):** Want to rejoin after a war kick? Submit your appeal here instead of `#join-requests`. Once a Co-Leader approves your card, simply send a join request in-game (72h Safe rejoin pass applied automatically).\n\n" +
+                  "**Before you submit:**\n" +
+                  "• You must confirm you will complete the clan's **minimum required war medals** next war week.\n" +
+                  "• Select the exact **War Week** and **Battle Day(s)** you missed or will miss, and explain your reason.\n" +
                   "• Co-Leaders will tap **✅ Approve & Protect** or **❌ Reject** on your card.",
               },
             ],
@@ -128,7 +136,7 @@ export default {
                     type: 2,
                     style: 1,
                     custom_id: "missed_war_open",
-                    label: "Report Missed War / Absence",
+                    label: "Submit Excuse / Kick Appeal",
                     emoji: { name: "📝" },
                   },
                 ],
@@ -148,7 +156,9 @@ export default {
                 title: "⚔️ Clan Join & Rejoin Requests",
                 color: 0x3498DB,
                 description:
-                  "**🙋 Join / Rejoin Myself:** Joining from Discord? Confirm the minimum war medal requirement and submit your Player Tag for fast-track approval.\n\n" +
+                  `⚠️ **Kicked for missing war (during Battle Days or after Day 4)?**\n` +
+                  `Do **not** apply here — submit your appeal in **${APPEALS_CHANNEL}** instead.\n\n` +
+                  "**🙋 Join / Rejoin Myself:** Joining as a new member, or rejoining after leaving peacefully (not kicked for war)? Confirm the minimum war medal requirement and submit your Player Tag for fast-track approval.\n\n" +
                   "**🛡️ Forward In-Game Request:** Elders / Co-Leaders can forward an in-game join request tag here for automatic full vetting.",
               },
             ],
@@ -184,13 +194,13 @@ export default {
     if (interaction.type === 3) {
       const customId = interaction.data.custom_id;
 
-      // --- MISSED WAR PANEL FLOW ---
+      // --- MISSED WAR / APPEALS PANEL FLOW ---
       if (customId === "missed_war_open") {
         return jsonResponse({
           type: 4,
           data: {
             flags: 64,
-            content: "**Do you confirm you will complete the clan's minimum required war medals next week?**",
+            content: "**Do you confirm you will complete the clan's minimum required war medals next war week?**",
             components: [
               {
                 type: 1,
@@ -208,28 +218,62 @@ export default {
         return jsonResponse({
           type: 7,
           data: {
-            content: "❌ Absence protection requires committing to next week's minimum war medals. Submission cancelled.",
+            content: "❌ Excuse protection / kick appeals require committing to next week's minimum war medals. Submission cancelled.",
             components: [],
           },
         });
       }
 
       if (customId === "missed_war_commit_yes") {
+        const weekOptions = getWarWeekOptions();
         return jsonResponse({
           type: 7,
           data: {
-            content: "**Select the Battle Day(s) you missed or will miss:** *(you can select multiple)*",
+            content: "**Step 1 of 2 — Select the War Week (Thu–Mon) for your excuse or kick appeal:**",
             components: [
               {
                 type: 1,
                 components: [
                   {
                     type: 3,
-                    custom_id: "missed_war_days_select",
+                    custom_id: "missed_war_week_select",
+                    placeholder: "Choose the War Week...",
+                    min_values: 1,
+                    max_values: 1,
+                    options: weekOptions,
+                  },
+                ],
+              },
+            ],
+          },
+        });
+      }
+
+      if (customId === "missed_war_week_select") {
+        const selectedWeek = (interaction.data?.values || [])[0] || "";
+        const weekLabel = formatWarWeekLabel(selectedWeek);
+        return jsonResponse({
+          type: 7,
+          data: {
+            content:
+              `**Step 2 of 2 — War Week:** \`${weekLabel}\`\n` +
+              `**Select the Battle Day(s) you missed or will miss:** *(pick Full War for post-Day-4 kicks, or select multiple days)*`,
+            components: [
+              {
+                type: 1,
+                components: [
+                  {
+                    type: 3,
+                    custom_id: `missed_war_days_select:${selectedWeek}`,
                     placeholder: "Choose Battle Day(s)...",
                     min_values: 1,
-                    max_values: 4,
+                    max_values: 5,
                     options: [
+                      {
+                        label: "Full War / Post-War Kick (All 4 Days)",
+                        value: "1,2,3,4",
+                        description: "Missed full war, Day 3 early finish, or post-Day-4 kick appeal",
+                      },
                       { label: "Battle Day 1 (Thursday)", value: "1" },
                       { label: "Battle Day 2 (Friday)", value: "2" },
                       { label: "Battle Day 3 (Saturday)", value: "3" },
@@ -243,13 +287,14 @@ export default {
         });
       }
 
-      if (customId === "missed_war_days_select") {
-        const selectedDays = (interaction.data?.values || []).sort().join(",");
+      if (customId === "missed_war_days_select" || customId.startsWith("missed_war_days_select:")) {
+        const selectedWeek = customId.includes(":") ? (customId.split(":")[1] || "") : "";
+        const selectedDays = normalizeDaysCsv(interaction.data?.values || []);
         return jsonResponse({
           type: 9,
           data: {
-            custom_id: `missed_war_modal:${selectedDays}`,
-            title: "Missed War / Absence Notice",
+            custom_id: `missed_war_modal:${selectedWeek}:${selectedDays}`,
+            title: "Missed War Excuse / Appeal",
             components: [
               {
                 type: 1,
@@ -290,7 +335,9 @@ export default {
           type: 4,
           data: {
             flags: 64,
-            content: "**Do you commit to completing the clan's minimum required war medals every war week?**",
+            content:
+              `**Do you commit to completing the clan's minimum required war medals every war week?**\n` +
+              `*(If you were kicked for missing war, cancel here and appeal in **${APPEALS_CHANNEL}** instead.)*`,
             components: [
               {
                 type: 1,
@@ -447,17 +494,21 @@ export default {
         });
       }
 
-      // --- ADMIN VERDICT BUTTONS ON MISSED WAR CARDS ---
+      // --- ADMIN VERDICT BUTTONS ON MISSED WAR / APPEAL CARDS ---
       if (customId.startsWith("missed_war_approve:") || customId.startsWith("missed_war_reject:")) {
         if (!isAdminMember(interaction, env)) {
           return jsonResponse({
             type: 4,
-            data: { content: "⛔ Only Co-Leaders / Admins can approve or reject missed-war notices.", flags: 64 },
+            data: { content: "⛔ Only Co-Leaders / Admins can approve or reject missed-war appeals.", flags: 64 },
           });
         }
 
         const adminId = interaction.member?.user?.id || interaction.user?.id;
-        const [action, rawTag, daysCsv] = customId.split(":");
+        const parts = customId.split(":");
+        const action = parts[0];
+        const rawTag = parts[1];
+        const daysCsv = parts[2] || "1,2,3,4";
+        const weekStr = parts[3] || "";
         const existingEmbed = interaction.message?.embeds?.[0] || { description: "" };
 
         if (action === "missed_war_approve") {
@@ -466,10 +517,15 @@ export default {
             return jsonResponse({ type: 4, data: { content: ageErr, flags: 64 } });
           }
 
-          const gh = await dispatchWorkflow(env, "excuse_player.yml", {
+          const workflowInputs = {
             player_tag: rawTag,
-            days: daysCsv || "1,2,3,4",
-          });
+            days: daysCsv,
+          };
+          if (weekStr) {
+            workflowInputs.war_week = weekStr;
+          }
+
+          const gh = await dispatchWorkflow(env, "excuse_player.yml", workflowInputs);
           if (!gh.ok) {
             return jsonResponse({
               type: 4,
@@ -484,7 +540,7 @@ export default {
                   ...existingEmbed,
                   color: 0x2ECC71,
                   description: `${existingEmbed.description}\n\n✅ **Approved & Protected** by <@${adminId}>`,
-                  footer: { text: "Excused in bot for selected Battle Day(s) + EOW/50-50." },
+                  footer: { text: "Queued in bot (excuse applied or 72h Safe rejoin pass granted — check admin channel)." },
                 },
               ],
               components: [],
@@ -520,7 +576,7 @@ export default {
         }
       }
 
-      // Missed War Modal (day selection encoded in custom_id)
+      // Missed War / Kick Appeal Modal (supports both new `modal:week:days` and legacy `modal:days`)
       if (modalId && modalId.startsWith("missed_war_modal:")) {
         const tag = normalizeCRTag(fields.player_tag);
         if (!tag) {
@@ -535,9 +591,30 @@ export default {
           });
         }
 
-        const daysCsv = modalId.split(":")[1] || "1,2,3,4";
+        const modalParts = modalId.split(":");
+        let weekStr = "";
+        let daysCsv = "1,2,3,4";
+        if (modalParts.length >= 3) {
+          weekStr = modalParts[1] || "";
+          daysCsv = normalizeDaysCsv([modalParts[2] || "1,2,3,4"]);
+        } else {
+          daysCsv = normalizeDaysCsv([modalParts[1] || "1,2,3,4"]);
+        }
+
         const dayNums = daysCsv.split(",").filter(Boolean);
         const daysLabel = dayNums.length === 4 ? "All Battle Days (1–4)" : dayNums.map(d => `Battle Day ${d}`).join(", ");
+        const weekLine = weekStr ? `**War Week:** ${formatWarWeekLabel(weekStr)}\n` : "";
+
+        // Upgrade B: Auto-verify recent 2-week exit record on the card (graceful 1.5s timeout)
+        const exitHistory = await fetchExitHistory(env, 1500);
+        const exitRec = getFreshExitRecord(exitHistory, tag);
+        const isKickAppeal = Boolean(exitRec && exitRec.appeal_required && !exitRec.appeal_approved);
+        const exitLine = exitRec ? `\n**📋 Bot Exit Record:** ${formatExitRecordCompact(exitRec)}` : "";
+
+        const cardTitle = isKickAppeal ? "🔄 Missed War Kick Appeal" : "📝 Missed War Excuse / Appeal";
+        const cardFooter = isKickAppeal
+          ? "Co-Leaders: Approving clears their exit record & grants a 72h Safe rejoin pass."
+          : "Co-Leaders: Tap Approve & Protect or Reject.";
 
         return jsonResponse({
           type: 4,
@@ -545,15 +622,17 @@ export default {
             allowed_mentions: { parse: [] },
             embeds: [
               {
-                title: "📝 Missed War / Absence Notice",
+                title: cardTitle,
                 color: 0xE67E22,
                 description:
                   `**Discord Member:** <@${userId}>\n` +
                   `**Player Tag:** \`${tag}\`\n` +
-                  `**Excused Days Requested:** ${daysLabel}\n` +
+                  `${weekLine}` +
+                  `**Battle Day(s):** ${daysLabel}\n` +
                   `**Reason:** ${(fields.reason || "").trim()}\n` +
-                  `**Next Week Commitment:** ✅ Confirmed (minimum required war medals)`,
-                footer: { text: "Co-Leaders: Tap Approve & Protect or Reject." },
+                  `**Next Week Commitment:** ✅ Confirmed (minimum required war medals)` +
+                  `${exitLine}`,
+                footer: { text: cardFooter },
                 timestamp: new Date().toISOString(),
               },
             ],
@@ -564,14 +643,14 @@ export default {
                   {
                     type: 2,
                     style: 3,
-                    custom_id: `missed_war_approve:${tag}:${daysCsv}`,
+                    custom_id: `missed_war_approve:${tag}:${daysCsv}:${weekStr}`,
                     label: "Approve & Protect",
                     emoji: { name: "✅" },
                   },
                   {
                     type: 2,
                     style: 4,
-                    custom_id: `missed_war_reject:${tag}:${daysCsv}`,
+                    custom_id: `missed_war_reject:${tag}:${daysCsv}:${weekStr}`,
                     label: "Reject",
                     emoji: { name: "❌" },
                   },
@@ -582,7 +661,7 @@ export default {
         });
       }
 
-      // Join / Rejoin Myself Modal (Committed Fast-Track)
+      // Join / Rejoin Myself Modal (Committed Fast-Track + Upgrade A Instant Guidance)
       if (modalId === "join_self_modal") {
         const tag = normalizeCRTag(fields.player_tag);
         if (!tag) {
@@ -593,6 +672,29 @@ export default {
               content:
                 `❌ **Invalid Player Tag:** \`${(fields.player_tag || "").trim()}\`\n` +
                 `Enter **only your Clash Royale tag** (valid characters: \`0 2 8 9 P Y L Q G R J C U V\` — note: use zero \`0\`, not letter \`O\`).`,
+            },
+          });
+        }
+
+        // Upgrade A: Block unappealed former members immediately with exact appeal instructions (1.2s timeout)
+        const exitHistory = await fetchExitHistory(env, 1200);
+        const exitRec = getFreshExitRecord(exitHistory, tag);
+        if (exitRec && exitRec.appeal_required && !exitRec.appeal_approved) {
+          const leftStr = formatIstDateFromIso(exitRec.left_at);
+          const scoreStr = formatExitScore(exitRec);
+          const decksLine = exitRec.day_breakdown ? `\n• **Battle Day Decks:** ${exitRec.day_breakdown}` : "";
+          return jsonResponse({
+            type: 4,
+            data: {
+              flags: 64,
+              content:
+                `⚠️ **Appeal Required Before Rejoining (\`${tag}\`)**\n` +
+                `Our records show you left / were kicked on **${leftStr}** — ${exitRec.phase_label || "Recent War"}.\n` +
+                `• **Status & Score at Exit:** ${statusEmoji(exitRec.status_at_exit)} **${exitRec.status_at_exit || "Not Green"}** (${scoreStr})${decksLine}\n\n` +
+                `👉 Please submit your reason in **${APPEALS_CHANNEL}** instead by selecting:\n` +
+                `• **War Week:** \`${exitRec.appeal_war_week_label || "Relevant War Week"}\`\n` +
+                `• **Battle Day(s):** \`${exitRec.appeal_days_label || "Full War (All Battle Days)"}\`\n\n` +
+                `*Once a Co-Leader approves your appeal there, you'll automatically get a 72h Safe rejoin pass — no need to apply here again.*`,
             },
           });
         }
@@ -620,7 +722,7 @@ export default {
                   `**Discord Member:** <@${userId}>\n` +
                   `**Player Tag:** \`${tag}\`\n` +
                   `**War Medal Commitment:** ✅ Confirmed\n` +
-                  `**Auto Safety Check:** 🔎 Spy Check & Today's War Decks queued in admin channel.`,
+                  `**Auto Safety Check:** 🔎 Spy Check, Exit History & Today's War Decks queued in admin channel.`,
                 footer: { text: "Co-Leaders: Accept in-game, then tap Approve & Set Safe." },
                 timestamp: new Date().toISOString(),
               },
@@ -687,7 +789,7 @@ export default {
                 description:
                   `**Forwarded By:** <@${userId}>\n` +
                   `**Applicant Tag:** \`${tag}\`\n` +
-                  `**Auto Vetting:** 🔎 Full vetting report queued in admin channel.`,
+                  `**Auto Vetting:** 🔎 Full vetting & Exit History report queued in admin channel.`,
                 footer: { text: "Co-Leaders: Handle in-game, then mark Accepted or Rejected." },
                 timestamp: new Date().toISOString(),
               },
@@ -747,6 +849,188 @@ function normalizeCRTag(raw) {
   return `#${clean}`;
 }
 
+function normalizeDaysCsv(values) {
+  const set = new Set();
+  for (const val of values || []) {
+    for (const part of String(val).split(",")) {
+      const n = Number(part.trim());
+      if (Number.isInteger(n) && n >= 1 && n <= 4) {
+        set.add(n);
+      }
+    }
+  }
+  const sorted = [...set].sort((a, b) => a - b);
+  return sorted.length ? sorted.join(",") : "1,2,3,4";
+}
+
+function toYmdUtc(dateObj) {
+  const y = dateObj.getUTCFullYear();
+  const m = String(dateObj.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(dateObj.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function addUtcDays(baseDate, deltaDays) {
+  return new Date(Date.UTC(
+    baseDate.getUTCFullYear(),
+    baseDate.getUTCMonth(),
+    baseDate.getUTCDate() + deltaDays
+  ));
+}
+
+function formatWarWeekLabel(ymd) {
+  if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return ymd || "Current War";
+  const [y, m, d] = ymd.split("-").map(Number);
+  const thu = new Date(Date.UTC(y, m - 1, d));
+  const mon = new Date(Date.UTC(y, m - 1, d + 4));
+  const fmt = dt => `${MONTH_NAMES[dt.getUTCMonth()]} ${String(dt.getUTCDate()).padStart(2, "0")}`;
+  return `${fmt(thu)} – ${fmt(mon)}`;
+}
+
+function getWarWeekOptions() {
+  const istNow = new Date(Date.now() + IST_OFFSET_MS);
+  const day = istNow.getUTCDay(); // 0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat
+  const hour = istNow.getUTCHours();
+  const todayIst = new Date(Date.UTC(istNow.getUTCFullYear(), istNow.getUTCMonth(), istNow.getUTCDate()));
+
+  const makeOpt = (prefix, thuDate, description) => {
+    const ymd = toYmdUtc(thuDate);
+    return {
+      label: `${prefix} (${formatWarWeekLabel(ymd)})`,
+      value: ymd,
+      description,
+    };
+  };
+
+  if (day === 1) {
+    // Monday: reset drifts around 3:18–3:45 PM IST; always include both ending war & upcoming war
+    const endedThu = addUtcDays(todayIst, -4);
+    const upcomingThu = addUtcDays(todayIst, 3);
+    if (hour < 15) {
+      const prevThu = addUtcDays(todayIst, -11);
+      return [
+        makeOpt("Ending / Just-Ended War", endedThu, "Day 4 excuse, Day 3 early-finish, or kick appeal"),
+        makeOpt("Upcoming War", upcomingThu, "Advance excuse for this week's Battle Days"),
+        makeOpt("Previous War", prevThu, "Appeal a kick from the prior war week"),
+      ];
+    }
+    const nextThu = addUtcDays(todayIst, 10);
+    return [
+      makeOpt("Just-Ended / Ending War", endedThu, "Appeal the war just ended (avoid kick or rejoin)"),
+      makeOpt("Upcoming War", upcomingThu, "Excuse Battle Days in this week's upcoming war"),
+      makeOpt("Next Week's War", nextThu, "Advance excuse for next week's war"),
+    ];
+  }
+
+  if (day === 2 || day === 3) {
+    // Tue, Wed (Training Days)
+    const upcomingThu = addUtcDays(todayIst, 4 - day);
+    const prevThu = addUtcDays(upcomingThu, -7);
+    const nextThu = addUtcDays(upcomingThu, 7);
+    return [
+      makeOpt("Previous War", prevThu, "Appeal the war that just ended (avoid kick or rejoin)"),
+      makeOpt("Upcoming War", upcomingThu, "Excuse Battle Days in this week's war"),
+      makeOpt("Next Week's War", nextThu, "Advance excuse for next week's war"),
+    ];
+  }
+
+  if (day === 0) {
+    // Sunday (Battle Day 4 or Day 4 after Day 3 Early Finish)
+    const currThu = addUtcDays(todayIst, -3);
+    const nextThu = addUtcDays(currThu, 7);
+    const prevThu = addUtcDays(currThu, -7);
+    return [
+      makeOpt("Current / Just-Ended War", currThu, "Day 4 excuse, Day 3 early-finish, or mid-war kick appeal"),
+      makeOpt("Next Week's War", nextThu, "Advance excuse for next week's war"),
+      makeOpt("Previous War", prevThu, "Appeal a kick from last week's war"),
+    ];
+  }
+
+  // Thu (4), Fri (5), Sat (6) — Battle Days 1–3
+  const currThu = addUtcDays(todayIst, -(day - 4));
+  const prevThu = addUtcDays(currThu, -7);
+  const nextThu = addUtcDays(currThu, 7);
+  return [
+    makeOpt("Current War", currThu, "Excuse Battle Days in this war (or mid-war kick appeal)"),
+    makeOpt("Previous War", prevThu, "Appeal a kick from last week's war"),
+    makeOpt("Next Week's War", nextThu, "Advance excuse for next week's war"),
+  ];
+}
+
+function statusEmoji(status) {
+  return { Red: "🔴", Orange: "🟠", Green: "🟢" }[status] || "⚪";
+}
+
+function formatIstDateFromIso(isoStr) {
+  if (!isoStr) return "Recently";
+  const ms = new Date(isoStr).getTime();
+  if (!Number.isFinite(ms)) return "Recently";
+  const ist = new Date(ms + IST_OFFSET_MS);
+  const mon = MONTH_NAMES[ist.getUTCMonth()];
+  const day = String(ist.getUTCDate()).padStart(2, "0");
+  const hr24 = ist.getUTCHours();
+  const min = String(ist.getUTCMinutes()).padStart(2, "0");
+  const ampm = hr24 >= 12 ? "PM" : "AM";
+  const hr12 = String(hr24 % 12 || 12).padStart(2, "0");
+  return `${mon} ${day}, ${hr12}:${min} ${ampm} IST`;
+}
+
+function formatExitScore(rec) {
+  if (rec.was_projected && rec.projected_score != null) {
+    return `${rec.actual_score ?? 0}→${rec.projected_score} medals [${rec.avail_days}/${rec.eval_days}d]`;
+  }
+  if (rec.projected_score != null) {
+    return `${rec.projected_score} medals`;
+  }
+  return "Unvetted";
+}
+
+function formatExitRecordCompact(rec) {
+  const leftStr = formatIstDateFromIso(rec.left_at);
+  const emoji = statusEmoji(rec.status_at_exit);
+  const score = formatExitScore(rec);
+  const decks = rec.day_breakdown ? ` | ${rec.day_breakdown}` : "";
+  const skip = rec.skipped_last_day ? " | Skipped decks" : "";
+  const state = rec.appeal_approved ? " *(Appeal already approved)*" : (rec.appeal_required ? " *(Appeal required)*" : "");
+  return `Left ${leftStr} — ${rec.phase_label || "Recent War"} | ${emoji} ${rec.status_at_exit || "Unknown"} (${score})${decks}${skip}${state}`;
+}
+
+function getFreshExitRecord(exitHistory, tag) {
+  if (!exitHistory || typeof exitHistory !== "object") return null;
+  const rec = exitHistory[tag];
+  if (!rec) return null;
+  if (rec.left_at) {
+    const ms = new Date(rec.left_at).getTime();
+    if (Number.isFinite(ms) && (Date.now() - ms) > EXIT_HISTORY_MAX_MS) {
+      return null;
+    }
+  }
+  return rec;
+}
+
+async function fetchExitHistory(env, timeoutMs = 1200) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const url = `https://api.github.com/repos/${env.GITHUB_REPO}/contents/data/exit_history.json?ref=main`;
+    const resp = await fetch(url, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+        Accept: "application/vnd.github.raw+json",
+        "User-Agent": "cw2-discord-worker",
+      },
+      signal: controller.signal,
+    });
+    if (!resp.ok) return null;
+    return await resp.json();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function checkCardAge(messageTimestamp, maxHours) {
   if (!messageTimestamp) return null;
   const tsMs = new Date(messageTimestamp).getTime();
@@ -780,7 +1064,7 @@ async function dispatchWorkflow(env, workflowFile, inputs) {
 function hexToUint8Array(hex) {
   const arr = new Uint8Array(hex.length / 2);
   for (let i = 0; i < arr.length; i++) {
-    arr[i] = parseInt(hex.substr(i * 2, 2), 16);
+    arr[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
   }
   return arr;
 }
