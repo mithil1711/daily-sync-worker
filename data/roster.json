@@ -523,7 +523,7 @@
     "name": "StealthBlack",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-12-08T16:14:37+05:30",
+    "last_seen": "2026-12-08T16:26:15+05:30",
     "login_count": 1,
     "decks_today": 0,
     "decks_used": 0,
@@ -763,8 +763,8 @@
     "name": "khushal",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-12-08T09:08:59+05:30",
-    "login_count": 0,
+    "last_seen": "2026-12-08T16:19:42+05:30",
+    "login_count": 1,
     "decks_today": 0,
     "decks_used": 0,
     "status": "Green",
@@ -774,7 +774,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": null,
+    "last_login_counted_at": "2026-12-08T16:19:42+05:30",
     "last_war_actual_score": 2500,
     "last_war_days": 4,
     "training_decks": 0
@@ -943,5 +943,24 @@
     "last_war_score": 1400,
     "last_war_actual_score": null,
     "last_war_days": 4
+  },
+  "#G9CPLQ2Y8": {
+    "name": "Quark",
+    "role": "member",
+    "joined_at": "2026-12-08T16:30:39+05:30",
+    "last_seen": "2026-12-08T16:21:05+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "fame": 0,
+    "status": "Pending",
+    "last_war_score": null,
+    "last_war_actual_score": null,
+    "last_war_days": 4,
+    "partial_score": 1100,
+    "partial_decks": 8
   }
 }
