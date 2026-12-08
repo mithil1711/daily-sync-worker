@@ -16,6 +16,11 @@ on:
         required: false
         default: ''
         type: string
+      social_source:
+        description: 'Submission source (discord or instagram)'
+        required: false
+        default: 'discord'
+        type: string
 
 permissions:
   contents: write
@@ -52,13 +57,15 @@ jobs:
           PLAYER_TAG: ${{ inputs.player_tag }}
           EXCUSE_DAYS: ${{ inputs.days }}
           WAR_WEEK: ${{ inputs.war_week }}
-        run: python bot.py --excuse-tag "$PLAYER_TAG" --excuse-days "$EXCUSE_DAYS" --excuse-week "$WAR_WEEK"
+          SOCIAL_SOURCE: ${{ inputs.social_source }}
+        run: python bot.py --excuse-tag "$PLAYER_TAG" --excuse-days "$EXCUSE_DAYS" --excuse-week "$WAR_WEEK" --social-source "$SOCIAL_SOURCE"
 
       - name: Commit updated data
         env:
           PLAYER_TAG: ${{ inputs.player_tag }}
           EXCUSE_DAYS: ${{ inputs.days }}
           WAR_WEEK: ${{ inputs.war_week }}
+          SOCIAL_SOURCE: ${{ inputs.social_source }}
         run: |
           git config user.name "CW2 Bot"
           git config user.email "bot@users.noreply.github.com"
@@ -69,7 +76,8 @@ jobs:
           done
           if ! git diff --staged --quiet; then
             WEEK_LABEL="${WAR_WEEK:-current}"
-            git commit -m "Excuse $PLAYER_TAG ($WEEK_LABEL, Battle Day(s) $EXCUSE_DAYS)"
+            SRC_LABEL="${SOCIAL_SOURCE:-discord}"
+            git commit -m "Excuse $PLAYER_TAG ($WEEK_LABEL, Battle Day(s) $EXCUSE_DAYS, $SRC_LABEL)"
             git pull --rebase --autostash origin main
             git push
           fi
