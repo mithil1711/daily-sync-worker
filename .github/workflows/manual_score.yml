@@ -44,15 +44,19 @@ jobs:
           SAFE_THRESHOLD: ${{ vars.SAFE_THRESHOLD || '1800' }}
           ELDER_SAFE_THRESHOLD: ${{ vars.ELDER_SAFE_THRESHOLD || '2400' }}
           ADMIN_ROLE_ID: ${{ vars.ADMIN_ROLE_ID }}
-        run: python bot.py --manual-tag "${{ inputs.player_tag }}" --manual-score "${{ inputs.medals }}"
+          PLAYER_TAG: ${{ inputs.player_tag }}
+          MEDALS: ${{ inputs.medals }}
+        run: python bot.py --manual-tag "$PLAYER_TAG" --manual-score "$MEDALS"
 
       - name: Commit updated roster
+        env:
+          PLAYER_TAG: ${{ inputs.player_tag }}
         run: |
           git config user.name "CW2 Bot"
           git config user.email "bot@users.noreply.github.com"
           git add data/roster.json
           if ! git diff --staged --quiet; then
-            git commit -m "Manual score for ${{ inputs.player_tag }}"
+            git commit -m "Manual score for $PLAYER_TAG"
             git pull --rebase --autostash origin main
             git push
           fi
