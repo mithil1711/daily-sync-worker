@@ -33,6 +33,9 @@ ELDER_SAFE_THRESHOLD = get_int_env("ELDER_SAFE_THRESHOLD", 2400)
 BUFFER_MINUTES = 45
 LOGIN_COOLDOWN_MINUTES = 14
 EOW_FRESHNESS_HOURS = 48
+EXIT_HISTORY_MAX_DAYS = 14
+PREV_DAY_KICK_WINDOW_HOURS = 18
+APPEALS_CHANNEL_NAME = "#missed-war-appeals"
 WAR_PERIOD_TYPES = ("warDay", "colosseum")
 WAR_BATTLE_TYPES = ("riverRacePvP", "riverRaceDuel", "riverRaceDuelColosseum", "boatBattle")
 VALID_SOCIAL_STATUSES = {
@@ -51,6 +54,7 @@ ROSTER_FILE = os.path.join(DATA_DIR, "roster.json")
 WAR_STATE_FILE = os.path.join(DATA_DIR, "war_state.json")
 SOCIALS_FILE = os.path.join(DATA_DIR, "socials.json")
 DEPARTED_FILE = os.path.join(DATA_DIR, "departed.json")
+EXIT_HISTORY_FILE = os.path.join(DATA_DIR, "exit_history.json")
 
 os.makedirs(DATA_DIR, exist_ok=True)
 
@@ -96,9 +100,8 @@ def parse_cr_time(ts_str):
     if not ts_str:
         return None
     try:
-        if "-" in ts_str:  # Already saved in ISO format
+        if "-" in ts_str:
             return datetime.fromisoformat(ts_str).astimezone(IST)
-        # Supercell API always returns UTC; convert immediately to IST
         dt_utc = datetime.strptime(ts_str[:15], "%Y%m%dT%H%M%S").replace(tzinfo=timezone.utc)
         return dt_utc.astimezone(IST)
     except ValueError as exc:
@@ -126,6 +129,37 @@ def format_role(role):
         "elder": "Elder",
         "member": "Member",
     }.get(role, role.capitalize())
+
+
+def parse_ymd(ymd_str):
+    if not ymd_str:
+        return None
+    try:
+        return datetime.strptime(ymd_str.strip()[:10], "%Y-%m-%d").date()
+    except ValueError:
+        return None
+
+
+def fmt_war_week_label(thu_date_or_str):
+    d = parse_ymd(thu_date_or_str) if isinstance(thu_date_or_str, str) else thu_date_or_str
+    if not d:
+        return str(thu_date_or_str or "Unknown")
+    mon = d + timedelta(days=4)
+    return f"{d.strftime('%b %d')} – {mon.strftime('%b %d')}"
+
+
+def get_current_cycle_thursday(war_state, now_ist):
+    """Return the Thursday date (date obj) of the ongoing war cycle (upcoming Thu in training, active Thu in war)."""
+    p_type = (war_state or {}).get("period_type")
+    if p_type in WAR_PERIOD_TYPES:
+        ws = parse_cr_time((war_state or {}).get("war_week_start_ist"))
+        if ws:
+            days_since_thu = (ws.weekday() - 3) % 7
+            return ws.date() - timedelta(days=days_since_thu)
+        days_since_thu = (now_ist.weekday() - 3) % 7
+        return now_ist.date() - timedelta(days=days_since_thu)
+    days_until_thu = (3 - now_ist.weekday()) % 7
+    return now_ist.date() + timedelta(days=days_until_thu)
 
 
 def filter_valid_battles(battles):
@@ -201,7 +235,6 @@ def send_discord_embed(title, description, color, url=None, ping=True):
         if url and idx == 1:
             embed["url"] = url
 
-        # Ping admins only on the first chunk to avoid duplicate notifications
         if ping and idx == 1 and ADMIN_ROLE_ID:
             content = f"<@&{ADMIN_ROLE_ID}> **{part_title}**"
             allowed_mentions = {"parse": ["roles"]}
@@ -311,6 +344,313 @@ def clear_excuses_for_section(war_state, section_idx):
             del excused[t]
     if not excused:
         war_state.pop("excused_players", None)
+
+
+def activate_scheduled_excuses(war_state, now_ist):
+    """Promote scheduled future-week excuses matching the ongoing war cycle into excused_players."""
+    scheduled = war_state.get("scheduled_excuses")
+    if not scheduled:
+        return
+    curr_thu = get_current_cycle_thursday(war_state, now_ist)
+    curr_thu_str = curr_thu.isoformat()
+    prev_thu = curr_thu - timedelta(days=7)
+    curr_sec = war_state.get("section_index")
+
+    for week_key in list(scheduled.keys()):
+        wk_date = parse_ymd(week_key)
+        if not wk_date or wk_date < prev_thu:
+            del scheduled[week_key]
+            continue
+        if week_key == curr_thu_str:
+            excused = war_state.setdefault("excused_players", {})
+            for tag, entry in scheduled.pop(week_key).items():
+                existing = set()
+                if tag in excused and excused[tag].get("section_index") == curr_sec:
+                    existing = set(excused[tag].get("days") or [])
+                merged = sorted(existing | set(entry.get("days") or [1, 2, 3, 4]))
+                excused[tag] = {
+                    "days": merged,
+                    "section_index": curr_sec,
+                    "war_week": curr_thu_str,
+                    "excused_at": entry.get("excused_at") or now_ist.isoformat(timespec="seconds"),
+                }
+
+    if not scheduled:
+        war_state.pop("scheduled_excuses", None)
+
+
+# ==========================================
+# READ-ONLY 2-WEEK EXIT HISTORY
+# ==========================================
+def build_exit_record(tag, info, war_state, now_ist, instant_detected=False):
+    """Build a read-only exit snapshot with exact Battle Day reason, decks, and score."""
+    p_type = (war_state or {}).get("period_type")
+    curr_period_idx = (war_state or {}).get("period_index")
+    curr_sec = (war_state or {}).get("section_index")
+    early_done = is_early_war_finished(war_state)
+    is_active_battle = p_type in WAR_PERIOD_TYPES and not early_done
+    curr_day = (
+        max(1, min(4, (curr_period_idx % 7) - 2))
+        if (p_type in WAR_PERIOD_TYPES and curr_period_idx is not None)
+        else 0
+    )
+
+    cycle_thu = get_current_cycle_thursday(war_state, now_ist)
+    cycle_thu_str = cycle_thu.isoformat()
+    prev_thu_str = (cycle_thu - timedelta(days=7)).isoformat()
+    now_ist_str = now_ist.isoformat(timespec="seconds")
+
+    excused_entry = ((war_state or {}).get("excused_players") or {}).get(tag)
+    excused_same_sec = bool(excused_entry and excused_entry.get("section_index") == curr_sec)
+    excused_days_set = set(excused_entry.get("days") or []) if excused_same_sec else set()
+
+    if not is_active_battle:
+        exit_status = info.get("status", "Pending")
+        score = info.get("last_war_score")
+        actual_score = info.get("last_war_actual_score")
+        appeal_week = cycle_thu_str if early_done else prev_thu_str
+        phase_label = "Day 4 (After Day 3 Early Finish)" if early_done else "Training Day"
+        appeal_required = exit_status in ("Red", "Orange")
+        override_status = exit_status if appeal_required else None
+        score_str = f"{score} medals" if score is not None else "Unvetted"
+        return {
+            "tag": tag,
+            "name": info.get("name", tag),
+            "role": info.get("role", "member"),
+            "left_at": now_ist_str,
+            "exit_cycle_week": cycle_thu_str,
+            "appeal_war_week": appeal_week,
+            "appeal_war_week_label": fmt_war_week_label(appeal_week),
+            "appeal_days": [1, 2, 3, 4],
+            "appeal_days_label": "Full War (All Battle Days)",
+            "phase_type": "day4_early_finish" if early_done else "training",
+            "phase_label": phase_label,
+            "exit_timing": "post_war",
+            "eval_days": info.get("last_war_days", 4),
+            "avail_days": info.get("last_war_days", 4),
+            "actual_score": actual_score if actual_score is not None else score,
+            "projected_score": score,
+            "was_projected": False,
+            "override_score": score if score is not None else 0,
+            "status_at_exit": exit_status,
+            "day_breakdown": "",
+            "skipped_last_day": False,
+            "was_excused": False,
+            "appeal_required": appeal_required,
+            "override_status": override_status,
+            "appeal_approved": False,
+            "summary": f"{phase_label} — Status: {exit_status} ({score_str})",
+            "instant_detected": instant_detected,
+        }
+
+    # Active Battle Day exit
+    day_start = parse_cr_time((war_state or {}).get("day_start_ist"))
+    war_week_start = parse_cr_time((war_state or {}).get("war_week_start_ist"))
+    hours_into_day = ((now_ist - day_start).total_seconds() / 3600.0) if day_start else 24.0
+    decks_today = info.get("decks_today", 0)
+    daily_decks = dict(info.get("daily_decks") or {})
+
+    if curr_day > 1 and decks_today == 0 and hours_into_day < PREV_DAY_KICK_WINDOW_HOURS:
+        eval_days = curr_day - 1
+        exit_timing = "after_prev_day"
+        hrs_int = int(hours_into_day)
+        mins_int = int((hours_into_day - hrs_int) * 60)
+        phase_label = (
+            f"Battle Day {curr_day} ({hrs_int}h {mins_int}m after Day {eval_days} reset — Day {eval_days} EOD window)"
+        )
+        last_completed_day = eval_days
+        last_completed_decks = daily_decks.get(str(last_completed_day))
+    else:
+        eval_days = curr_day
+        exit_timing = "mid_current_day"
+        phase_label = f"Battle Day {curr_day} (current day)"
+        last_completed_day = curr_day
+        last_completed_decks = decks_today
+
+    joined_dt = parse_cr_time(info.get("joined_at"))
+    eligible_days = set()
+    if joined_dt is None or war_week_start is None:
+        eligible_days = set(range(1, eval_days + 1))
+    else:
+        for d in range(1, eval_days + 1):
+            cutoff = war_week_start + timedelta(days=d) - timedelta(minutes=BUFFER_MINUTES)
+            if joined_dt <= cutoff:
+                eligible_days.add(d)
+    avail_days = len(eligible_days)
+
+    actual_medals = info.get("fame", 0)
+    if avail_days == 0:
+        base_status = info.get("status", "Pending")
+        base_score = info.get("last_war_score")
+        projected_score = base_score
+        was_projected = False
+        score_status = base_status
+        skipped_last_day = False
+        override_score = base_score if base_score is not None else 0
+    else:
+        if avail_days < eval_days:
+            projected_score = round(actual_medals * (eval_days / avail_days))
+            was_projected = True
+        else:
+            projected_score = actual_medals
+            was_projected = False
+
+        day_kick_thresh = round(KICK_THRESHOLD * eval_days / 4)
+        day_safe_thresh = round(SAFE_THRESHOLD * eval_days / 4)
+        score_status = classify_score(projected_score, day_kick_thresh, day_safe_thresh)[0]
+        override_score = projected_score
+
+        if last_completed_day in excused_days_set:
+            skipped_last_day = False
+        elif last_completed_decks is not None:
+            skipped_last_day = last_completed_decks < 4
+        else:
+            skipped_last_day = info.get("decks_used", 0) < (avail_days * 4)
+
+    # Build day-by-day deck breakdown string (only flag days the player was actually eligible for)
+    breakdown_parts = []
+    skipped_days = []
+    for d in range(1, curr_day + 1):
+        if d < curr_day:
+            dk = daily_decks.get(str(d))
+            if dk is not None:
+                breakdown_parts.append(f"Day {d}: {dk}/4")
+                if d in eligible_days and dk < 4 and d not in excused_days_set:
+                    skipped_days.append(d)
+        else:
+            breakdown_parts.append(f"Day {d}: {decks_today}/4")
+            if exit_timing == "mid_current_day" and d in eligible_days and decks_today < 4 and d not in excused_days_set:
+                skipped_days.append(d)
+    day_breakdown = " | ".join(breakdown_parts)
+
+    was_excused_for_exit = bool(
+        excused_same_sec
+        and last_completed_day in excused_days_set
+        and not skipped_days
+    )
+
+    if not skipped_days:
+        skipped_days = [last_completed_day] if last_completed_day >= 1 else [1, 2, 3, 4]
+    appeal_days_label = (
+        "Full War (All Battle Days)"
+        if skipped_days == [1, 2, 3, 4]
+        else ", ".join(f"Battle Day {d}" for d in skipped_days)
+    )
+
+    if was_excused_for_exit:
+        appeal_required = False
+        override_status = None
+    elif avail_days == 0:
+        appeal_required = score_status in ("Red", "Orange")
+        override_status = score_status if appeal_required else None
+    else:
+        appeal_required = (score_status != "Green") or skipped_last_day
+        if score_status == "Red" or skipped_last_day:
+            override_status = "Red"
+        elif score_status == "Orange":
+            override_status = "Orange"
+        else:
+            override_status = None
+
+    if avail_days == 0:
+        score_desc = f"Joined late — Pre-war Status: {score_status}"
+    elif was_projected:
+        score_desc = f"{actual_medals}→{projected_score} medals [{avail_days}/{eval_days}d] ({score_status})"
+    else:
+        score_desc = f"{actual_medals} medals ({score_status} at Day {eval_days})"
+
+    skip_tag = f" | Skipped Day {last_completed_day}" if skipped_last_day else ""
+    summary = f"{phase_label} | {day_breakdown} | {score_desc}{skip_tag}"
+
+    return {
+        "tag": tag,
+        "name": info.get("name", tag),
+        "role": info.get("role", "member"),
+        "left_at": now_ist_str,
+        "exit_cycle_week": cycle_thu_str,
+        "appeal_war_week": cycle_thu_str,
+        "appeal_war_week_label": fmt_war_week_label(cycle_thu_str),
+        "appeal_days": skipped_days,
+        "appeal_days_label": appeal_days_label,
+        "phase_type": "battle_day",
+        "phase_label": phase_label,
+        "exit_timing": exit_timing,
+        "eval_days": eval_days,
+        "avail_days": avail_days,
+        "actual_score": actual_medals,
+        "projected_score": projected_score,
+        "was_projected": was_projected,
+        "override_score": override_score,
+        "status_at_exit": score_status,
+        "day_breakdown": day_breakdown,
+        "skipped_last_day": skipped_last_day,
+        "was_excused": was_excused_for_exit,
+        "appeal_required": appeal_required,
+        "override_status": override_status,
+        "appeal_approved": False,
+        "summary": summary,
+        "instant_detected": instant_detected,
+    }
+
+
+def prune_exit_history(exit_history, war_state, now_ist):
+    """Keep exit_history entries from the ongoing war cycle + previous war cycle (max 14 days)."""
+    curr_thu = get_current_cycle_thursday(war_state, now_ist)
+    min_thu = curr_thu - timedelta(days=7)
+    for tag in list(exit_history.keys()):
+        rec = exit_history[tag]
+        left_dt = parse_cr_time(rec.get("left_at"))
+        cycle_d = parse_ymd(rec.get("exit_cycle_week"))
+        if not left_dt or (now_ist - left_dt) > timedelta(days=EXIT_HISTORY_MAX_DAYS):
+            del exit_history[tag]
+        elif cycle_d and cycle_d < min_thu:
+            del exit_history[tag]
+
+
+def format_exit_history_banner(rec, mode="vet"):
+    """Format a clear Discord warning or info block for a former member exit record."""
+    left_dt = parse_cr_time(rec.get("left_at"))
+    left_str = fmt_ist_date(left_dt) if left_dt else "Recently"
+    if rec.get("instant_detected"):
+        left_str = "Just now (left/kicked since last poll)"
+
+    status_emoji = {"Red": "🔴", "Orange": "🟠", "Green": "🟢"}.get(rec.get("status_at_exit"), "⚪")
+    if rec.get("was_projected") and rec.get("projected_score") is not None:
+        score_line = f"{rec.get('actual_score', 0)}→**{rec['projected_score']} medals** [{rec.get('avail_days')}/{rec.get('eval_days')}d]"
+    elif rec.get("projected_score") is not None:
+        score_line = f"**{rec['projected_score']} medals**"
+    else:
+        score_line = "Unvetted"
+
+    decks_line = f"\n• **Battle Day Decks:** {rec['day_breakdown']}" if rec.get("day_breakdown") else ""
+
+    if rec.get("appeal_required") and not rec.get("appeal_approved"):
+        if mode == "direct_rejoin":
+            header = "🚨 **FORMER MEMBER REJOINED (NO APPEAL):**"
+            action = f"👉 Kick or ask them to submit an appeal in **{APPEALS_CHANNEL_NAME}** (Week: `{rec.get('appeal_war_week_label')}`, Days: `{rec.get('appeal_days_label')}`)."
+        elif mode == "committed":
+            header = "⚠️ **FORMER MEMBER — APPEAL REQUIRED:**"
+            action = f"👉 **Reject here** and ask them to appeal in **{APPEALS_CHANNEL_NAME}** (Week: `{rec.get('appeal_war_week_label')}`, Days: `{rec.get('appeal_days_label')}`)."
+        else:
+            header = "🚨 **FORMER MEMBER — APPEAL REQUIRED:**"
+            action = f"👉 **Do not accept yet** — ask them to appeal in **{APPEALS_CHANNEL_NAME}** (Week: `{rec.get('appeal_war_week_label')}`, Days: `{rec.get('appeal_days_label')}`)."
+
+        skip_note = " *(Skipped Battle Day decks)*" if rec.get("skipped_last_day") else ""
+        return (
+            f"{header}\n"
+            f"• **Left / Kicked:** {left_str} — {rec.get('phase_label', 'Unknown')}\n"
+            f"• **Score & Status at Exit:** {status_emoji} {rec.get('status_at_exit', 'Unknown')} — {score_line}{skip_note}"
+            f"{decks_line}\n"
+            f"{action}"
+        )
+
+    approved_note = " *(Appeal approved)*" if rec.get("appeal_approved") else ""
+    excused_note = " *(Excused)*" if rec.get("was_excused") else ""
+    return (
+        f"ℹ️ **Previous Clan Member{approved_note}{excused_note}:** Left {left_str} "
+        f"({rec.get('phase_label', 'Unknown')} — {status_emoji} {rec.get('status_at_exit', 'Green')}, {score_line})"
+        + (f" | {rec['day_breakdown']}" if rec.get("day_breakdown") else "")
+    )
 
 
 # ==========================================
@@ -619,7 +959,17 @@ def get_last_completed_war_window():
     return war_start, war_end, latest["seasonId"], latest["sectionIndex"]
 
 
-def vet_new_joiner(member, war_start, war_end, target_season, target_section, war_state=None, is_applicant=False):
+def vet_new_joiner(
+    member,
+    war_start,
+    war_end,
+    target_season,
+    target_section,
+    war_state=None,
+    is_applicant=False,
+    exit_record=None,
+    extra_warnings=None,
+):
     tag = member["tag"]
     name = member["name"]
     clean_tag = tag.replace("#", "")
@@ -635,6 +985,15 @@ def vet_new_joiner(member, war_start, war_end, target_season, target_section, wa
     social_note = get_social_vetting_note(in_social)
 
     warning_lines = []
+    appeal_alert = False
+    if exit_record:
+        mode = "vet" if is_applicant else "direct_rejoin"
+        warning_lines.append(format_exit_history_banner(exit_record, mode=mode))
+        if exit_record.get("appeal_required") and not exit_record.get("appeal_approved"):
+            appeal_alert = True
+    if extra_warnings:
+        warning_lines.extend(extra_warnings)
+
     decks_elsewhere = check_today_war_decks_elsewhere(battles, war_state)
     if decks_elsewhere > 0:
         warning_lines.append(
@@ -648,6 +1007,19 @@ def vet_new_joiner(member, war_start, war_end, target_season, target_section, wa
             f"ℹ️ **Battlelog Notice:** Skipped **{skipped_battles}** empty/malformed battle {entry_word} returned by Supercell."
         )
     warning_block = ("\n".join(warning_lines) + "\n\n") if warning_lines else ""
+
+    title_prefix = ""
+    if spy_alerts:
+        title_prefix += "🚨 SPY | "
+    if appeal_alert:
+        title_prefix += "🚨 APPEAL REQ | "
+
+    ovr_status = (exit_record or {}).get("override_status") if (appeal_alert and not is_applicant) else None
+    ovr_verdict = (
+        "🔴 OVERRIDDEN TO RED"
+        if ovr_status == "Red"
+        else ("🟠 OVERRIDDEN TO HOLD" if ovr_status == "Orange" else None)
+    )
 
     war_window_clans = []
     clan_names = {}
@@ -671,26 +1043,32 @@ def vet_new_joiner(member, war_start, war_end, target_season, target_section, wa
                     unclanned_window_battles += 1
 
     if not war_window_clans:
-        action_suffix = (
-            "before accepting."
-            if is_applicant
-            else f"& run `/score tag:{tag} medals:<score>`."
-        )
-        full_window_covered = oldest_bt is not None and oldest_bt <= war_start
-
-        if unclanned_window_battles > 0 and full_window_covered:
-            status_line = "**Status:** Not part of any clan during last war window."
-            check_line = f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})** for **latest moving avg** {action_suffix}"
+        if ovr_verdict:
+            status_line = f"**Assigned Roster Status:** {ovr_verdict} *(auto-overridden by unappealed exit — no `/score` needed)*"
+            check_line = f"👉 **[View RoyaleAPI CW2 History]({rapi_url})** *(for reference)*"
+            title_txt = f"{title_prefix}New Joiner: {name} — {ovr_verdict}"
         else:
-            status_line = (
-                "**Status:** Partial battlelog (unclanned in recent battles; earlier war battles may be truncated)."
-                if unclanned_window_battles > 0
-                else "**Status:** No battles found in last war window."
+            action_suffix = (
+                "before accepting."
+                if is_applicant
+                else f"& run `/score tag:{tag} medals:<score>`."
             )
-            check_line = (
-                f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})** for **exact last week war medals** "
-                f"(or **latest moving avg** if not in a clan that week) {action_suffix}"
-            )
+            full_window_covered = oldest_bt is not None and oldest_bt <= war_start
+
+            if unclanned_window_battles > 0 and full_window_covered:
+                status_line = "**Status:** Not part of any clan during last war window."
+                check_line = f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})** for **latest moving avg** {action_suffix}"
+            else:
+                status_line = (
+                    "**Status:** Partial battlelog (unclanned in recent battles; earlier war battles may be truncated)."
+                    if unclanned_window_battles > 0
+                    else "**Status:** No battles found in last war window."
+                )
+                check_line = (
+                    f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})** for **exact last week war medals** "
+                    f"(or **latest moving avg** if not in a clan that week) {action_suffix}"
+                )
+            title_txt = f"{title_prefix}🔎 {'Applicant' if is_applicant else 'New Joiner'}: {name} (Check RoyaleAPI)"
 
         desc = (
             f"{warning_block}"
@@ -699,11 +1077,10 @@ def vet_new_joiner(member, war_start, war_end, target_season, target_section, wa
             f"{check_line}"
             f"{social_note}"
         )
-        spy_prefix = "🚨 SPY | " if spy_alerts else ""
         send_discord_embed(
-            title=f"{spy_prefix}🔎 {'Applicant' if is_applicant else 'New Joiner'}: {name} (Check RoyaleAPI)",
+            title=title_txt,
             description=desc,
-            color=0xE74C3C if spy_alerts else 0x95A5A6,
+            color=0xE74C3C if (spy_alerts or appeal_alert) else 0x95A5A6,
             url=rapi_url,
         )
         return "Pending", None, False, None
@@ -756,33 +1133,39 @@ def vet_new_joiner(member, war_start, war_end, target_season, target_section, wa
         status = "Pending"
         verdict = "⚪ PENDING"
         color = 0x95A5A6
-        action_hint = "before deciding" if is_applicant else "to finalize"
-        score_hint = "" if is_applicant else " & run `/score`"
-        truncation_note = (
-            f"\n\n⚠️ **Partial Battlelog** (reaches back to {fmt_ist_date(oldest_bt)} — earlier clan(s) may be missing):\n"
-            f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})** {action_hint}:\n"
-            f"• **Unlisted last-week clan shown?** Add its score to the **{total_fame}** captured above (≤16 battle decks){score_hint}.\n"
-            f"• **RoyaleAPI is stale / missing last week (or shows no other clan)?** Trust the **{total_fame}** captured from Supercell{score_hint} "
-            f"(only use **latest moving avg** if an earlier clan is clearly untracked)."
-        )
+        if not ovr_verdict:
+            action_hint = "before deciding" if is_applicant else "to finalize"
+            score_hint = "" if is_applicant else " & run `/score`"
+            truncation_note = (
+                f"\n\n⚠️ **Partial Battlelog** (reaches back to {fmt_ist_date(oldest_bt)} — earlier clan(s) may be missing):\n"
+                f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})** {action_hint}:\n"
+                f"• **Unlisted last-week clan shown?** Add its score to the **{total_fame}** captured above (≤16 battle decks){score_hint}.\n"
+                f"• **RoyaleAPI is stale / missing last week (or shows no other clan)?** Trust the **{total_fame}** captured from Supercell{score_hint} "
+                f"(only use **latest moving avg** if an earlier clan is clearly untracked)."
+            )
 
-    if spy_alerts:
+    display_verdict = verdict
+    override_note = ""
+    if ovr_verdict and (ovr_status == "Red" or (ovr_status == "Orange" and status != "Red")):
+        display_verdict = ovr_verdict
+        override_note = f" *(Raw score verdict: {verdict})*"
+
+    if spy_alerts or appeal_alert:
         color = 0xE74C3C
 
     desc = (
         f"{warning_block}"
-        f"**Player:** {name} {badge} (`{tag}`) | **Verdict:** {verdict}\n"
+        f"**Player:** {name} {badge} (`{tag}`) | **Verdict:** {display_verdict}{override_note}\n"
         f"**Last War Cumulative Score:** **{total_fame} medals** ({total_decks} decks)\n"
         f"**Clans Checked:**\n• " + "\n• ".join(clan_notes)
         + f"{truncation_note}"
         + f"{social_note}"
     )
-    spy_prefix = "🚨 SPY | " if spy_alerts else ""
     send_discord_embed(
-        title=f"{spy_prefix}{'Applicant' if is_applicant else 'New Joiner'} Vetting: {name} — {verdict}",
+        title=f"{title_prefix}{'Applicant' if is_applicant else 'New Joiner'} Vetting: {name} — {display_verdict}",
         description=desc,
         color=color,
-        url=rapi_url if is_partial_pending else None,
+        url=rapi_url if (is_partial_pending and not ovr_verdict) else None,
     )
     partial_info = {"score": total_fame, "decks": total_decks} if is_partial_pending else None
     return status, (None if is_partial_pending else total_fame), False, partial_info
@@ -1378,14 +1761,37 @@ def handle_vet_applicant(player_tag, committed=False):
         )
         return
 
+    now_ist = datetime.now(IST)
+    roster = load_json(ROSTER_FILE, {})
     war_state = load_json(WAR_STATE_FILE, {})
+    exit_history = load_json(EXIT_HISTORY_FILE, {})
+    prune_exit_history(exit_history, war_state, now_ist)
+
+    p_tag = player["tag"]
+    p_name = player["name"]
+    live_clan_tag = (player.get("clan") or {}).get("tag")
+
+    in_clan_warning = None
+    exit_rec = exit_history.get(p_tag)
+
+    if p_tag in roster:
+        if live_clan_tag == CLAN_TAG:
+            curr_status = roster[p_tag].get("status", "Pending")
+            curr_score = roster[p_tag].get("last_war_score")
+            score_txt = f"{curr_score} medals" if curr_score is not None else "Unvetted"
+            in_clan_warning = (
+                f"⚠️ **ALREADY IN CLAN:** Currently on roster as **{curr_status}** ({score_txt}). "
+                f"Verify before tapping **Approve & Set Safe** (use **{APPEALS_CHANNEL_NAME}** for war excuses)."
+            )
+        else:
+            exit_rec = build_exit_record(p_tag, roster[p_tag], war_state, now_ist, instant_detected=True)
 
     if committed:
         raw_battles = api_get(f"/players/{encode_tag(tag)}/battlelog")
         if raw_battles is None:
             send_discord_embed(
-                title=f"⚠️ Safety Check Interrupted: {player['name']}",
-                description=f"Temporary API error while fetching battlelog for `{player['tag']}`. Please retry.",
+                title=f"⚠️ Safety Check Interrupted: {p_name}",
+                description=f"Temporary API error while fetching battlelog for `{p_tag}`. Please retry.",
                 color=0xE67E22,
                 ping=False,
             )
@@ -1400,34 +1806,62 @@ def handle_vet_applicant(player_tag, committed=False):
         )
 
         warning_lines = []
+        info_lines = []
+        appeal_alert = False
+
+        if in_clan_warning:
+            warning_lines.append(in_clan_warning)
+        if exit_rec:
+            banner = format_exit_history_banner(exit_rec, mode="committed")
+            if exit_rec.get("appeal_required") and not exit_rec.get("appeal_approved"):
+                appeal_alert = True
+                warning_lines.append(banner)
+            else:
+                info_lines.append(banner)
+
         decks_elsewhere = check_today_war_decks_elsewhere(battles, war_state)
         if decks_elsewhere > 0:
             warning_lines.append(
                 f"⚠️ **War Deck Alert:** Already used **{decks_elsewhere}/4** war deck(s) in another clan today!"
             )
-        spy_alerts = check_opponent_spy(player["tag"], battles, war_state)
+        spy_alerts = check_opponent_spy(p_tag, battles, war_state)
         warning_lines.extend(spy_alerts)
 
         if warning_lines:
-            title_prefix = "🚨 SPY ALERT" if spy_alerts else "⚠️ War Deck Alert"
+            if spy_alerts:
+                title_prefix = "🚨 SPY ALERT"
+                color = 0xE74C3C
+            elif appeal_alert:
+                title_prefix = "🚨 APPEAL REQUIRED"
+                color = 0xE74C3C
+            elif in_clan_warning:
+                title_prefix = "⚠️ ALREADY IN CLAN"
+                color = 0xE67E22
+            else:
+                title_prefix = "⚠️ War Deck Alert"
+                color = 0xE67E22
+
             send_discord_embed(
-                title=f"{title_prefix} — Committed Applicant: {player['name']}",
+                title=f"{title_prefix} — Committed Applicant: {p_name}",
                 description=(
-                    f"**Player:** {player['name']} (`{player['tag']}`)\n"
+                    f"**Player:** {p_name} (`{p_tag}`)\n"
                     f"**Commitment:** ✅ Confirmed ({SAFE_THRESHOLD}+ medals)\n\n"
-                    + "\n".join(warning_lines)
+                    + "\n\n".join(warning_lines)
+                    + (("\n\n" + "\n".join(info_lines)) if info_lines else "")
                     + skipped_note
                 ),
-                color=0xE74C3C if spy_alerts else 0xE67E22,
+                color=color,
             )
         else:
+            info_block = ("\n\n" + "\n".join(info_lines)) if info_lines else ""
             send_discord_embed(
-                title=f"✅ Clear to Accept (Committed): {player['name']}",
+                title=f"✅ Clear to Accept (Committed): {p_name}",
                 description=(
-                    f"**Player:** {player['name']} (`{player['tag']}`)\n"
+                    f"**Player:** {p_name} (`{p_tag}`)\n"
                     f"**Spy Check:** ✅ Clean\n"
                     f"**Today's War Decks:** ✅ Clean (0/4 used elsewhere)\n"
                     f"**Commitment:** ✅ Confirmed ({SAFE_THRESHOLD}+ medals)"
+                    f"{info_block}"
                     f"{skipped_note}\n\n"
                     f"👉 Accept in-game and tap **✅ Approve & Set Safe** in `#join-requests`."
                 ),
@@ -1445,19 +1879,22 @@ def handle_vet_applicant(player_tag, committed=False):
         )
         return
 
+    extra_warnings = [in_clan_warning] if in_clan_warning else None
     _, _, retry_needed, _ = vet_new_joiner(
-        {"tag": player["tag"], "name": player["name"]},
+        {"tag": p_tag, "name": p_name},
         war_start,
         war_end,
         target_season,
         target_section,
         war_state=war_state,
         is_applicant=True,
+        exit_record=exit_rec,
+        extra_warnings=extra_warnings,
     )
     if retry_needed:
         send_discord_embed(
-            title=f"⚠️ Applicant Vetting Interrupted: {player['name']}",
-            description=f"Temporary API error while fetching battle/war history for `{player['tag']}`. Please retry `/vet` in a minute.",
+            title=f"⚠️ Applicant Vetting Interrupted: {p_name}",
+            description=f"Temporary API error while fetching battle/war history for `{p_tag}`. Please retry `/vet` in a minute.",
             color=0xE67E22,
             ping=False,
         )
@@ -1475,6 +1912,7 @@ def handle_approve_joiner(player_tag):
     war_state = load_json(WAR_STATE_FILE, {})
     socials = load_json(SOCIALS_FILE, {})
     departed = load_json(DEPARTED_FILE, {})
+    exit_history = load_json(EXIT_HISTORY_FILE, {})
 
     curr_social = socials.get(tag, "None")
     if curr_social == "Instagram":
@@ -1484,7 +1922,27 @@ def handle_approve_joiner(player_tag):
     save_json(SOCIALS_FILE, socials)
     badge = get_social_badge(tag, socials)[0]
 
-    if tag in roster:
+    # Guard against 0–15 min instant leave/kick gap before next poll
+    still_in_clan = tag in roster
+    if still_in_clan:
+        live_player = api_get(f"/players/{encode_tag(tag)}")
+        if live_player and (live_player.get("clan") or {}).get("tag") != CLAN_TAG:
+            archived = roster.pop(tag)
+            exit_rec = build_exit_record(tag, archived, war_state, now_ist, instant_detected=True)
+            exit_rec["appeal_approved"] = True
+            exit_rec["appeal_approved_at"] = now_ist_str
+            exit_history[tag] = exit_rec
+            archived["left_at"] = now_ist_str
+            departed[tag] = archived
+            save_json(ROSTER_FILE, roster)
+            still_in_clan = False
+
+    if tag in exit_history:
+        exit_history[tag]["appeal_approved"] = True
+        exit_history[tag]["appeal_approved_at"] = now_ist_str
+        save_json(EXIT_HISTORY_FILE, exit_history)
+
+    if still_in_clan:
         roster[tag]["status"] = "Green"
         roster[tag]["last_war_score"] = SAFE_THRESHOLD
         roster[tag].pop("needs_vetting", None)
@@ -1558,8 +2016,8 @@ def handle_approve_joiner(player_tag):
     )
 
 
-def handle_excuse_player(player_tag, days_str):
-    """Record a day-specific missed-war excuse and protect from EOW / 50-50 kicks."""
+def handle_excuse_player(player_tag, days_str, war_week_str=""):
+    """Record a date-scoped missed-war excuse or approve a kicked-member appeal."""
     tag = player_tag.strip().upper()
     if not tag.startswith("#"):
         tag = "#" + tag
@@ -1577,6 +2035,45 @@ def handle_excuse_player(player_tag, days_str):
     roster = load_json(ROSTER_FILE, {})
     war_state = load_json(WAR_STATE_FILE, {})
     socials = load_json(SOCIALS_FILE, {})
+    departed = load_json(DEPARTED_FILE, {})
+    exit_history = load_json(EXIT_HISTORY_FILE, {})
+    prune_exit_history(exit_history, war_state, now_ist)
+
+    was_in_roster = tag in roster
+    in_departed = tag in departed
+    in_exit_history = tag in exit_history
+
+    # Always verify live membership so 0–15 min instant kicks & instant rejoins route accurately
+    live_player = api_get(f"/players/{encode_tag(tag)}")
+    if live_player is not None:
+        in_clan = (live_player.get("clan") or {}).get("tag") == CLAN_TAG
+    else:
+        in_clan = was_in_roster
+
+    if was_in_roster and not in_clan:
+        archived = roster.pop(tag)
+        exit_history[tag] = build_exit_record(tag, archived, war_state, now_ist, instant_detected=True)
+        archived["left_at"] = now_ist_str
+        departed[tag] = archived
+        save_json(ROSTER_FILE, roster)
+        in_departed = True
+        in_exit_history = True
+
+    if not in_clan and not in_departed and not in_exit_history:
+        if live_player:
+            extra = f"Supercell matches `{tag}` to **{live_player['name']}**, who is not in the clan or recent 2-week exit history."
+        else:
+            extra = f"No Clash Royale player was found for `{tag}`."
+        send_discord_embed(
+            title=f"❌ Excuse / Appeal Not Applied — Player Not Found ({tag})",
+            description=(
+                f"{extra}\n"
+                f"Check for a 1-digit tag typo (e.g. `0` vs `O`) and ask the member to resubmit with the exact tag."
+            ),
+            color=0xE74C3C,
+            ping=True,
+        )
+        return
 
     # Auto-sync Discord social status
     curr_social = socials.get(tag, "None")
@@ -1587,30 +2084,157 @@ def handle_excuse_player(player_tag, days_str):
     save_json(SOCIALS_FILE, socials)
     badge = get_social_badge(tag, socials)[0]
 
-    name = roster[tag]["name"] if tag in roster else tag
+    if tag in roster:
+        name = roster[tag]["name"]
+    elif live_player:
+        name = live_player["name"]
+    elif tag in departed:
+        name = departed[tag].get("name", tag)
+    else:
+        name = exit_history[tag].get("name", tag)
+
+    curr_thu = get_current_cycle_thursday(war_state, now_ist)
+    curr_thu_str = curr_thu.isoformat()
+    prev_thu_str = (curr_thu - timedelta(days=7)).isoformat()
+    chosen_week_d = parse_ymd(war_week_str)
+    chosen_week_str = chosen_week_d.isoformat() if chosen_week_d else ""
+    week_label = fmt_war_week_label(chosen_week_str) if chosen_week_str else fmt_war_week_label(curr_thu_str)
+    days_label = "All Battle Days (1–4)" if days == [1, 2, 3, 4] else ", ".join(f"Day {d}" for d in days)
+
     in_pending_eow = bool(war_state.get("pending_eow"))
     is_training = war_state.get("period_type") == "training"
     is_early_done = is_early_war_finished(war_state)
-    is_post_eow_save = (
-        not in_pending_eow
-        and tag in roster
-        and (
-            is_early_done
-            or (is_training and roster[tag].get("status") in ("Red", "Orange"))
-        )
-    )
+    is_active_battle = war_state.get("period_type") in WAR_PERIOD_TYPES and not is_early_done
 
-    if is_post_eow_save:
-        roster[tag]["status"] = "Green"
-        roster[tag]["last_war_score"] = max(roster[tag].get("last_war_score") or 0, SAFE_THRESHOLD)
-        roster[tag].pop("partial_score", None)
-        roster[tag].pop("partial_decks", None)
-        save_json(ROSTER_FILE, roster)
+    # Branch A: Recently kicked / left member appealing from outside the clan
+    if not in_clan:
+        if tag in exit_history:
+            exit_history[tag]["appeal_approved"] = True
+            exit_history[tag]["appeal_approved_at"] = now_ist_str
+            save_json(EXIT_HISTORY_FILE, exit_history)
+
+        if tag in departed:
+            departed[tag]["status"] = "Green"
+            departed[tag]["last_war_score"] = max(departed[tag].get("last_war_score") or 0, SAFE_THRESHOLD)
+            departed[tag].pop("needs_vetting", None)
+            departed[tag].pop("vetting_queued_at", None)
+            departed[tag].pop("vetting_delay_alerted", None)
+            departed[tag].pop("partial_score", None)
+            departed[tag].pop("partial_decks", None)
+            save_json(DEPARTED_FILE, departed)
+
+        preapproved = war_state.setdefault("preapproved_joiners", {})
+        preapproved[tag] = {
+            "approved_at": now_ist_str,
+            "expires_at": (now_ist + timedelta(hours=72)).isoformat(timespec="seconds"),
+        }
+
+        extra_excuse_note = ""
+        if chosen_week_str == curr_thu_str and is_active_battle:
+            excused = war_state.setdefault("excused_players", {})
+            curr_sec = war_state.get("section_index")
+            existing_days = set(excused[tag].get("days", [])) if (tag in excused and excused[tag].get("section_index") == curr_sec) else set()
+            merged_days = sorted(existing_days | set(days))
+            excused[tag] = {
+                "days": merged_days,
+                "section_index": curr_sec,
+                "war_week": curr_thu_str,
+                "excused_at": now_ist_str,
+            }
+            extra_excuse_note = f"\n**Current War Excuse:** Also protected for {days_label} on rejoin."
+        elif chosen_week_d and chosen_week_d > curr_thu:
+            sched = war_state.setdefault("scheduled_excuses", {}).setdefault(chosen_week_str, {})
+            existing_days = set((sched.get(tag) or {}).get("days", []))
+            sched[tag] = {
+                "days": sorted(existing_days | set(days)),
+                "excused_at": now_ist_str,
+            }
+            extra_excuse_note = f"\n**Future War Excuse:** Scheduled for **{week_label}** ({days_label})."
+
+        save_json(WAR_STATE_FILE, war_state)
+        send_discord_embed(
+            title=f"🛡️ Kick Appeal Approved (72h Safe Rejoin Pass): {name}",
+            description=(
+                f"**Player:** {name} {badge} (`{tag}`)\n"
+                f"**Appealed War Week:** {week_label} ({days_label})\n"
+                f"**Rejoin Status:** Unappealed exit cleared + 🟢 **Green ({SAFE_THRESHOLD} medals)** auto-applied on rejoin for 72h.{extra_excuse_note}\n"
+                f"👉 Clear to accept in-game (no separate `#join-requests` card needed)."
+            ),
+            color=0x2ECC71,
+            ping=False,
+        )
+        return
+
+    # Branch B: Active clan member (also clear any unappealed exit if they just rejoined)
+    if tag in exit_history and exit_history[tag].get("appeal_required") and not exit_history[tag].get("appeal_approved"):
+        exit_history[tag]["appeal_approved"] = True
+        exit_history[tag]["appeal_approved_at"] = now_ist_str
+        save_json(EXIT_HISTORY_FILE, exit_history)
+
+    if chosen_week_d:
+        is_previous_or_ended = (
+            (is_training and chosen_week_d <= parse_ymd(prev_thu_str))
+            or (is_early_done and chosen_week_d <= curr_thu)
+            or (is_active_battle and chosen_week_d < curr_thu)
+        )
+        is_future_week = (
+            (is_early_done and chosen_week_d > curr_thu)
+            or (is_active_battle and chosen_week_d > curr_thu)
+            or (is_training and chosen_week_d > curr_thu)
+        )
+    else:
+        is_future_week = False
+        is_previous_or_ended = (
+            in_pending_eow
+            or is_early_done
+            or (is_training and tag in roster and roster[tag].get("status") in ("Red", "Orange"))
+        )
+
+    if is_previous_or_ended:
+        if in_pending_eow and (not chosen_week_d or chosen_week_str == prev_thu_str):
+            pending_tags = set(war_state["pending_eow"].get("excused_tags") or [])
+            pending_tags.add(tag)
+            war_state["pending_eow"]["excused_tags"] = sorted(pending_tags)
+            save_json(WAR_STATE_FILE, war_state)
+            send_discord_embed(
+                title=f"🛡️ Missed War Excuse Approved (Pending EOW): {name}",
+                description=(
+                    f"**Player:** {name} {badge} (`{tag}`)\n"
+                    f"**War Week:** {week_label}\n"
+                    f"**EOW & 50/50:** Added to pending End-of-War excuse list."
+                ),
+                color=0x2ECC71,
+                ping=False,
+            )
+            return
+
+        if tag in roster:
+            roster[tag]["status"] = "Green"
+            roster[tag]["last_war_score"] = max(roster[tag].get("last_war_score") or 0, SAFE_THRESHOLD)
+            roster[tag].pop("partial_score", None)
+            roster[tag].pop("partial_decks", None)
+            save_json(ROSTER_FILE, roster)
+            saved_score = roster[tag]["last_war_score"]
+        else:
+            # Just rejoined live before next poll: ensure next poll applies Green (SAFE_THRESHOLD)
+            if tag in departed:
+                departed[tag]["status"] = "Green"
+                departed[tag]["last_war_score"] = max(departed[tag].get("last_war_score") or 0, SAFE_THRESHOLD)
+                save_json(DEPARTED_FILE, departed)
+            preapproved = war_state.setdefault("preapproved_joiners", {})
+            preapproved[tag] = {
+                "approved_at": now_ist_str,
+                "expires_at": (now_ist + timedelta(hours=72)).isoformat(timespec="seconds"),
+            }
+            save_json(WAR_STATE_FILE, war_state)
+            saved_score = SAFE_THRESHOLD
+
         send_discord_embed(
             title=f"🛡️ Post-EOW Excuse Approved: {name}",
             description=(
                 f"**Player:** {name} {badge} (`{tag}`)\n"
-                f"**50/50 Protection:** Set to 🟢 **Green ({roster[tag]['last_war_score']} medals)** for this week.\n"
+                f"**War Week:** {week_label}\n"
+                f"**50/50 Protection:** Set to 🟢 **Green ({saved_score} medals)** for this week.\n"
                 f"*(Applied to the war that just ended; next war week will be graded normally.)*"
             ),
             color=0x2ECC71,
@@ -1618,23 +2242,30 @@ def handle_excuse_player(player_tag, days_str):
         )
         return
 
-    if in_pending_eow:
-        pending_tags = set(war_state["pending_eow"].get("excused_tags") or [])
-        pending_tags.add(tag)
-        war_state["pending_eow"]["excused_tags"] = sorted(pending_tags)
+    if is_future_week:
+        sched = war_state.setdefault("scheduled_excuses", {}).setdefault(chosen_week_str, {})
+        existing_days = set((sched.get(tag) or {}).get("days", []))
+        merged_days = sorted(existing_days | set(days))
+        sched[tag] = {
+            "days": merged_days,
+            "excused_at": now_ist_str,
+        }
         save_json(WAR_STATE_FILE, war_state)
+        merged_label = "All Battle Days (1–4)" if merged_days == [1, 2, 3, 4] else ", ".join(f"Day {d}" for d in merged_days)
         send_discord_embed(
-            title=f"🛡️ Missed War Excuse Approved (Pending EOW): {name}",
+            title=f"🛡️ Advance War Excuse Scheduled: {name}",
             description=(
                 f"**Player:** {name} {badge} (`{tag}`)\n"
-                f"**EOW & 50/50:** Added to pending End-of-War excuse list."
+                f"**Scheduled War Week:** **{week_label}**\n"
+                f"**Excused Days (Mid-War):** {merged_label}\n"
+                f"*(Will activate automatically when that war week starts.)*"
             ),
             color=0x2ECC71,
             ping=False,
         )
         return
 
-    # Active Battle Day or advance Training Day excuse for the current/upcoming war section
+    # Current active Battle Day or upcoming Training Day excuse for the ongoing war cycle
     excused = war_state.setdefault("excused_players", {})
     curr_sec = war_state.get("section_index")
     existing_days = set()
@@ -1645,16 +2276,18 @@ def handle_excuse_player(player_tag, days_str):
     excused[tag] = {
         "days": merged_days,
         "section_index": curr_sec,
+        "war_week": curr_thu_str,
         "excused_at": now_ist_str,
     }
     save_json(WAR_STATE_FILE, war_state)
 
-    days_label = "All Battle Days (1–4)" if merged_days == [1, 2, 3, 4] else ", ".join(f"Day {d}" for d in merged_days)
+    merged_label = "All Battle Days (1–4)" if merged_days == [1, 2, 3, 4] else ", ".join(f"Day {d}" for d in merged_days)
     send_discord_embed(
         title=f"🛡️ Missed War Excuse Approved: {name}",
         description=(
             f"**Player:** {name} {badge} (`{tag}`)\n"
-            f"**Excused Days (Mid-War):** {days_label}\n"
+            f"**War Week:** {week_label}\n"
+            f"**Excused Days (Mid-War):** {merged_label}\n"
             f"**EOW & 50/50:** Protected for this war week."
         ),
         color=0x2ECC71,
@@ -1693,6 +2326,7 @@ def main():
     parser.add_argument("--approve-tag", type=str, help="Pre-approve committed Discord joiner at SAFE_THRESHOLD")
     parser.add_argument("--excuse-tag", type=str, help="Player tag for approved missed-war excuse")
     parser.add_argument("--excuse-days", type=str, default="1,2,3,4", help="Comma-separated Battle Days (1-4)")
+    parser.add_argument("--excuse-week", type=str, default="", help="War Week Thursday start date YYYY-MM-DD")
     parser.add_argument("--report", action="store_true", help="Send a live mid-day war report")
     args = parser.parse_args()
 
@@ -1705,7 +2339,7 @@ def main():
         return
 
     if args.excuse_tag is not None:
-        handle_excuse_player(args.excuse_tag, args.excuse_days)
+        handle_excuse_player(args.excuse_tag, args.excuse_days, args.excuse_week)
         return
 
     if args.social_tag is not None and args.social_status is not None:
@@ -1722,6 +2356,7 @@ def main():
     war_state = load_json(WAR_STATE_FILE, {})
     socials = load_json(SOCIALS_FILE, {})
     departed = load_json(DEPARTED_FILE, {})
+    exit_history = load_json(EXIT_HISTORY_FILE, {})
 
     members_resp = api_get(f"/clans/{encode_tag(CLAN_TAG)}/members")
     race_resp = api_get(f"/clans/{encode_tag(CLAN_TAG)}/currentriverrace")
@@ -1841,9 +2476,11 @@ def main():
                         store[tag]["decks_used"] = 0
                         store[tag]["training_decks"] = 0
                         store[tag]["fame"] = 0
+                        store[tag]["daily_decks"] = {}
             else:
                 for store in (roster, departed):
                     for tag in store:
+                        store[tag].setdefault("daily_decks", {})[str(war_day_num)] = store[tag].get("decks_today", 0)
                         store[tag]["decks_prev_days"] = (
                             store[tag].get("decks_prev_days", 0)
                             + store[tag].get("decks_today", 0)
@@ -1868,6 +2505,7 @@ def main():
                     store[tag]["decks_prev_days"] = 0
                     store[tag]["decks_used"] = 0
                     store[tag]["fame"] = 0
+                    store[tag]["daily_decks"] = {}
             send_clan_setting_reminder(
                 "Invite Only",
                 "Battle Day 1 has started! Switch clan settings to **Invite Only** to block opponent minis and mid-day hoppers.",
@@ -1927,6 +2565,9 @@ def main():
     if "day_start_ist" not in war_state:
         war_state["day_start_ist"] = now_ist_str
 
+    # Promote scheduled future-week excuses matching the current war cycle
+    activate_scheduled_excuses(war_state, now_ist)
+
     # 1c. Automatic Day 3 Early Finish
     if (
         curr_period_type == "warDay"
@@ -1983,10 +2624,11 @@ def main():
             decks_today_map[p["tag"]] = p.get("decksUsedToday", 0)
             fame_map[p["tag"]] = p.get("fame", 0)
 
-    # 3. Archive players who left (7-day grace period)
+    # 3. Archive players who left (7-day departed.json + 2-week read-only exit_history.json)
     for tag in list(roster.keys()):
         if tag not in current_members:
             archived = roster.pop(tag)
+            exit_history[tag] = build_exit_record(tag, archived, war_state, now_ist)
             archived["left_at"] = now_ist_str
             departed[tag] = archived
 
@@ -1994,6 +2636,8 @@ def main():
         left_dt = parse_cr_time(departed[tag].get("left_at"))
         if not left_dt or (now_ist - left_dt) > timedelta(days=7):
             del departed[tag]
+
+    prune_exit_history(exit_history, war_state, now_ist)
 
     # 4. Detect New Joiners / Re-joiners & Update Roster / Login Counts
     war_start, war_end, target_season, target_section = (None, None, None, None)
@@ -2022,7 +2666,30 @@ def main():
                 )
                 roster[tag]["vetting_delay_alerted"] = True
 
-    def try_vet_member(tag, member):
+    def apply_exit_override(tag, exit_rec):
+        """Override roster status/score for unappealed Not-Green direct rejoiners."""
+        if not exit_rec or not exit_rec.get("appeal_required") or exit_rec.get("appeal_approved"):
+            return False
+        ovr_status = exit_rec.get("override_status")
+        ovr_score = exit_rec.get("override_score", 0)
+        curr_status = roster[tag].get("status")
+        curr_score = roster[tag].get("last_war_score")
+
+        if ovr_status == "Red":
+            roster[tag]["status"] = "Red"
+            roster[tag]["last_war_score"] = min(curr_score, ovr_score) if curr_score is not None else ovr_score
+            roster[tag].pop("partial_score", None)
+            roster[tag].pop("partial_decks", None)
+            return True
+        if ovr_status == "Orange" and curr_status != "Red":
+            roster[tag]["status"] = "Orange"
+            roster[tag]["last_war_score"] = min(curr_score, ovr_score) if curr_score is not None else ovr_score
+            roster[tag].pop("partial_score", None)
+            roster[tag].pop("partial_decks", None)
+            return True
+        return False
+
+    def try_vet_member(tag, member, exit_rec=None):
         nonlocal war_start, war_end, target_season, target_section
         if eow_pending:
             queue_vetting_retry(tag, member)
@@ -2037,6 +2704,7 @@ def main():
                 target_season,
                 target_section,
                 war_state=war_state,
+                exit_record=exit_rec,
             )
             if retry_needed:
                 queue_vetting_retry(tag, member)
@@ -2052,7 +2720,9 @@ def main():
             roster[tag].pop("needs_vetting", None)
             roster[tag].pop("vetting_queued_at", None)
             roster[tag].pop("vetting_delay_alerted", None)
-            if status in ("Orange", "Green"):
+            overridden = apply_exit_override(tag, exit_rec)
+            final_status = roster[tag]["status"]
+            if final_status in ("Orange", "Green") or overridden:
                 qualifying_joiners.append(member["name"])
         else:
             queue_vetting_retry(tag, member)
@@ -2070,6 +2740,10 @@ def main():
 
         if tag not in roster:
             is_preapproved = preapproved_joiners.pop(tag, None) is not None
+            exit_rec = exit_history.get(tag)
+            if is_preapproved and exit_rec:
+                exit_rec["appeal_approved"] = True
+                exit_rec["appeal_approved_at"] = now_ist_str
 
             if tag in departed:
                 restored = departed.pop(tag)
@@ -2119,33 +2793,42 @@ def main():
 
                 roster[tag] = restored
 
-                restored_status = restored.get("status")
-                if restored_status == "Red":
+                unappealed_exit = bool(exit_rec and exit_rec.get("appeal_required") and not exit_rec.get("appeal_approved"))
+                overridden = apply_exit_override(tag, exit_rec) if unappealed_exit else False
+                restored_status = roster[tag].get("status")
+
+                if restored_status == "Red" or unappealed_exit:
                     badge, in_social = get_social_badge(tag, socials)
                     social_note = get_social_vetting_note(in_social)
                     left_dt = parse_cr_time(prev_left_at)
                     left_str = fmt_ist_date(left_dt) if left_dt else "Recently"
-                    prev_score = restored.get("last_war_score")
+                    prev_score = roster[tag].get("last_war_score")
                     score_str = f"**{prev_score} medals**" if prev_score is not None else "Unknown"
+                    exit_banner = (format_exit_history_banner(exit_rec, mode="direct_rejoin") + "\n\n") if exit_rec else ""
+                    title_txt = (
+                        f"🚨 Former Member Rejoined (No Appeal): {m['name']}"
+                        if unappealed_exit
+                        else f"🚨 Red / Kicked Player Rejoined: {m['name']}"
+                    )
                     send_discord_embed(
-                        title=f"🚨 Red / Kicked Player Rejoined: {m['name']}",
+                        title=title_txt,
                         description=(
+                            f"{exit_banner}"
                             f"**Player:** {m['name']} ({format_role(m['role'])}) {badge} (`{tag}`)\n"
-                            f"**Previous War Score:** {score_str}\n"
-                            f"**Left Clan:** {left_str}\n"
-                            f"*(Restored as `Red` from 7-day archive.)*"
+                            f"**Assigned Roster Status:** `{restored_status}` ({score_str})\n"
+                            f"**Left Clan:** {left_str}"
                             f"{social_note}"
                         ),
                         color=0xE74C3C,
                     )
-                if restored.get("needs_vetting"):
-                    try_vet_member(tag, m)
+                if roster[tag].get("needs_vetting"):
+                    try_vet_member(tag, m, exit_rec=exit_rec)
                 elif restored_status == "Pending":
                     badge, in_social = get_social_badge(tag, socials)
                     social_note = get_social_vetting_note(in_social)
                     rapi_url = f"https://royaleapi.com/player/{tag.replace('#', '')}"
-                    p_score = restored.get("partial_score")
-                    p_decks = restored.get("partial_decks", 0)
+                    p_score = roster[tag].get("partial_score")
+                    p_decks = roster[tag].get("partial_decks", 0)
                     if p_score is not None:
                         pending_detail = (
                             f"**Captured Last War (Partial):** **{p_score} medals** ({p_decks} decks)\n"
@@ -2167,7 +2850,7 @@ def main():
                         color=0x95A5A6,
                         url=rapi_url,
                     )
-                elif restored_status in ("Orange", "Green"):
+                elif restored_status in ("Orange", "Green") or overridden:
                     qualifying_joiners.append(m["name"])
             else:
                 init_score = last_war_scores.get(tag) if first_run else (SAFE_THRESHOLD if is_preapproved else None)
@@ -2209,6 +2892,7 @@ def main():
                     "decks_today": today_decks,
                     "decks_used": init_decks_used,
                     "training_decks": init_training_decks,
+                    "daily_decks": {},
                     "fame": fame_map.get(tag, 0),
                     "status": init_status,
                     "last_war_score": init_score,
@@ -2219,7 +2903,7 @@ def main():
                     if is_preapproved:
                         qualifying_joiners.append(m["name"])
                     else:
-                        try_vet_member(tag, m)
+                        try_vet_member(tag, m, exit_rec=exit_rec)
         else:
             curr_dt = parse_cr_time(curr_last_seen_ist)
             prev_dt = parse_cr_time(roster[tag].get("last_seen"))
@@ -2265,9 +2949,9 @@ def main():
                 roster[tag]["fame"] = fame_map.get(tag, 0)
 
             if roster[tag].get("needs_vetting"):
-                try_vet_member(tag, m)
+                try_vet_member(tag, m, exit_rec=exit_history.get(tag))
 
-    # 5. Trigger 50/50 Hold-List Kick Suggestion if any Orange/Green joiner brought clan to 50/50
+    # 5. Trigger 50/50 Hold-List Kick Suggestion if any qualifying/overridden joiner brought clan to 50/50
     if qualifying_joiners and len(roster) >= 50:
         post_hold_kick_suggestion(roster, war_state, socials, ", ".join(qualifying_joiners))
 
@@ -2294,6 +2978,7 @@ def main():
     save_json(ROSTER_FILE, roster)
     save_json(WAR_STATE_FILE, war_state)
     save_json(DEPARTED_FILE, departed)
+    save_json(EXIT_HISTORY_FILE, exit_history)
     print(f"Run complete at {now_ist_str}. Tracked {len(roster)} members.")
 
 
