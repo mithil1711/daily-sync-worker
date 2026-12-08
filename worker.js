@@ -1,10 +1,11 @@
 const APPEALS_CHANNEL = "#missed-war-appeals";
+const MAX_WAR_MEDALS = 3600;
 const IST_OFFSET_MS = 5.5 * 3600 * 1000;
 const EXIT_HISTORY_MAX_MS = 14 * 24 * 3600 * 1000;
 const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     if (request.method !== "POST") {
       return new Response("Method Not Allowed", { status: 405 });
     }
@@ -18,6 +19,11 @@ export default {
     }
 
     const interaction = JSON.parse(body);
+    const runInBackground = promise => {
+      if (ctx && typeof ctx.waitUntil === "function") {
+        ctx.waitUntil(promise);
+      }
+    };
 
     // 1. Discord Endpoint Ping
     if (interaction.type === 1) {
@@ -41,19 +47,30 @@ export default {
         if (!tag) {
           return jsonResponse({ type: 4, data: { content: `❌ Invalid player tag: \`${options.tag}\``, flags: 64 } });
         }
-        const gh = await dispatchWorkflow(env, "manual_score.yml", {
-          player_tag: tag,
-          medals: String(options.medals),
-        });
-        return jsonResponse({
-          type: 4,
-          data: {
-            flags: 64,
+        const rawMedals = Number(options.medals);
+        if (!Number.isFinite(rawMedals) || rawMedals < 0 || rawMedals > MAX_WAR_MEDALS) {
+          return jsonResponse({
+            type: 4,
+            data: {
+              flags: 64,
+              content: `❌ Invalid medal score \`${options.medals}\`. Enter a realistic 4-day CW2 score between **0** and **${MAX_WAR_MEDALS}**.`,
+            },
+          });
+        }
+
+        runInBackground((async () => {
+          const gh = await dispatchWorkflow(env, "manual_score.yml", {
+            player_tag: tag,
+            medals: String(rawMedals),
+          });
+          await editOriginalInteraction(interaction, {
             content: gh.ok
-              ? `✅ Queued manual score **${options.medals}** for \`${tag}\`.`
+              ? `✅ Queued manual score **${rawMedals}** for \`${tag}\`.`
               : `❌ GitHub Error (${gh.status}): ${gh.error}`,
-          },
-        });
+          });
+        })());
+
+        return jsonResponse({ type: 5, data: { flags: 64 } });
       }
 
       if (cmd === "social") {
@@ -61,19 +78,21 @@ export default {
         if (!tag) {
           return jsonResponse({ type: 4, data: { content: `❌ Invalid player tag: \`${options.tag}\``, flags: 64 } });
         }
-        const gh = await dispatchWorkflow(env, "update_social.yml", {
-          player_tag: tag,
-          status: String(options.status),
-        });
-        return jsonResponse({
-          type: 4,
-          data: {
-            flags: 64,
+        const statusStr = String(options.status);
+
+        runInBackground((async () => {
+          const gh = await dispatchWorkflow(env, "update_social.yml", {
+            player_tag: tag,
+            status: statusStr,
+          });
+          await editOriginalInteraction(interaction, {
             content: gh.ok
-              ? `✅ Queued social status **${options.status}** for \`${tag}\`.`
+              ? `✅ Queued social status **${statusStr}** for \`${tag}\`.`
               : `❌ GitHub Error (${gh.status}): ${gh.error}`,
-          },
-        });
+          });
+        })());
+
+        return jsonResponse({ type: 5, data: { flags: 64 } });
       }
 
       if (cmd === "vet") {
@@ -81,32 +100,33 @@ export default {
         if (!tag) {
           return jsonResponse({ type: 4, data: { content: `❌ Invalid player tag: \`${options.tag}\``, flags: 64 } });
         }
-        const gh = await dispatchWorkflow(env, "vet_applicant.yml", {
-          player_tag: tag,
-          committed: "false",
-        });
-        return jsonResponse({
-          type: 4,
-          data: {
-            flags: 64,
+
+        runInBackground((async () => {
+          const gh = await dispatchWorkflow(env, "vet_applicant.yml", {
+            player_tag: tag,
+            committed: "false",
+          });
+          await editOriginalInteraction(interaction, {
             content: gh.ok
               ? `🔎 Queued full vetting for \`${tag}\`. Results will post in the admin channel.`
               : `❌ GitHub Error (${gh.status}): ${gh.error}`,
-          },
-        });
+          });
+        })());
+
+        return jsonResponse({ type: 5, data: { flags: 64 } });
       }
 
       if (cmd === "report") {
-        const gh = await dispatchWorkflow(env, "cw2_bot.yml", { force_report: "true" });
-        return jsonResponse({
-          type: 4,
-          data: {
-            flags: 64,
+        runInBackground((async () => {
+          const gh = await dispatchWorkflow(env, "cw2_bot.yml", { force_report: "true" });
+          await editOriginalInteraction(interaction, {
             content: gh.ok
               ? "📊 Queued live mid-day war report."
               : `❌ GitHub Error (${gh.status}): ${gh.error}`,
-          },
-        });
+          });
+        })());
+
+        return jsonResponse({ type: 5, data: { flags: 64 } });
       }
 
       if (cmd === "setup-missed-war") {
@@ -431,22 +451,29 @@ export default {
         const [action, rawTag] = customId.split(":");
         const existingEmbed = interaction.message?.embeds?.[0] || { description: "" };
 
+        if (isCardAlreadyActioned(existingEmbed)) {
+          return jsonResponse({
+            type: 4,
+            data: { content: "ℹ️ This join request has already been actioned.", flags: 64 },
+          });
+        }
+
         if (action === "join_self_approve") {
           const ageErr = checkCardAge(interaction.message?.timestamp, 72);
           if (ageErr) {
             return jsonResponse({ type: 4, data: { content: ageErr, flags: 64 } });
           }
 
-          const gh = await dispatchWorkflow(env, "approve_joiner.yml", { player_tag: rawTag });
-          if (!gh.ok) {
-            return jsonResponse({
-              type: 4,
-              data: { content: `❌ GitHub Error (${gh.status}): ${gh.error}`, flags: 64 },
-            });
-          }
-          return jsonResponse({
-            type: 7,
-            data: {
+          runInBackground((async () => {
+            const gh = await dispatchWorkflow(env, "approve_joiner.yml", { player_tag: rawTag });
+            if (!gh.ok) {
+              await sendFollowupMessage(interaction, {
+                flags: 64,
+                content: `❌ GitHub Error (${gh.status}): ${gh.error}`,
+              });
+              return;
+            }
+            await editOriginalInteraction(interaction, {
               embeds: [
                 {
                   ...existingEmbed,
@@ -456,8 +483,10 @@ export default {
                 },
               ],
               components: [],
-            },
-          });
+            });
+          })());
+
+          return jsonResponse({ type: 6 });
         }
 
         if (action === "join_self_reject" || action === "join_fwd_reject") {
@@ -511,6 +540,13 @@ export default {
         const weekStr = parts[3] || "";
         const existingEmbed = interaction.message?.embeds?.[0] || { description: "" };
 
+        if (isCardAlreadyActioned(existingEmbed)) {
+          return jsonResponse({
+            type: 4,
+            data: { content: "ℹ️ This appeal/excuse card has already been actioned.", flags: 64 },
+          });
+        }
+
         if (action === "missed_war_approve") {
           const ageErr = checkCardAge(interaction.message?.timestamp, 96);
           if (ageErr) {
@@ -525,16 +561,16 @@ export default {
             workflowInputs.war_week = weekStr;
           }
 
-          const gh = await dispatchWorkflow(env, "excuse_player.yml", workflowInputs);
-          if (!gh.ok) {
-            return jsonResponse({
-              type: 4,
-              data: { content: `❌ GitHub Error (${gh.status}): ${gh.error}`, flags: 64 },
-            });
-          }
-          return jsonResponse({
-            type: 7,
-            data: {
+          runInBackground((async () => {
+            const gh = await dispatchWorkflow(env, "excuse_player.yml", workflowInputs);
+            if (!gh.ok) {
+              await sendFollowupMessage(interaction, {
+                flags: 64,
+                content: `❌ GitHub Error (${gh.status}): ${gh.error}`,
+              });
+              return;
+            }
+            await editOriginalInteraction(interaction, {
               embeds: [
                 {
                   ...existingEmbed,
@@ -544,8 +580,10 @@ export default {
                 },
               ],
               components: [],
-            },
-          });
+            });
+          })());
+
+          return jsonResponse({ type: 6 });
         }
 
         return jsonResponse({
@@ -604,61 +642,71 @@ export default {
         const dayNums = daysCsv.split(",").filter(Boolean);
         const daysLabel = dayNums.length === 4 ? "All Battle Days (1–4)" : dayNums.map(d => `Battle Day ${d}`).join(", ");
         const weekLine = weekStr ? `**War Week:** ${formatWarWeekLabel(weekStr)}\n` : "";
+        const reasonText = (fields.reason || "").trim();
 
-        // Upgrade B: Auto-verify recent 2-week exit record on the card (graceful 1.5s timeout)
-        const exitHistory = await fetchExitHistory(env, 1500);
-        const exitRec = getFreshExitRecord(exitHistory, tag);
-        const isKickAppeal = Boolean(exitRec && exitRec.appeal_required && !exitRec.appeal_approved);
-        const exitLine = exitRec ? `\n**📋 Bot Exit Record:** ${formatExitRecordCompact(exitRec)}` : "";
+        runInBackground((async () => {
+          try {
+            // Upgrade B: Auto-verify recent 2-week exit record on the card
+            const exitHistory = await fetchExitHistory(env, 2500);
+            const exitRec = getFreshExitRecord(exitHistory, tag);
+            const isKickAppeal = Boolean(exitRec && exitRec.appeal_required && !exitRec.appeal_approved);
+            const exitLine = exitRec ? `\n**📋 Bot Exit Record:** ${formatExitRecordCompact(exitRec)}` : "";
 
-        const cardTitle = isKickAppeal ? "🔄 Missed War Kick Appeal" : "📝 Missed War Excuse / Appeal";
-        const cardFooter = isKickAppeal
-          ? "Co-Leaders: Approving clears their exit record & grants a 72h Safe rejoin pass."
-          : "Co-Leaders: Tap Approve & Protect or Reject.";
+            const cardTitle = isKickAppeal ? "🔄 Missed War Kick Appeal" : "📝 Missed War Excuse / Appeal";
+            const cardFooter = isKickAppeal
+              ? "Co-Leaders: Approving clears their exit record & grants a 72h Safe rejoin pass."
+              : "Co-Leaders: Tap Approve & Protect or Reject.";
 
-        return jsonResponse({
-          type: 4,
-          data: {
-            allowed_mentions: { parse: [] },
-            embeds: [
-              {
-                title: cardTitle,
-                color: 0xE67E22,
-                description:
-                  `**Discord Member:** <@${userId}>\n` +
-                  `**Player Tag:** \`${tag}\`\n` +
-                  `${weekLine}` +
-                  `**Battle Day(s):** ${daysLabel}\n` +
-                  `**Reason:** ${(fields.reason || "").trim()}\n` +
-                  `**Next Week Commitment:** ✅ Confirmed (minimum required war medals)` +
-                  `${exitLine}`,
-                footer: { text: cardFooter },
-                timestamp: new Date().toISOString(),
-              },
-            ],
-            components: [
-              {
-                type: 1,
-                components: [
-                  {
-                    type: 2,
-                    style: 3,
-                    custom_id: `missed_war_approve:${tag}:${daysCsv}:${weekStr}`,
-                    label: "Approve & Protect",
-                    emoji: { name: "✅" },
-                  },
-                  {
-                    type: 2,
-                    style: 4,
-                    custom_id: `missed_war_reject:${tag}:${daysCsv}:${weekStr}`,
-                    label: "Reject",
-                    emoji: { name: "❌" },
-                  },
-                ],
-              },
-            ],
-          },
-        });
+            await editOriginalInteraction(interaction, {
+              allowed_mentions: { parse: [] },
+              embeds: [
+                {
+                  title: cardTitle,
+                  color: 0xE67E22,
+                  description:
+                    `**Discord Member:** <@${userId}>\n` +
+                    `**Player Tag:** \`${tag}\`\n` +
+                    `${weekLine}` +
+                    `**Battle Day(s):** ${daysLabel}\n` +
+                    `**Reason:** ${reasonText}\n` +
+                    `**Next Week Commitment:** ✅ Confirmed (minimum required war medals)` +
+                    `${exitLine}`,
+                  footer: { text: cardFooter },
+                  timestamp: new Date().toISOString(),
+                },
+              ],
+              components: [
+                {
+                  type: 1,
+                  components: [
+                    {
+                      type: 2,
+                      style: 3,
+                      custom_id: `missed_war_approve:${tag}:${daysCsv}:${weekStr}`,
+                      label: "Approve & Protect",
+                      emoji: { name: "✅" },
+                    },
+                    {
+                      type: 2,
+                      style: 4,
+                      custom_id: `missed_war_reject:${tag}:${daysCsv}:${weekStr}`,
+                      label: "Reject",
+                      emoji: { name: "❌" },
+                    },
+                  ],
+                },
+              ],
+            });
+          } catch {
+            await deleteOriginalInteraction(interaction);
+            await sendFollowupMessage(interaction, {
+              flags: 64,
+              content: "⚠️ Temporary error submitting your appeal card. Please try again.",
+            });
+          }
+        })());
+
+        return jsonResponse({ type: 5 });
       }
 
       // Join / Rejoin Myself Modal (Committed Fast-Track + Upgrade A Instant Guidance)
@@ -676,80 +724,90 @@ export default {
           });
         }
 
-        // Upgrade A: Block unappealed former members immediately with exact appeal instructions (1.2s timeout)
-        const exitHistory = await fetchExitHistory(env, 1200);
-        const exitRec = getFreshExitRecord(exitHistory, tag);
-        if (exitRec && exitRec.appeal_required && !exitRec.appeal_approved) {
-          const leftStr = formatIstDateFromIso(exitRec.left_at);
-          const scoreStr = formatExitScore(exitRec);
-          const decksLine = exitRec.day_breakdown ? `\n• **Battle Day Decks:** ${exitRec.day_breakdown}` : "";
-          return jsonResponse({
-            type: 4,
-            data: {
+        runInBackground((async () => {
+          try {
+            // Upgrade A: Block unappealed former members privately with exact appeal instructions
+            const exitHistory = await fetchExitHistory(env, 2000);
+            const exitRec = getFreshExitRecord(exitHistory, tag);
+            if (exitRec && exitRec.appeal_required && !exitRec.appeal_approved) {
+              const leftStr = formatIstDateFromIso(exitRec.left_at);
+              const scoreStr = formatExitScore(exitRec);
+              const decksLine = exitRec.day_breakdown ? `\n• **Battle Day Decks:** ${exitRec.day_breakdown}` : "";
+              await deleteOriginalInteraction(interaction);
+              await sendFollowupMessage(interaction, {
+                flags: 64,
+                content:
+                  `⚠️ **Appeal Required Before Rejoining (\`${tag}\`)**\n` +
+                  `Our records show you left / were kicked on **${leftStr}** — ${exitRec.phase_label || "Recent War"}.\n` +
+                  `• **Status & Score at Exit:** ${statusEmoji(exitRec.status_at_exit)} **${exitRec.status_at_exit || "Not Green"}** (${scoreStr})${decksLine}\n\n` +
+                  `👉 Please submit your reason in **${APPEALS_CHANNEL}** instead by selecting:\n` +
+                  `• **War Week:** \`${exitRec.appeal_war_week_label || "Relevant War Week"}\`\n` +
+                  `• **Battle Day(s):** \`${exitRec.appeal_days_label || "Full War (All Battle Days)"}\`\n\n` +
+                  `*Once a Co-Leader approves your appeal there, you'll automatically get a 72h Safe rejoin pass — no need to apply here again.*`,
+              });
+              return;
+            }
+
+            const gh = await dispatchWorkflow(env, "vet_applicant.yml", {
+              player_tag: tag,
+              committed: "true",
+            });
+            if (!gh.ok) {
+              await deleteOriginalInteraction(interaction);
+              await sendFollowupMessage(interaction, {
+                flags: 64,
+                content: `❌ GitHub Error (${gh.status}): ${gh.error}`,
+              });
+              return;
+            }
+
+            await editOriginalInteraction(interaction, {
+              allowed_mentions: { parse: [] },
+              embeds: [
+                {
+                  title: "🙋 Committed Join / Rejoin Request",
+                  color: 0x3498DB,
+                  description:
+                    `**Discord Member:** <@${userId}>\n` +
+                    `**Player Tag:** \`${tag}\`\n` +
+                    `**War Medal Commitment:** ✅ Confirmed\n` +
+                    `**Auto Safety Check:** 🔎 Spy Check, Exit History & Today's War Decks queued in admin channel.`,
+                  footer: { text: "Co-Leaders: Accept in-game, then tap Approve & Set Safe." },
+                  timestamp: new Date().toISOString(),
+                },
+              ],
+              components: [
+                {
+                  type: 1,
+                  components: [
+                    {
+                      type: 2,
+                      style: 3,
+                      custom_id: `join_self_approve:${tag}`,
+                      label: "Approve & Set Safe",
+                      emoji: { name: "✅" },
+                    },
+                    {
+                      type: 2,
+                      style: 4,
+                      custom_id: `join_self_reject:${tag}`,
+                      label: "Reject",
+                      emoji: { name: "❌" },
+                    },
+                  ],
+                },
+              ],
+            });
+          } catch {
+            await deleteOriginalInteraction(interaction);
+            await sendFollowupMessage(interaction, {
               flags: 64,
-              content:
-                `⚠️ **Appeal Required Before Rejoining (\`${tag}\`)**\n` +
-                `Our records show you left / were kicked on **${leftStr}** — ${exitRec.phase_label || "Recent War"}.\n` +
-                `• **Status & Score at Exit:** ${statusEmoji(exitRec.status_at_exit)} **${exitRec.status_at_exit || "Not Green"}** (${scoreStr})${decksLine}\n\n` +
-                `👉 Please submit your reason in **${APPEALS_CHANNEL}** instead by selecting:\n` +
-                `• **War Week:** \`${exitRec.appeal_war_week_label || "Relevant War Week"}\`\n` +
-                `• **Battle Day(s):** \`${exitRec.appeal_days_label || "Full War (All Battle Days)"}\`\n\n` +
-                `*Once a Co-Leader approves your appeal there, you'll automatically get a 72h Safe rejoin pass — no need to apply here again.*`,
-            },
-          });
-        }
+              content: "⚠️ Temporary error processing your join request. Please try again.",
+            });
+          }
+        })());
 
-        const gh = await dispatchWorkflow(env, "vet_applicant.yml", {
-          player_tag: tag,
-          committed: "true",
-        });
-        if (!gh.ok) {
-          return jsonResponse({
-            type: 4,
-            data: { flags: 64, content: `❌ GitHub Error (${gh.status}): ${gh.error}` },
-          });
-        }
-
-        return jsonResponse({
-          type: 4,
-          data: {
-            allowed_mentions: { parse: [] },
-            embeds: [
-              {
-                title: "🙋 Committed Join / Rejoin Request",
-                color: 0x3498DB,
-                description:
-                  `**Discord Member:** <@${userId}>\n` +
-                  `**Player Tag:** \`${tag}\`\n` +
-                  `**War Medal Commitment:** ✅ Confirmed\n` +
-                  `**Auto Safety Check:** 🔎 Spy Check, Exit History & Today's War Decks queued in admin channel.`,
-                footer: { text: "Co-Leaders: Accept in-game, then tap Approve & Set Safe." },
-                timestamp: new Date().toISOString(),
-              },
-            ],
-            components: [
-              {
-                type: 1,
-                components: [
-                  {
-                    type: 2,
-                    style: 3,
-                    custom_id: `join_self_approve:${tag}`,
-                    label: "Approve & Set Safe",
-                    emoji: { name: "✅" },
-                  },
-                  {
-                    type: 2,
-                    style: 4,
-                    custom_id: `join_self_reject:${tag}`,
-                    label: "Reject",
-                    emoji: { name: "❌" },
-                  },
-                ],
-              },
-            ],
-          },
-        });
+        return jsonResponse({ type: 5 });
       }
 
       // Forward In-Game Request Modal (Full Standard Vet)
@@ -767,56 +825,67 @@ export default {
           });
         }
 
-        const gh = await dispatchWorkflow(env, "vet_applicant.yml", {
-          player_tag: tag,
-          committed: "false",
-        });
-        if (!gh.ok) {
-          return jsonResponse({
-            type: 4,
-            data: { flags: 64, content: `❌ GitHub Error (${gh.status}): ${gh.error}` },
-          });
-        }
+        runInBackground((async () => {
+          try {
+            const gh = await dispatchWorkflow(env, "vet_applicant.yml", {
+              player_tag: tag,
+              committed: "false",
+            });
+            if (!gh.ok) {
+              await deleteOriginalInteraction(interaction);
+              await sendFollowupMessage(interaction, {
+                flags: 64,
+                content: `❌ GitHub Error (${gh.status}): ${gh.error}`,
+              });
+              return;
+            }
 
-        return jsonResponse({
-          type: 4,
-          data: {
-            allowed_mentions: { parse: [] },
-            embeds: [
-              {
-                title: "🛡️ Forwarded In-Game Join Request",
-                color: 0x95A5A6,
-                description:
-                  `**Forwarded By:** <@${userId}>\n` +
-                  `**Applicant Tag:** \`${tag}\`\n` +
-                  `**Auto Vetting:** 🔎 Full vetting & Exit History report queued in admin channel.`,
-                footer: { text: "Co-Leaders: Handle in-game, then mark Accepted or Rejected." },
-                timestamp: new Date().toISOString(),
-              },
-            ],
-            components: [
-              {
-                type: 1,
-                components: [
-                  {
-                    type: 2,
-                    style: 3,
-                    custom_id: `join_fwd_accept:${tag}`,
-                    label: "Accepted",
-                    emoji: { name: "✅" },
-                  },
-                  {
-                    type: 2,
-                    style: 4,
-                    custom_id: `join_fwd_reject:${tag}`,
-                    label: "Rejected",
-                    emoji: { name: "❌" },
-                  },
-                ],
-              },
-            ],
-          },
-        });
+            await editOriginalInteraction(interaction, {
+              allowed_mentions: { parse: [] },
+              embeds: [
+                {
+                  title: "🛡️ Forwarded In-Game Join Request",
+                  color: 0x95A5A6,
+                  description:
+                    `**Forwarded By:** <@${userId}>\n` +
+                    `**Applicant Tag:** \`${tag}\`\n` +
+                    `**Auto Vetting:** 🔎 Full vetting & Exit History report queued in admin channel.`,
+                  footer: { text: "Co-Leaders: Handle in-game, then mark Accepted or Rejected." },
+                  timestamp: new Date().toISOString(),
+                },
+              ],
+              components: [
+                {
+                  type: 1,
+                  components: [
+                    {
+                      type: 2,
+                      style: 3,
+                      custom_id: `join_fwd_accept:${tag}`,
+                      label: "Accepted",
+                      emoji: { name: "✅" },
+                    },
+                    {
+                      type: 2,
+                      style: 4,
+                      custom_id: `join_fwd_reject:${tag}`,
+                      label: "Rejected",
+                      emoji: { name: "❌" },
+                    },
+                  ],
+                },
+              ],
+            });
+          } catch {
+            await deleteOriginalInteraction(interaction);
+            await sendFollowupMessage(interaction, {
+              flags: 64,
+              content: "⚠️ Temporary error forwarding join request. Please try again.",
+            });
+          }
+        })());
+
+        return jsonResponse({ type: 5 });
       }
     }
 
@@ -840,6 +909,15 @@ function isAdminMember(interaction, env) {
     return true;
   }
   return false;
+}
+
+function isCardAlreadyActioned(embed) {
+  const desc = embed?.description || "";
+  return (
+    desc.includes("✅ **Approved") ||
+    desc.includes("✅ **Accepted") ||
+    desc.includes("❌ **Rejected")
+  );
 }
 
 function normalizeCRTag(raw) {
@@ -903,11 +981,11 @@ function getWarWeekOptions() {
   };
 
   if (day === 1) {
-    // Monday: reset drifts around 3:18–3:45 PM IST; always include both ending war & upcoming war
+    // Monday: reset drifts around 3:18–3:45 PM IST; include ending war, upcoming war & 2-week history
     const endedThu = addUtcDays(todayIst, -4);
     const upcomingThu = addUtcDays(todayIst, 3);
+    const prevThu = addUtcDays(todayIst, -11);
     if (hour < 15) {
-      const prevThu = addUtcDays(todayIst, -11);
       return [
         makeOpt("Ending / Just-Ended War", endedThu, "Day 4 excuse, Day 3 early-finish, or kick appeal"),
         makeOpt("Upcoming War", upcomingThu, "Advance excuse for this week's Battle Days"),
@@ -918,6 +996,7 @@ function getWarWeekOptions() {
     return [
       makeOpt("Just-Ended / Ending War", endedThu, "Appeal the war just ended (avoid kick or rejoin)"),
       makeOpt("Upcoming War", upcomingThu, "Excuse Battle Days in this week's upcoming war"),
+      makeOpt("2 Wars Ago", prevThu, "Appeal a kick from two war weeks ago"),
       makeOpt("Next Week's War", nextThu, "Advance excuse for next week's war"),
     ];
   }
@@ -926,10 +1005,12 @@ function getWarWeekOptions() {
     // Tue, Wed (Training Days)
     const upcomingThu = addUtcDays(todayIst, 4 - day);
     const prevThu = addUtcDays(upcomingThu, -7);
+    const twoWarsAgoThu = addUtcDays(upcomingThu, -14);
     const nextThu = addUtcDays(upcomingThu, 7);
     return [
       makeOpt("Previous War", prevThu, "Appeal the war that just ended (avoid kick or rejoin)"),
       makeOpt("Upcoming War", upcomingThu, "Excuse Battle Days in this week's war"),
+      makeOpt("2 Wars Ago", twoWarsAgoThu, "Appeal a kick from two war weeks ago"),
       makeOpt("Next Week's War", nextThu, "Advance excuse for next week's war"),
     ];
   }
@@ -937,22 +1018,26 @@ function getWarWeekOptions() {
   if (day === 0) {
     // Sunday (Battle Day 4 or Day 4 after Day 3 Early Finish)
     const currThu = addUtcDays(todayIst, -3);
-    const nextThu = addUtcDays(currThu, 7);
     const prevThu = addUtcDays(currThu, -7);
+    const twoWarsAgoThu = addUtcDays(currThu, -14);
+    const nextThu = addUtcDays(currThu, 7);
     return [
       makeOpt("Current / Just-Ended War", currThu, "Day 4 excuse, Day 3 early-finish, or mid-war kick appeal"),
-      makeOpt("Next Week's War", nextThu, "Advance excuse for next week's war"),
       makeOpt("Previous War", prevThu, "Appeal a kick from last week's war"),
+      makeOpt("2 Wars Ago", twoWarsAgoThu, "Appeal an earlier kick within 2 weeks"),
+      makeOpt("Next Week's War", nextThu, "Advance excuse for next week's war"),
     ];
   }
 
   // Thu (4), Fri (5), Sat (6) — Battle Days 1–3
   const currThu = addUtcDays(todayIst, -(day - 4));
   const prevThu = addUtcDays(currThu, -7);
+  const twoWarsAgoThu = addUtcDays(currThu, -14);
   const nextThu = addUtcDays(currThu, 7);
   return [
     makeOpt("Current War", currThu, "Excuse Battle Days in this war (or mid-war kick appeal)"),
     makeOpt("Previous War", prevThu, "Appeal a kick from last week's war"),
+    makeOpt("2 Wars Ago", twoWarsAgoThu, "Appeal an earlier kick within 2 weeks"),
     makeOpt("Next Week's War", nextThu, "Advance excuse for next week's war"),
   ];
 }
@@ -1008,7 +1093,7 @@ function getFreshExitRecord(exitHistory, tag) {
   return rec;
 }
 
-async function fetchExitHistory(env, timeoutMs = 1200) {
+async function fetchExitHistory(env, timeoutMs = 2000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -1032,7 +1117,9 @@ async function fetchExitHistory(env, timeoutMs = 1200) {
 }
 
 function checkCardAge(messageTimestamp, maxHours) {
-  if (!messageTimestamp) return null;
+  if (!messageTimestamp) {
+    return `⚠️ **Card Timestamp Missing:** Could not verify how old this request is. Ask the player to submit a fresh request or use \`/score\` manually.`;
+  }
   const tsMs = new Date(messageTimestamp).getTime();
   if (!Number.isFinite(tsMs)) {
     return `⚠️ **Card Timestamp Invalid:** Could not verify how old this request is. Ask the player to submit a fresh request or use \`/score\` manually.`;
@@ -1043,6 +1130,40 @@ function checkCardAge(messageTimestamp, maxHours) {
     return `⚠️ **Card Expired (${daysOld}d old):** This request is older than ${maxHours}h and cannot be auto-approved. Ask the player to submit a fresh request or use \`/score\` manually.`;
   }
   return null;
+}
+
+async function editOriginalInteraction(interaction, payload) {
+  const url = `https://discord.com/api/v10/webhooks/${interaction.application_id}/${interaction.token}/messages/@original`;
+  await fetch(url, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      "User-Agent": "cw2-discord-worker",
+    },
+    body: JSON.stringify(payload),
+  });
+}
+
+async function deleteOriginalInteraction(interaction) {
+  const url = `https://discord.com/api/v10/webhooks/${interaction.application_id}/${interaction.token}/messages/@original`;
+  await fetch(url, {
+    method: "DELETE",
+    headers: {
+      "User-Agent": "cw2-discord-worker",
+    },
+  });
+}
+
+async function sendFollowupMessage(interaction, payload) {
+  const url = `https://discord.com/api/v10/webhooks/${interaction.application_id}/${interaction.token}`;
+  await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "User-Agent": "cw2-discord-worker",
+    },
+    body: JSON.stringify(payload),
+  });
 }
 
 async function dispatchWorkflow(env, workflowFile, inputs) {
