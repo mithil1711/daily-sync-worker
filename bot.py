@@ -323,6 +323,24 @@ def get_social_badge(tag, socials):
     return mapping.get(status, "[None]"), status != "None"
 
 
+def sync_social_status(tag, socials, social_source="discord"):
+    """Sync socials.json based on submission source ('discord' or 'instagram') without inflating IG-only members."""
+    source = (social_source or "discord").strip().lower()
+    curr_social = socials.get(tag, "None")
+    if source == "instagram":
+        if curr_social == "Discord":
+            socials[tag] = "Both"
+        elif curr_social not in ("Instagram", "Both"):
+            socials[tag] = "Instagram"
+    else:
+        if curr_social == "Instagram":
+            socials[tag] = "Both"
+        elif curr_social not in ("Discord", "Both"):
+            socials[tag] = "Discord"
+    save_json(SOCIALS_FILE, socials)
+    return get_social_badge(tag, socials)[0]
+
+
 def get_social_vetting_note(in_social):
     if not in_social:
         return ""
@@ -2084,8 +2102,8 @@ def handle_vet_applicant(player_tag, committed=False):
         )
 
 
-def handle_approve_joiner(player_tag):
-    """Approve a committed Discord applicant: set Green (>= SAFE_THRESHOLD) & sync Discord social status."""
+def handle_approve_joiner(player_tag, social_source="discord"):
+    """Approve a committed applicant: set Green (>= SAFE_THRESHOLD) & sync Discord/Instagram social status."""
     tag = player_tag.strip().upper()
     if not tag.startswith("#"):
         tag = "#" + tag
@@ -2098,13 +2116,8 @@ def handle_approve_joiner(player_tag):
     departed = load_json(DEPARTED_FILE, {})
     exit_history = load_json(EXIT_HISTORY_FILE, {})
 
-    curr_social = socials.get(tag, "None")
-    if curr_social == "Instagram":
-        socials[tag] = "Both"
-    elif curr_social not in ("Discord", "Both"):
-        socials[tag] = "Discord"
-    save_json(SOCIALS_FILE, socials)
-    badge = get_social_badge(tag, socials)[0]
+    badge = sync_social_status(tag, socials, social_source)
+    proxy_note = " *(Instagram proxy)*" if (social_source or "").strip().lower() == "instagram" else ""
 
     # Guard against 0–15 min instant leave/kick gap before next poll
     still_in_clan = tag in roster
@@ -2141,7 +2154,7 @@ def handle_approve_joiner(player_tag):
         send_discord_embed(
             title=f"✅ Committed Joiner Approved: {name}",
             description=(
-                f"**Player:** {name} {badge} (`{tag}`)\n"
+                f"**Player:** {name} {badge} (`{tag}`){proxy_note}\n"
                 f"**Assigned Status:** 🟢 Green (**{saved_score} medals** — protected from this week's 50/50 kick list)"
             ),
             color=0x2ECC71,
@@ -2192,7 +2205,7 @@ def handle_approve_joiner(player_tag):
     send_discord_embed(
         title=f"✅ Committed Joiner Pre-Approved (72h): {tag}",
         description=(
-            f"**Player:** `{tag}` {badge}\n"
+            f"**Player:** `{tag}` {badge}{proxy_note}\n"
             f"**Protection:** Automatically set to 🟢 **Green ({SAFE_THRESHOLD}+ medals)** on join *(skips medal vetting & 50/50 kick list)*."
         ),
         color=0x2ECC71,
@@ -2200,7 +2213,7 @@ def handle_approve_joiner(player_tag):
     )
 
 
-def handle_excuse_player(player_tag, days_str, war_week_str=""):
+def handle_excuse_player(player_tag, days_str, war_week_str="", social_source="discord"):
     """Record a date-scoped missed-war excuse or approve a kicked-member appeal."""
     tag = player_tag.strip().upper()
     if not tag.startswith("#"):
@@ -2259,14 +2272,9 @@ def handle_excuse_player(player_tag, days_str, war_week_str=""):
         )
         return
 
-    # Auto-sync Discord social status
-    curr_social = socials.get(tag, "None")
-    if curr_social == "Instagram":
-        socials[tag] = "Both"
-    elif curr_social not in ("Discord", "Both"):
-        socials[tag] = "Discord"
-    save_json(SOCIALS_FILE, socials)
-    badge = get_social_badge(tag, socials)[0]
+    # Auto-sync social status according to submission source (Discord vs. Instagram proxy)
+    badge = sync_social_status(tag, socials, social_source)
+    proxy_note = " *(Instagram proxy)*" if (social_source or "").strip().lower() == "instagram" else ""
 
     if tag in roster:
         name = roster[tag]["name"]
@@ -2339,7 +2347,7 @@ def handle_excuse_player(player_tag, days_str, war_week_str=""):
         send_discord_embed(
             title=f"🛡️ Kick Appeal Approved (72h Safe Rejoin Pass): {name}",
             description=(
-                f"**Player:** {name} {badge} (`{tag}`)\n"
+                f"**Player:** {name} {badge} (`{tag}`){proxy_note}\n"
                 f"**Appealed War Week:** {week_label} ({days_label})\n"
                 f"**Rejoin Status:** Unappealed exit cleared + 🟢 **Green ({SAFE_THRESHOLD}+ medals)** auto-applied on rejoin for 72h.{extra_excuse_note}\n"
                 f"👉 Clear to accept in-game (no separate `#join-requests` card needed)."
@@ -2404,7 +2412,7 @@ def handle_excuse_player(player_tag, days_str, war_week_str=""):
             send_discord_embed(
                 title=f"🛡️ Missed War Excuse Approved (Pending EOW): {name}",
                 description=(
-                    f"**Player:** {name} {badge} (`{tag}`)\n"
+                    f"**Player:** {name} {badge} (`{tag}`){proxy_note}\n"
                     f"**War Week:** {week_label}\n"
                     f"**EOW & 50/50:** Added to pending End-of-War excuse list."
                 ),
@@ -2426,7 +2434,7 @@ def handle_excuse_player(player_tag, days_str, war_week_str=""):
         send_discord_embed(
             title=f"🛡️ Post-EOW Excuse Approved: {name}",
             description=(
-                f"**Player:** {name} {badge} (`{tag}`)\n"
+                f"**Player:** {name} {badge} (`{tag}`){proxy_note}\n"
                 f"**War Week:** {week_label}\n"
                 f"**50/50 Protection:** Set to 🟢 **Green ({saved_score} medals)** for this week.\n"
                 f"*(Applied to the war that just ended; next war week will be graded normally.)*"
@@ -2449,7 +2457,7 @@ def handle_excuse_player(player_tag, days_str, war_week_str=""):
         send_discord_embed(
             title=f"🛡️ Advance War Excuse Scheduled: {name}",
             description=(
-                f"**Player:** {name} {badge} (`{tag}`)\n"
+                f"**Player:** {name} {badge} (`{tag}`){proxy_note}\n"
                 f"**Scheduled War Week:** **{week_label}**\n"
                 f"**Excused Days (Mid-War):** {merged_label}\n"
                 f"*(Will activate automatically when that war week starts.)*"
@@ -2479,7 +2487,7 @@ def handle_excuse_player(player_tag, days_str, war_week_str=""):
     send_discord_embed(
         title=f"🛡️ Missed War Excuse Approved: {name}",
         description=(
-            f"**Player:** {name} {badge} (`{tag}`)\n"
+            f"**Player:** {name} {badge} (`{tag}`){proxy_note}\n"
             f"**War Week:** {week_label}\n"
             f"**Excused Days (Mid-War):** {merged_label}\n"
             f"**EOW & 50/50:** Protected for this war week."
@@ -2517,10 +2525,11 @@ def main():
     parser.add_argument("--social-status", type=str, help="Social status: None, Discord, Instagram, Both")
     parser.add_argument("--vet-tag", type=str, help="Vet a Discord applicant before they join")
     parser.add_argument("--committed", action="store_true", help="Fast-track Spy + War Deck check only")
-    parser.add_argument("--approve-tag", type=str, help="Pre-approve committed Discord joiner at SAFE_THRESHOLD")
+    parser.add_argument("--approve-tag", type=str, help="Pre-approve committed Discord/IG joiner at SAFE_THRESHOLD")
     parser.add_argument("--excuse-tag", type=str, help="Player tag for approved missed-war excuse")
     parser.add_argument("--excuse-days", type=str, default="1,2,3,4", help="Comma-separated Battle Days (1-4)")
     parser.add_argument("--excuse-week", type=str, default="", help="War Week Thursday start date YYYY-MM-DD")
+    parser.add_argument("--social-source", type=str, default="discord", help="Submission source: discord or instagram")
     parser.add_argument("--report", action="store_true", help="Send a live mid-day war report")
     args = parser.parse_args()
 
@@ -2529,11 +2538,16 @@ def main():
         return
 
     if args.approve_tag is not None:
-        handle_approve_joiner(args.approve_tag)
+        handle_approve_joiner(args.approve_tag, social_source=args.social_source)
         return
 
     if args.excuse_tag is not None:
-        handle_excuse_player(args.excuse_tag, args.excuse_days, args.excuse_week)
+        handle_excuse_player(
+            args.excuse_tag,
+            args.excuse_days,
+            args.excuse_week,
+            social_source=args.social_source,
+        )
         return
 
     if args.social_tag is not None and args.social_status is not None:
