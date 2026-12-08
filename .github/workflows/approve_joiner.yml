@@ -40,9 +40,12 @@ jobs:
           SAFE_THRESHOLD: ${{ vars.SAFE_THRESHOLD || '1800' }}
           ELDER_SAFE_THRESHOLD: ${{ vars.ELDER_SAFE_THRESHOLD || '2400' }}
           ADMIN_ROLE_ID: ${{ vars.ADMIN_ROLE_ID }}
-        run: python bot.py --approve-tag "${{ inputs.player_tag }}"
+          PLAYER_TAG: ${{ inputs.player_tag }}
+        run: python bot.py --approve-tag "$PLAYER_TAG"
 
       - name: Commit updated data
+        env:
+          PLAYER_TAG: ${{ inputs.player_tag }}
         run: |
           git config user.name "CW2 Bot"
           git config user.email "bot@users.noreply.github.com"
@@ -52,7 +55,7 @@ jobs:
             fi
           done
           if ! git diff --staged --quiet; then
-            git commit -m "Pre-approve committed joiner ${{ inputs.player_tag }}"
+            git commit -m "Pre-approve committed joiner $PLAYER_TAG"
             git pull --rebase --autostash origin main
             git push
           fi
