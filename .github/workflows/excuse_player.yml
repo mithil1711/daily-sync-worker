@@ -11,6 +11,11 @@ on:
         description: 'Comma-separated Battle Days (e.g. 1,2 or 1,2,3,4)'
         required: true
         type: string
+      war_week:
+        description: 'War Week Thursday start date YYYY-MM-DD (optional)'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
@@ -44,15 +49,19 @@ jobs:
           SAFE_THRESHOLD: ${{ vars.SAFE_THRESHOLD || '1800' }}
           ELDER_SAFE_THRESHOLD: ${{ vars.ELDER_SAFE_THRESHOLD || '2400' }}
           ADMIN_ROLE_ID: ${{ vars.ADMIN_ROLE_ID }}
-        run: python bot.py --excuse-tag "${{ inputs.player_tag }}" --excuse-days "${{ inputs.days }}"
+        run: python bot.py --excuse-tag "${{ inputs.player_tag }}" --excuse-days "${{ inputs.days }}" --excuse-week "${{ inputs.war_week }}"
 
       - name: Commit updated data
         run: |
           git config user.name "CW2 Bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/roster.json data/war_state.json data/socials.json
+          for f in data/roster.json data/war_state.json data/socials.json data/departed.json data/exit_history.json; do
+            if [ -f "$f" ]; then
+              git add "$f"
+            fi
+          done
           if ! git diff --staged --quiet; then
-            git commit -m "Excuse ${{ inputs.player_tag }} for Battle Day(s) ${{ inputs.days }}"
+            git commit -m "Excuse ${{ inputs.player_tag }} (${{ inputs.war_week || 'current' }}, Battle Day(s) ${{ inputs.days }})"
             git pull --rebase --autostash origin main
             git push
           fi
