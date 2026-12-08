@@ -3,8 +3,8 @@
     "name": "sanika",
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-12-08T01:51:50+05:30",
-    "login_count": 3,
+    "last_seen": "2026-12-08T15:04:16+05:30",
+    "login_count": 4,
     "decks_today": 0,
     "decks_used": 0,
     "status": "Green",
@@ -14,7 +14,7 @@
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": "2026-12-08T01:51:50+05:30",
+    "last_login_counted_at": "2026-12-08T15:04:16+05:30",
     "last_war_actual_score": 1800,
     "last_war_days": 4,
     "training_decks": 0
@@ -941,6 +941,23 @@
     "fame": 0,
     "status": "Orange",
     "last_war_score": 1400,
+    "last_war_actual_score": null,
+    "last_war_days": 4
+  },
+  "#9LYLR2YQ9": {
+    "name": "BENNY",
+    "role": "member",
+    "joined_at": "2026-12-08T15:05:16+05:30",
+    "last_seen": "2026-12-08T15:03:12+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "fame": 0,
+    "status": "Pending",
+    "last_war_score": null,
     "last_war_actual_score": null,
     "last_war_days": 4
   }
