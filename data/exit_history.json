@@ -32,5 +32,39 @@
     "appeal_approved": false,
     "summary": "Training Day \u2014 Status: Orange (900 medals)",
     "instant_detected": false
+  },
+  "#YYL28J9RU": {
+    "tag": "#YYL28J9RU",
+    "name": "Nami_Haitham",
+    "role": "member",
+    "left_at": "2026-12-09T03:30:34+05:30",
+    "exit_cycle_week": "2026-12-10",
+    "appeal_war_week": "2026-12-03",
+    "appeal_war_week_label": "Dec 03 \u2013 Dec 07",
+    "appeal_days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "appeal_days_label": "Full War (All Battle Days)",
+    "phase_type": "training",
+    "phase_label": "Training Day",
+    "exit_timing": "post_war",
+    "eval_days": 4,
+    "avail_days": 4,
+    "actual_score": null,
+    "projected_score": null,
+    "was_projected": false,
+    "override_score": 0,
+    "status_at_exit": "Pending",
+    "day_breakdown": "",
+    "skipped_last_day": false,
+    "was_excused": false,
+    "appeal_required": false,
+    "override_status": null,
+    "appeal_approved": false,
+    "summary": "Training Day \u2014 Status: Pending (Unvetted)",
+    "instant_detected": false
   }
 }
