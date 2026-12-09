@@ -663,7 +663,7 @@
     "name": "Asta",
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-12-09T15:25:17+05:30",
+    "last_seen": "2026-12-09T15:32:56+05:30",
     "login_count": 1,
     "decks_today": 0,
     "decks_used": 0,
@@ -957,6 +957,24 @@
     "fame": 0,
     "status": "Green",
     "last_war_score": 3000,
+    "last_war_actual_score": null,
+    "last_war_days": 4
+  },
+  "#JY22QQ00U": {
+    "name": "KINGSTER 46",
+    "role": "member",
+    "joined_at": "2026-12-09T15:35:16+05:30",
+    "last_seen": "2026-12-09T15:34:57+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "daily_decks": {},
+    "fame": 0,
+    "status": "Pending",
+    "last_war_score": null,
     "last_war_actual_score": null,
     "last_war_days": 4
   }
