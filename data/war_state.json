@@ -1665,10 +1665,6 @@
       }
     },
     "current_week_players": {
-      "#8RVR22VU0": {
-        "clan_tag": "#PPVG8J0J",
-        "clan_name": "Battlefiel RD"
-      },
       "#PYGQJU20": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
@@ -1689,6 +1685,10 @@
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
+      "#8RVR22VU0": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
       "#UGJLP2JU9": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
@@ -1700,6 +1700,10 @@
       "#8RGY8QCVQ": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
+      },
+      "#JVJYQCU2J": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
       },
       "#VQRCCP8UL": {
         "clan_tag": "#LGCPCG8R",
@@ -1816,17 +1820,17 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 4250
+      "points": 4750
     },
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 2400
+      "points": 2800
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 6600
+      "points": 7500
     },
     {
       "tag": "#G0PCJCY8",
