@@ -1665,6 +1665,10 @@
       }
     },
     "current_week_players": {
+      "#UGJLP2JU9": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
       "#PCYR0GPR": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -1680,7 +1684,7 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 0
+      "points": 700
     },
     {
       "tag": "#LGCPCG8R",
