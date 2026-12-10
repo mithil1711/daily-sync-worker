@@ -1665,10 +1665,6 @@
       }
     },
     "current_week_players": {
-      "#UQR02CYJP": {
-        "clan_tag": "#PPVG8J0J",
-        "clan_name": "Battlefiel RD"
-      },
       "#9G9YLCPCV": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
@@ -1678,6 +1674,10 @@
         "clan_name": "Battlefiel RD"
       },
       "#U2JCPULQ": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
+      "#UQR02CYJP": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
@@ -1924,7 +1924,7 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 9900
+      "points": 10100
     },
     {
       "tag": "#LGCPCG8R",
