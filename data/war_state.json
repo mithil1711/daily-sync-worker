@@ -1664,7 +1664,12 @@
         "weeks_ago": 10
       }
     },
-    "current_week_players": {}
+    "current_week_players": {
+      "#8U20LCULP": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
+      }
+    }
   },
   "section_index": 0,
   "daily_standings": [
@@ -1691,7 +1696,7 @@
     {
       "tag": "#GJ0G9Q9",
       "name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
-      "points": 0
+      "points": 100
     }
   ],
   "preapproved_joiners": {}
