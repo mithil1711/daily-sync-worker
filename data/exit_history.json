@@ -202,5 +202,39 @@
     "appeal_approved": false,
     "summary": "Training Day \u2014 Status: Green (3000 medals)",
     "instant_detected": false
+  },
+  "#J9VQ8LURG": {
+    "tag": "#J9VQ8LURG",
+    "name": "Marvel Funk",
+    "role": "member",
+    "left_at": "2026-12-10T12:45:19+05:30",
+    "exit_cycle_week": "2026-12-10",
+    "appeal_war_week": "2026-12-03",
+    "appeal_war_week_label": "Dec 03 \u2013 Dec 07",
+    "appeal_days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "appeal_days_label": "Full War (All Battle Days)",
+    "phase_type": "training",
+    "phase_label": "Training Day",
+    "exit_timing": "post_war",
+    "eval_days": 4,
+    "avail_days": 4,
+    "actual_score": 200,
+    "projected_score": 200,
+    "was_projected": false,
+    "override_score": 200,
+    "status_at_exit": "Red",
+    "day_breakdown": "",
+    "skipped_last_day": false,
+    "was_excused": false,
+    "appeal_required": true,
+    "override_status": "Red",
+    "appeal_approved": false,
+    "summary": "Training Day \u2014 Status: Red (200 medals)",
+    "instant_detected": false
   }
 }
