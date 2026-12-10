@@ -1546,6 +1546,7 @@ def _grade_and_post_eow(
     active_tags=None,
 ):
     war_start = war_end - timedelta(days=total_war_days)
+    total_possible_decks = total_war_days * 4
     kick_thresh = round(KICK_THRESHOLD * total_war_days / 4)
     safe_thresh = round(SAFE_THRESHOLD * total_war_days / 4)
     elder_thresh = round(ELDER_SAFE_THRESHOLD * total_war_days / 4)
@@ -1562,15 +1563,16 @@ def _grade_and_post_eow(
         is_active = active_tags is None or tag in active_tags
 
         if joined_at is None:
-            avail_days = total_war_days
+            eligible_days = set(range(1, total_war_days + 1))
         else:
-            avail_days = 0
+            eligible_days = set()
             for d in range(1, total_war_days + 1):
                 day_end = war_start + timedelta(days=d)
                 cutoff = day_end - timedelta(minutes=BUFFER_MINUTES)
                 if joined_at <= cutoff:
-                    avail_days += 1
+                    eligible_days.add(d)
 
+        avail_days = len(eligible_days)
         if avail_days == 0:
             if is_active:
                 skipped_late.append(
@@ -1589,8 +1591,33 @@ def _grade_and_post_eow(
         else:
             decks_used = min(snap.get("decks_used", 0), raw_api_decks)
 
-        graded_score = round(actual_medals * (total_war_days / avail_days))
-        normalized_4d = round(actual_medals * (4 / avail_days))
+        snap_daily_decks = dict(snap.get("daily_decks") or info.get("daily_decks") or {})
+        raw_ex_days = sorted({int(d) for d in (days_map.get(tag) or []) if 1 <= int(d) <= 4}) if tag in excused_set else []
+        applied_excused_days = sorted(set(raw_ex_days) & eligible_days)
+        is_full_excuse = bool(tag in excused_set and (not applied_excused_days or eligible_days.issubset(set(applied_excused_days))))
+
+        if is_full_excuse:
+            responsible_decks = 0
+            graded_score = round(actual_medals * (total_war_days / avail_days))
+            normalized_4d = round(actual_medals * (4 / avail_days))
+        elif applied_excused_days:
+            responsible_decks = 0
+            for d in eligible_days:
+                if d in applied_excused_days:
+                    responsible_decks += min(4, max(0, int(snap_daily_decks.get(str(d), 0))))
+                else:
+                    responsible_decks += 4
+            if responsible_decks <= 0:
+                is_full_excuse = True
+                graded_score = round(actual_medals * (total_war_days / avail_days))
+                normalized_4d = round(actual_medals * (4 / avail_days))
+            else:
+                graded_score = round(actual_medals * (total_possible_decks / responsible_decks))
+                normalized_4d = round(actual_medals * (16 / responsible_decks))
+        else:
+            responsible_decks = avail_days * 4
+            graded_score = round(actual_medals * (total_war_days / avail_days))
+            normalized_4d = round(actual_medals * (4 / avail_days))
 
         evaluated.append({
             "tag": tag,
@@ -1601,6 +1628,12 @@ def _grade_and_post_eow(
             "normalized_4d": normalized_4d,
             "decks": decks_used,
             "avail_days": avail_days,
+            "eligible_days": sorted(eligible_days),
+            "daily_decks": snap_daily_decks,
+            "responsible_decks": responsible_decks,
+            "raw_ex_days": raw_ex_days,
+            "applied_excused_days": applied_excused_days,
+            "is_full_excuse": is_full_excuse,
             "badge": badge,
             "in_social": in_social,
             "is_active": is_active,
@@ -1615,13 +1648,35 @@ def _grade_and_post_eow(
         role = e["role"]
         gr = e["graded"]
         is_active = e["is_active"]
-        score_str = f"{e['actual']}→**{gr}**" if e["avail_days"] < total_war_days else f"**{gr}**"
-        day_str = f" [{e['avail_days']}/{total_war_days}d]" if e["avail_days"] < total_war_days else ""
-        line = f"• **{e['name']}** ({format_role(role)}) {e['badge']} (`{tag}`) — {score_str} ({e['decks']} decks){day_str}"
+        has_partial_excuse = bool(e["applied_excused_days"]) and not e["is_full_excuse"]
+
+        if has_partial_excuse and e["responsible_decks"] < total_possible_decks:
+            score_str = f"{e['actual']}→**{gr}**"
+            if e["avail_days"] < total_war_days:
+                bracket_str = f" [{e['avail_days']}/{total_war_days}d, {e['responsible_decks']}/{total_possible_decks} decks]"
+            else:
+                bracket_str = f" [{e['responsible_decks']}/{total_possible_decks} decks]"
+        elif e["avail_days"] < total_war_days:
+            score_str = f"{e['actual']}→**{gr}**"
+            bracket_str = f" [{e['avail_days']}/{total_war_days}d]"
+        else:
+            score_str = f"**{gr}**"
+            bracket_str = ""
+
+        ex_days = e["raw_ex_days"]
+        if ex_days:
+            ex_suffix = " [Excused: All]" if ex_days == [1, 2, 3, 4] else f" [Excused: {','.join(f'D{d}' for d in ex_days)}]"
+        else:
+            ex_suffix = ""
+
+        line = f"• **{e['name']}** ({format_role(role)}) {e['badge']} (`{tag}`) — {score_str} ({e['decks']} decks){bracket_str}{ex_suffix}"
 
         roster[tag]["last_war_score"] = e["normalized_4d"]
         roster[tag]["last_war_actual_score"] = e["actual"]
         roster[tag]["last_war_days"] = total_war_days
+        roster[tag]["last_war_eligible_days"] = e["eligible_days"]
+        roster[tag]["last_war_daily_decks"] = e["daily_decks"]
+        roster[tag]["last_war_excused_days"] = ex_days
         roster[tag].pop("needs_vetting", None)
         roster[tag].pop("vetting_queued_at", None)
         roster[tag].pop("vetting_delay_alerted", None)
@@ -1634,19 +1689,14 @@ def _grade_and_post_eow(
                 safes.append(line)
             continue
 
-        if tag in excused_set:
+        if e["is_full_excuse"]:
             roster[tag]["status"] = "Green"
             roster[tag]["last_war_score"] = max(e["normalized_4d"], SAFE_THRESHOLD)
-            ex_days = sorted({int(d) for d in (days_map.get(tag) or []) if 1 <= int(d) <= 4})
-            if ex_days:
-                ex_suffix = " [Excused: All]" if ex_days == [1, 2, 3, 4] else f" [Excused: {','.join(f'D{d}' for d in ex_days)}]"
-            else:
-                ex_suffix = ""
             if is_active:
                 if role == "member" and e["in_social"] and e["actual"] >= elder_thresh:
-                    promotes.append(line + ex_suffix)
+                    promotes.append(line)
                 else:
-                    excused_lines.append(line + ex_suffix)
+                    excused_lines.append(line)
             continue
 
         if role == "elder" and not e["in_social"]:
@@ -1654,7 +1704,7 @@ def _grade_and_post_eow(
                 roster[tag]["status"] = "Red"
                 if is_active:
                     kicks.append(line)
-            elif gr >= elder_thresh or (e["decks"] >= e["avail_days"] * 4 and gr >= safe_thresh):
+            elif gr >= elder_thresh or (e["decks"] >= e["responsible_decks"] and gr >= safe_thresh):
                 roster[tag]["status"] = "Green"
                 if is_active:
                     safes.append(line)
@@ -1684,11 +1734,11 @@ def _grade_and_post_eow(
         eow_prefix = "End of War (Day 3 Finish)"
         eow_note = (
             f"*Day 3 Early Finish — Scaled thresholds: Kick < {kick_thresh} | Hold < {safe_thresh} | Elder ≥ {elder_thresh}.*\n"
-            f"*Format: `Actual→Projected [Days in War]` for late joiners.*\n\n"
+            f"*Format: `Actual→Projected [Days / Responsible Decks]` for late joiners & partial-week excuses.*\n\n"
         )
     else:
         eow_prefix = "End of War"
-        eow_note = "*Format: `Actual→Projected [Days in War]` for late joiners.*\n\n"
+        eow_note = "*Format: `Actual→Projected [Days / Responsible Decks]` for late joiners & partial-week excuses.*\n\n"
 
     pinged = False
 
@@ -2407,14 +2457,20 @@ def handle_excuse_player(player_tag, days_str, war_week_str="", social_source="d
             war_state["pending_eow"]["excused_tags"] = sorted(pending_tags)
             p_days_map = war_state["pending_eow"].setdefault("excused_days_map", {})
             existing_p_days = set(p_days_map.get(tag) or [])
-            p_days_map[tag] = sorted(existing_p_days | set(days))
+            merged_p_days = sorted(existing_p_days | set(days))
+            p_days_map[tag] = merged_p_days
             save_json(WAR_STATE_FILE, war_state)
+            merged_p_label = (
+                "All Battle Days (1–4)"
+                if merged_p_days == [1, 2, 3, 4]
+                else ", ".join(f"Day {d}" for d in merged_p_days)
+            )
             send_discord_embed(
                 title=f"🛡️ Missed War Excuse Approved (Pending EOW): {name}",
                 description=(
                     f"**Player:** {name} {badge} (`{tag}`){proxy_note}\n"
-                    f"**War Week:** {week_label}\n"
-                    f"**EOW & 50/50:** Added to pending End-of-War excuse list."
+                    f"**War Week:** {week_label} ({merged_p_label})\n"
+                    f"**EOW & 50/50:** Added to pending End-of-War excuse list (deck-adjusted projection will apply at EOW)."
                 ),
                 color=0x2ECC71,
                 ping=False,
@@ -2422,6 +2478,98 @@ def handle_excuse_player(player_tag, days_str, war_week_str="", social_source="d
             return
 
         if tag in roster:
+            existing_ex = {
+                int(d)
+                for d in (roster[tag].get("last_war_excused_days") or [])
+                if 1 <= int(d) <= 4
+            }
+            merged_ex = sorted(existing_ex | set(days))
+            roster[tag]["last_war_excused_days"] = merged_ex
+            merged_ex_label = (
+                "All Battle Days (1–4)"
+                if merged_ex == [1, 2, 3, 4]
+                else ", ".join(f"Day {d}" for d in merged_ex)
+            )
+
+            actual_score = roster[tag].get("last_war_actual_score")
+            war_days = roster[tag].get("last_war_days", 4)
+            elig_days = roster[tag].get("last_war_eligible_days") or list(range(1, war_days + 1))
+            saved_daily_decks = dict(roster[tag].get("last_war_daily_decks") or {})
+            elig_set = {int(d) for d in elig_days if 1 <= int(d) <= war_days}
+            applied_ex = sorted(set(merged_ex) & elig_set)
+            is_full_ex = (
+                not elig_set
+                or elig_set.issubset(set(applied_ex))
+                or merged_ex == [1, 2, 3, 4]
+            )
+
+            if actual_score is not None and not is_full_ex:
+                responsible_decks = 0
+                for d in elig_set:
+                    if d in applied_ex:
+                        responsible_decks += min(4, max(0, int(saved_daily_decks.get(str(d), 0))))
+                    else:
+                        responsible_decks += 4
+
+                total_possible_decks = war_days * 4
+                if responsible_decks <= 0:
+                    roster[tag]["status"] = "Green"
+                    roster[tag]["last_war_score"] = max(roster[tag].get("last_war_score") or 0, SAFE_THRESHOLD)
+                    roster[tag].pop("partial_score", None)
+                    roster[tag].pop("partial_decks", None)
+                    save_json(ROSTER_FILE, roster)
+                    saved_score = roster[tag]["last_war_score"]
+                    send_discord_embed(
+                        title=f"🛡️ Post-EOW Excuse Approved: {name}",
+                        description=(
+                            f"**Player:** {name} {badge} (`{tag}`){proxy_note}\n"
+                            f"**War Week:** {week_label} ({merged_ex_label})\n"
+                            f"**50/50 Protection:** Set to 🟢 **Green ({saved_score} medals)** for this week."
+                        ),
+                        color=0x2ECC71,
+                        ping=False,
+                    )
+                    return
+
+                graded_score = round(actual_score * (total_possible_decks / responsible_decks))
+                normalized_4d = round(actual_score * (16 / responsible_decks))
+                kick_thresh = round(KICK_THRESHOLD * war_days / 4)
+                safe_thresh = round(SAFE_THRESHOLD * war_days / 4)
+                recalc_status, _, _ = classify_score(graded_score, kick_thresh, safe_thresh)
+
+                if roster[tag].get("status") == "Green" and recalc_status != "Green":
+                    final_status = "Green"
+                    final_4d = max(roster[tag].get("last_war_score") or 0, normalized_4d)
+                else:
+                    final_status = recalc_status
+                    final_4d = normalized_4d
+
+                roster[tag]["status"] = final_status
+                roster[tag]["last_war_score"] = final_4d
+                roster[tag].pop("partial_score", None)
+                roster[tag].pop("partial_decks", None)
+                save_json(ROSTER_FILE, roster)
+
+                status_badge_map = {
+                    "Green": ("🟢 Green (Safe)", 0x2ECC71),
+                    "Orange": ("🟠 Orange (Hold)", 0xE67E22),
+                    "Red": ("🔴 Red (Kick List)", 0xE74C3C),
+                }
+                status_label, embed_color = status_badge_map.get(final_status, ("⚪ Pending", 0x95A5A6))
+                norm_note = f" *(4-day equivalent: **{final_4d}** medals)*" if war_days == 3 else ""
+                send_discord_embed(
+                    title=f"🛡️ Post-EOW Partial Excuse Recalculated: {name}",
+                    description=(
+                        f"**Player:** {name} {badge} (`{tag}`){proxy_note}\n"
+                        f"**War Week:** {week_label} ({merged_ex_label})\n"
+                        f"**Deck-Adjusted Score:** {actual_score}→**{graded_score} medals** [{responsible_decks}/{total_possible_decks} responsible decks]{norm_note}\n"
+                        f"**Updated Roster Status:** {status_label}"
+                    ),
+                    color=embed_color,
+                    ping=False,
+                )
+                return
+
             roster[tag]["status"] = "Green"
             roster[tag]["last_war_score"] = max(roster[tag].get("last_war_score") or 0, SAFE_THRESHOLD)
             roster[tag].pop("partial_score", None)
@@ -2429,13 +2577,14 @@ def handle_excuse_player(player_tag, days_str, war_week_str="", social_source="d
             save_json(ROSTER_FILE, roster)
             saved_score = roster[tag]["last_war_score"]
         else:
+            merged_ex_label = days_label
             saved_score = SAFE_THRESHOLD
 
         send_discord_embed(
             title=f"🛡️ Post-EOW Excuse Approved: {name}",
             description=(
                 f"**Player:** {name} {badge} (`{tag}`){proxy_note}\n"
-                f"**War Week:** {week_label}\n"
+                f"**War Week:** {week_label} ({merged_ex_label})\n"
                 f"**50/50 Protection:** Set to 🟢 **Green ({saved_score} medals)** for this week.\n"
                 f"*(Applied to the war that just ended; next war week will be graded normally.)*"
             ),
@@ -2460,7 +2609,7 @@ def handle_excuse_player(player_tag, days_str, war_week_str="", social_source="d
                 f"**Player:** {name} {badge} (`{tag}`){proxy_note}\n"
                 f"**Scheduled War Week:** **{week_label}**\n"
                 f"**Excused Days (Mid-War):** {merged_label}\n"
-                f"*(Will activate automatically when that war week starts.)*"
+                f"*(Will activate automatically when that war week starts; EOW projects across remaining responsible decks.)*"
             ),
             color=0x2ECC71,
             ping=False,
@@ -2490,7 +2639,7 @@ def handle_excuse_player(player_tag, days_str, war_week_str="", social_source="d
             f"**Player:** {name} {badge} (`{tag}`){proxy_note}\n"
             f"**War Week:** {week_label}\n"
             f"**Excused Days (Mid-War):** {merged_label}\n"
-            f"**EOW & 50/50:** Protected for this war week."
+            f"**EOW Grading:** Protected from mid-war kicks on excused day(s); EOW projects across remaining responsible decks."
         ),
         color=0x2ECC71,
         ping=False,
@@ -2649,12 +2798,17 @@ def main():
                         active_tags=active_tags,
                     )
 
+            for store in (roster, departed):
+                for tag in store:
+                    store[tag].setdefault("daily_decks", {})[str(war_day_num)] = store[tag].get("decks_today", 0)
+
             if curr_period_type == "training":
                 if not early_finished_this_war:
                     deck_snapshot = {
                         tag: {
                             "decks_used": info.get("decks_used", 0),
                             "training_decks": info.get("training_decks"),
+                            "daily_decks": dict(info.get("daily_decks") or {}),
                         }
                         for tag, info in roster.items()
                     }
@@ -2702,7 +2856,6 @@ def main():
             else:
                 for store in (roster, departed):
                     for tag in store:
-                        store[tag].setdefault("daily_decks", {})[str(war_day_num)] = store[tag].get("decks_today", 0)
                         store[tag]["decks_prev_days"] = (
                             store[tag].get("decks_prev_days", 0)
                             + store[tag].get("decks_today", 0)
@@ -2805,6 +2958,7 @@ def main():
             tag: {
                 "decks_used": info.get("decks_used", 0),
                 "training_decks": info.get("training_decks"),
+                "daily_decks": dict(info.get("daily_decks") or {}),
             }
             for tag, info in roster.items()
         }
