@@ -1,8 +1,8 @@
 {
-  "period_index": 2,
-  "period_type": "training",
-  "day_start_ist": "2026-12-09T15:10:23+05:30",
-  "war_week_start_ist": "2026-12-03T15:20:23+05:30",
+  "period_index": 3,
+  "period_type": "warDay",
+  "day_start_ist": "2026-12-10T15:10:20+05:30",
+  "war_week_start_ist": "2026-12-10T15:10:20+05:30",
   "opponent_spy_cache": {
     "week_key": "0|#G0PCJCY8|#GJ0G9Q9|#LGCPCG8R|#PPVG8J0J",
     "incomplete": false,
@@ -1669,8 +1669,13 @@
   "section_index": 0,
   "daily_standings": [
     {
-      "tag": "#8QQG2GG",
-      "name": "Bluescreen",
+      "tag": "#PPVG8J0J",
+      "name": "Battlefiel RD",
+      "points": 0
+    },
+    {
+      "tag": "#LGCPCG8R",
+      "name": "poder mexicano",
       "points": 0
     },
     {
@@ -1679,18 +1684,13 @@
       "points": 0
     },
     {
-      "tag": "#Y8UJL0",
-      "name": "B@n@n@ Roy@Le",
+      "tag": "#G0PCJCY8",
+      "name": "Game of thrones",
       "points": 0
     },
     {
-      "tag": "#YJJJCJP8",
-      "name": "CHICKEN DINNER!",
-      "points": 0
-    },
-    {
-      "tag": "#R2L9VL0C",
-      "name": "Bolivia6to",
+      "tag": "#GJ0G9Q9",
+      "name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
       "points": 0
     }
   ],
