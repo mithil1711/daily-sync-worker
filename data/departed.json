@@ -390,5 +390,24 @@
     "last_war_actual_score": null,
     "last_war_days": 4,
     "left_at": "2026-12-10T14:45:21+05:30"
+  },
+  "#GY2LGVGP0": {
+    "name": "THE ghost",
+    "role": "member",
+    "joined_at": "2026-12-10T16:00:29+05:30",
+    "last_seen": "2026-12-10T15:55:42+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "daily_decks": {},
+    "fame": 0,
+    "status": "Red",
+    "last_war_score": 60,
+    "last_war_actual_score": null,
+    "last_war_days": 4,
+    "left_at": "2026-12-10T16:15:21+05:30"
   }
 }
