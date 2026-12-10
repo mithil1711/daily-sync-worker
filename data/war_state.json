@@ -1673,6 +1673,10 @@
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
+      "#J0Y9QQ89Y": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
       "#U2JCPULQ": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
@@ -1812,7 +1816,7 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 3850
+      "points": 4250
     },
     {
       "tag": "#LGCPCG8R",
@@ -1832,7 +1836,7 @@
     {
       "tag": "#GJ0G9Q9",
       "name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
-      "points": 5925
+      "points": 6050
     }
   ],
   "preapproved_joiners": {}
