@@ -1689,6 +1689,10 @@
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
+      "#LJ8J8R2GC": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
       "#VQRCCP8UL": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1789,12 +1793,12 @@
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 1800
+      "points": 2100
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 4500
+      "points": 4800
     },
     {
       "tag": "#G0PCJCY8",
