@@ -369,5 +369,36 @@
     "appeal_approved": false,
     "summary": "Battle Day 1 (current day) | Day 1: 0/4 | 0 medals (Red at Day 1) | Skipped Day 1",
     "instant_detected": false
+  },
+  "#89VR00QU": {
+    "tag": "#89VR00QU",
+    "name": "Kratos",
+    "role": "member",
+    "left_at": "2026-12-11T13:45:22+05:30",
+    "exit_cycle_week": "2026-12-10",
+    "appeal_war_week": "2026-12-10",
+    "appeal_war_week_label": "Dec 10 \u2013 Dec 14",
+    "appeal_days": [
+      1
+    ],
+    "appeal_days_label": "Battle Day 1",
+    "phase_type": "battle_day",
+    "phase_label": "Battle Day 1 (current day)",
+    "exit_timing": "mid_current_day",
+    "eval_days": 1,
+    "avail_days": 1,
+    "actual_score": 400,
+    "projected_score": 400,
+    "was_projected": false,
+    "override_score": 400,
+    "status_at_exit": "Orange",
+    "day_breakdown": "Day 1: 3/4",
+    "skipped_last_day": true,
+    "was_excused": false,
+    "appeal_required": true,
+    "override_status": "Red",
+    "appeal_approved": false,
+    "summary": "Battle Day 1 (current day) | Day 1: 3/4 | 400 medals (Orange at Day 1) | Skipped Day 1",
+    "instant_detected": false
   }
 }
