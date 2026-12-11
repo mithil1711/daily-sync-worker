@@ -409,5 +409,24 @@
     "last_war_actual_score": null,
     "last_war_days": 4,
     "left_at": "2026-12-10T16:15:21+05:30"
+  },
+  "#VJU0PQQQ2": {
+    "name": "unknown uchiha",
+    "role": "member",
+    "joined_at": "2026-12-10T22:15:25+05:30",
+    "last_seen": "2026-12-10T22:31:13+05:30",
+    "login_count": 1,
+    "last_login_counted_at": "2026-12-10T22:21:34+05:30",
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "daily_decks": {},
+    "fame": 0,
+    "status": "Green",
+    "last_war_score": 2500,
+    "last_war_actual_score": null,
+    "last_war_days": 4,
+    "left_at": "2026-12-11T10:30:37+05:30"
   }
 }
