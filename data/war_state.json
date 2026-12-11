@@ -1665,15 +1665,15 @@
       }
     },
     "current_week_players": {
-      "#JCRJPJ2QU": {
-        "clan_tag": "#PPVG8J0J",
-        "clan_name": "Battlefiel RD"
-      },
       "#JC2QUQC88": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
       "#9G9YLCPCV": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
+      "#JCRJPJ2QU": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
@@ -1833,11 +1833,19 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
+      "#R82G0GP2L": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
       "#280QU89RC": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
       "#PPGYGLLLJ": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
+      "#PRPG89JVL": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -2056,12 +2064,12 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 15350
+      "points": 15450
     },
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 12500
+      "points": 13700
     },
     {
       "tag": "#QVRR8VR2",
