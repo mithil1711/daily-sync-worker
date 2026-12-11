@@ -1665,10 +1665,6 @@
       }
     },
     "current_week_players": {
-      "#9G9YLCPCV": {
-        "clan_tag": "#PPVG8J0J",
-        "clan_name": "Battlefiel RD"
-      },
       "#20PG0VG9Y9": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
@@ -1682,6 +1678,10 @@
         "clan_name": "Battlefiel RD"
       },
       "#20VPP0YRUY": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
+      "#9G9YLCPCV": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
@@ -1845,10 +1845,6 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#JVJYQCU2J": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
-      },
       "#U229UPR8G": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1886,6 +1882,10 @@
         "clan_name": "poder mexicano"
       },
       "#UJQRC8G8P": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
+      "#JVJYQCU2J": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -2069,11 +2069,11 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#JCU80VRCV": {
+      "#8G2GJJY9J": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#8G2GJJY9J": {
+      "#JCU80VRCV": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -2165,10 +2165,6 @@
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
-      "#9YURRRRVL": {
-        "clan_tag": "#GJ0G9Q9",
-        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
-      },
       "#YRYQYR20": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
@@ -2200,6 +2196,10 @@
       "#V9L928CCV": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
+      },
+      "#9YURRRRVL": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       }
     }
   },
@@ -2208,12 +2208,12 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 8300
+      "points": 8600
     },
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 1800
+      "points": 2000
     },
     {
       "tag": "#QVRR8VR2",
@@ -2223,12 +2223,12 @@
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 5800
+      "points": 6000
     },
     {
       "tag": "#GJ0G9Q9",
       "name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
-      "points": 5900
+      "points": 6300
     }
   ],
   "preapproved_joiners": {}
