@@ -493,5 +493,26 @@
     "last_war_actual_score": null,
     "last_war_days": 4,
     "left_at": "2026-12-12T14:45:19+05:30"
+  },
+  "#U0YLJLJ0": {
+    "name": "prapul reddy",
+    "role": "member",
+    "joined_at": "2026-12-11T13:45:22+05:30",
+    "last_seen": "2026-12-12T14:42:36+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 3,
+    "decks_today": 0,
+    "decks_used": 4,
+    "training_decks": 0,
+    "daily_decks": {
+      "1": 3
+    },
+    "fame": 500,
+    "status": "Red",
+    "last_war_score": 400,
+    "last_war_actual_score": null,
+    "last_war_days": 4,
+    "left_at": "2026-12-12T15:00:27+05:30"
   }
 }
