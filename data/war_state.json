@@ -1785,11 +1785,11 @@
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
-      "#U2JCPULQ": {
+      "#JCRJPJ2QU": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
-      "#JCRJPJ2QU": {
+      "#U2JCPULQ": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
@@ -2069,10 +2069,6 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#8G2GJJY9J": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
       "#LYQ2L0CY9": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -2121,6 +2117,10 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
+      "#8G2GJJY9J": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
       "#8PYULQJYJ": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -2137,10 +2137,6 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#RCYVCVCRL": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
       "#2PQ88G0V0": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -2150,6 +2146,10 @@
         "clan_name": "Game of thrones"
       },
       "#U8VR2JGRG": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
+      "#RCYVCVCRL": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -2193,10 +2193,6 @@
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
-      "#2VG2VLUG2": {
-        "clan_tag": "#GJ0G9Q9",
-        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
-      },
       "#YCGQJ909": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
@@ -2234,6 +2230,10 @@
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
       "#Y88LQ82CP": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
+      },
+      "#2VG2VLUG2": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
@@ -2292,7 +2292,7 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 7700
+      "points": 7800
     },
     {
       "tag": "#LGCPCG8R",
@@ -2302,17 +2302,17 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 12800
+      "points": 13400
     },
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 9250
+      "points": 10250
     },
     {
       "tag": "#GJ0G9Q9",
       "name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
-      "points": 8625
+      "points": 9325
     }
   ],
   "preapproved_joiners": {}
