@@ -1725,10 +1725,6 @@
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
-      "#JCRJPJ2QU": {
-        "clan_tag": "#PPVG8J0J",
-        "clan_name": "Battlefiel RD"
-      },
       "#8PUQGG0UQ": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
@@ -1801,7 +1797,7 @@
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
-      "#P02Y0QPL2": {
+      "#JCRJPJ2QU": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
@@ -1822,6 +1818,10 @@
         "clan_name": "Battlefiel RD"
       },
       "#LQJQG2UR": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
+      "#P02Y0QPL2": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
@@ -1937,10 +1937,6 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#L9GUJPVC8": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
-      },
       "#P288888": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1966,6 +1962,10 @@
         "clan_name": "poder mexicano"
       },
       "#CUG2QJ9PL": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
+      "#L9GUJPVC8": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -2153,6 +2153,14 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
+      "#UGY8U8JYP": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
+      },
+      "#8JJYVRPY": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
+      },
       "#Q9J8GV2UJ": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
@@ -2280,17 +2288,17 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 5100
+      "points": 6300
     },
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 2700
+      "points": 3000
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 10700
+      "points": 11300
     },
     {
       "tag": "#G0PCJCY8",
@@ -2300,7 +2308,7 @@
     {
       "tag": "#GJ0G9Q9",
       "name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
-      "points": 6425
+      "points": 7025
     }
   ],
   "preapproved_joiners": {}
