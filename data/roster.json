@@ -4,22 +4,23 @@
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-11T21:56:41+05:30",
-    "login_count": 3,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 5,
     "status": "Green",
     "last_war_score": 1800,
-    "decks_prev_days": 1,
+    "decks_prev_days": 5,
     "fame": 700,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": "2026-12-11T21:56:41+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 1800,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 1
+      "1": 1,
+      "2": 4
     }
   },
   "#9Y808V9Q": {
@@ -27,22 +28,23 @@
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T11:40:25+05:30",
-    "login_count": 2,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 2200,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1300,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 1,
-    "last_login_counted_at": "2026-12-12T11:40:25+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2200,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#Y80JP9JLV": {
@@ -50,22 +52,23 @@
     "role": "coLeader",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T12:50:58+05:30",
-    "login_count": 4,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 2700,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1000,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 4,
-    "last_login_counted_at": "2026-12-12T12:50:58+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2700,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#YQ09C8U": {
@@ -73,22 +76,23 @@
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T06:51:23+05:30",
-    "login_count": 10,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 2950,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 950,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 17,
-    "last_login_counted_at": "2026-12-12T06:51:23+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2950,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#9P0VVQ9JR": {
@@ -96,22 +100,23 @@
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T13:40:33+05:30",
-    "login_count": 6,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 2100,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1100,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": "2026-12-12T13:40:33+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2100,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#8GCYJUVV9": {
@@ -119,22 +124,23 @@
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T09:57:19+05:30",
-    "login_count": 6,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 7,
     "status": "Green",
     "last_war_score": 2300,
-    "decks_prev_days": 3,
+    "decks_prev_days": 7,
     "fame": 1350,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
-    "last_login_counted_at": "2026-12-12T09:57:19+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2300,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 3
+      "1": 3,
+      "2": 4
     }
   },
   "#28VCP8GLJ": {
@@ -142,22 +148,23 @@
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T07:22:34+05:30",
-    "login_count": 2,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 6,
     "status": "Orange",
     "last_war_score": 1400,
-    "decks_prev_days": 2,
+    "decks_prev_days": 6,
     "fame": 1050,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
-    "last_login_counted_at": "2026-12-12T07:22:34+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 1400,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 2
+      "1": 2,
+      "2": 4
     }
   },
   "#QLRCJC0U9": {
@@ -165,22 +172,23 @@
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-11T17:40:01+05:30",
-    "login_count": 1,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 3500,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1500,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
-    "last_login_counted_at": "2026-12-11T17:40:01+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 3500,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#Q8VQQY9YC": {
@@ -203,7 +211,8 @@
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 0
     }
   },
   "#QYYPCCVPL": {
@@ -211,45 +220,47 @@
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T13:22:17+05:30",
-    "login_count": 9,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 2400,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1000,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 15,
-    "last_login_counted_at": "2026-12-12T13:22:17+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2400,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#9UUJVUR0R": {
     "name": "<c4>mithil",
     "role": "leader",
     "joined_at": "2026-11-25T18:08:10+05:30",
-    "last_seen": "2026-12-12T14:59:23+05:30",
-    "login_count": 22,
-    "decks_today": 4,
+    "last_seen": "2026-12-12T15:06:47+05:30",
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 2000,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1450,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 18,
-    "last_login_counted_at": "2026-12-12T14:59:23+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2000,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#Q22R0VV9L": {
@@ -257,22 +268,23 @@
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T02:54:21+05:30",
-    "login_count": 3,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 2600,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1600,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
-    "last_login_counted_at": "2026-12-12T02:54:21+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2600,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#UC808YU9G": {
@@ -280,22 +292,23 @@
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T13:26:22+05:30",
-    "login_count": 3,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 4,
     "status": "Green",
     "last_war_score": 2800,
-    "decks_prev_days": 0,
+    "decks_prev_days": 4,
     "fame": 700,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 1,
-    "last_login_counted_at": "2026-12-12T13:26:22+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2800,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 0
+      "1": 0,
+      "2": 4
     }
   },
   "#9CQGY809P": {
@@ -303,22 +316,23 @@
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T12:36:15+05:30",
-    "login_count": 4,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 3300,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1050,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 6,
-    "last_login_counted_at": "2026-12-12T12:36:15+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 3300,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#PRVRU8V8": {
@@ -326,22 +340,23 @@
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T13:25:52+05:30",
-    "login_count": 2,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 1900,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1100,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 4,
-    "last_login_counted_at": "2026-12-12T13:25:52+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 1900,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#VJCJQLGV9": {
@@ -349,22 +364,23 @@
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T08:29:37+05:30",
-    "login_count": 4,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 2850,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1450,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 3,
-    "last_login_counted_at": "2026-12-12T08:29:37+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2850,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#QPRG99PJ8": {
@@ -372,22 +388,23 @@
     "role": "coLeader",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T12:23:03+05:30",
-    "login_count": 2,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 2050,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1350,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
-    "last_login_counted_at": "2026-12-12T12:23:03+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2050,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#8PYP2J2YV": {
@@ -395,22 +412,23 @@
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T00:38:33+05:30",
-    "login_count": 3,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 2500,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1700,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 3,
-    "last_login_counted_at": "2026-12-12T00:38:33+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2500,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#CV8LQY20G": {
@@ -418,22 +436,23 @@
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T11:50:37+05:30",
-    "login_count": 2,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 2200,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1100,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 1,
-    "last_login_counted_at": "2026-12-12T11:50:37+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2200,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#QPUGV0PPY": {
@@ -441,22 +460,23 @@
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T03:01:52+05:30",
-    "login_count": 3,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 6,
     "status": "Green",
     "last_war_score": 2600,
-    "decks_prev_days": 2,
+    "decks_prev_days": 6,
     "fame": 800,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 1,
-    "last_login_counted_at": "2026-12-12T03:01:52+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2600,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 2
+      "1": 2,
+      "2": 4
     }
   },
   "#9LCR9QRGP": {
@@ -464,22 +484,23 @@
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T08:54:02+05:30",
-    "login_count": 1,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 1800,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1400,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 1,
-    "last_login_counted_at": "2026-12-12T08:54:02+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 1800,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#2VGCUJLR0": {
@@ -487,22 +508,23 @@
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T08:16:39+05:30",
-    "login_count": 2,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 4,
     "status": "Green",
     "last_war_score": 2100,
-    "decks_prev_days": 0,
+    "decks_prev_days": 4,
     "fame": 600,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 1,
-    "last_login_counted_at": "2026-12-12T08:16:39+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2100,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 0
+      "1": 0,
+      "2": 4
     }
   },
   "#YLRP8JU": {
@@ -510,22 +532,23 @@
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T08:09:48+05:30",
-    "login_count": 2,
-    "decks_today": 3,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 3,
     "status": "Orange",
     "last_war_score": 1400,
-    "decks_prev_days": 0,
+    "decks_prev_days": 3,
     "fame": 300,
     "boat_attacks": 0,
     "prev_day_decks": 3,
     "prev_day_logins": 2,
-    "last_login_counted_at": "2026-12-12T08:09:48+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 1400,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 0
+      "1": 0,
+      "2": 3
     }
   },
   "#LQCGU8QLJ": {
@@ -533,22 +556,23 @@
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T12:03:14+05:30",
-    "login_count": 4,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 2500,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1300,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
-    "last_login_counted_at": "2026-12-12T12:03:14+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2500,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#VL2CLU8U0": {
@@ -556,22 +580,23 @@
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T15:03:17+05:30",
-    "login_count": 4,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 2400,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1400,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 3,
-    "last_login_counted_at": "2026-12-12T15:03:17+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2400,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#QQUCLPGRC": {
@@ -579,22 +604,23 @@
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T13:14:39+05:30",
-    "login_count": 7,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 2800,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1200,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 11,
-    "last_login_counted_at": "2026-12-12T13:14:39+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2800,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#C9Y8CY2JY": {
@@ -617,7 +643,8 @@
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 0
+      "1": 0,
+      "2": 0
     }
   },
   "#8GJUU98JC": {
@@ -625,22 +652,23 @@
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T01:10:39+05:30",
-    "login_count": 3,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 1900,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1050,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 1,
-    "last_login_counted_at": "2026-12-12T01:10:39+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 1900,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#CP8U9P088": {
@@ -648,22 +676,23 @@
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T13:49:28+05:30",
-    "login_count": 4,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 2500,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1200,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 1,
-    "last_login_counted_at": "2026-12-12T13:49:28+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2500,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#VC22U2Y8C": {
@@ -671,22 +700,23 @@
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T14:49:14+05:30",
-    "login_count": 15,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 2900,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1300,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 14,
-    "last_login_counted_at": "2026-12-12T14:49:14+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2900,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#URULYPP0C": {
@@ -694,22 +724,23 @@
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T13:42:06+05:30",
-    "login_count": 18,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 2650,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1400,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 7,
-    "last_login_counted_at": "2026-12-12T13:42:06+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2650,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#200CQJ8V": {
@@ -717,22 +748,23 @@
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T14:03:59+05:30",
-    "login_count": 6,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 1900,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1400,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 1,
-    "last_login_counted_at": "2026-12-12T13:55:54+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 1900,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#VYQQR9R8J": {
@@ -740,22 +772,23 @@
     "role": "elder",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-11T22:53:15+05:30",
-    "login_count": 2,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 3100,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1200,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
-    "last_login_counted_at": "2026-12-11T22:53:15+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 3100,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#VC9VQUGY0": {
@@ -763,22 +796,23 @@
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-11T19:58:51+05:30",
-    "login_count": 3,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 2800,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1200,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": "2026-12-11T19:58:51+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2800,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#2UQR8LV9Y": {
@@ -786,22 +820,23 @@
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-11T20:39:42+05:30",
-    "login_count": 1,
-    "decks_today": 2,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 2,
     "status": "Green",
     "last_war_score": 2400,
-    "decks_prev_days": 0,
+    "decks_prev_days": 2,
     "fame": 500,
     "boat_attacks": 0,
     "prev_day_decks": 3,
     "prev_day_logins": 1,
-    "last_login_counted_at": "2026-12-11T20:39:42+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2400,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 0
+      "1": 0,
+      "2": 2
     }
   },
   "#CRPUL809L": {
@@ -809,22 +844,23 @@
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T15:02:09+05:30",
-    "login_count": 4,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 1900,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 900,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 3,
-    "last_login_counted_at": "2026-12-12T15:02:09+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 1900,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#VJYPYJ288": {
@@ -832,22 +868,23 @@
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T05:44:51+05:30",
-    "login_count": 3,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 6,
     "status": "Orange",
     "last_war_score": 1700,
-    "decks_prev_days": 2,
+    "decks_prev_days": 6,
     "fame": 1000,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": "2026-12-12T05:44:51+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 1700,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 2
+      "1": 2,
+      "2": 4
     }
   },
   "#VRC8LUV2G": {
@@ -855,22 +892,23 @@
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T14:10:20+05:30",
-    "login_count": 2,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 2500,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1500,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": "2026-12-12T14:10:20+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2500,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#V8CPJJV8C": {
@@ -878,22 +916,23 @@
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T10:48:21+05:30",
-    "login_count": 3,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Orange",
     "last_war_score": 1200,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1100,
     "boat_attacks": 3,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
-    "last_login_counted_at": "2026-12-12T10:41:32+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 1200,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#PQPGR2P8": {
@@ -901,22 +940,23 @@
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T09:50:35+05:30",
-    "login_count": 6,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 5,
     "status": "Green",
     "last_war_score": 2600,
-    "decks_prev_days": 1,
+    "decks_prev_days": 5,
     "fame": 900,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 3,
-    "last_login_counted_at": "2026-12-12T09:50:35+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2600,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 1
+      "1": 1,
+      "2": 4
     }
   },
   "#CCQJ2L888": {
@@ -924,22 +964,23 @@
     "role": "member",
     "joined_at": "2026-11-26T00:15:20+05:30",
     "last_seen": "2026-12-12T11:34:47+05:30",
-    "login_count": 7,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Orange",
     "last_war_score": 1500,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1300,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 5,
-    "last_login_counted_at": "2026-12-12T11:34:47+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 1500,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#9QRUC0JRP": {
@@ -947,22 +988,23 @@
     "role": "member",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-12T14:31:53+05:30",
-    "login_count": 4,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 8,
     "status": "Green",
     "last_war_score": 2100,
-    "decks_prev_days": 4,
+    "decks_prev_days": 8,
     "fame": 1100,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 10,
-    "last_login_counted_at": "2026-12-12T14:31:53+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 2100,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 4
     }
   },
   "#UUCJC0UCR": {
@@ -982,7 +1024,8 @@
     "last_war_actual_score": 3000,
     "last_war_days": 4,
     "daily_decks": {
-      "1": 0
+      "1": 0,
+      "2": 0
     }
   },
   "#P09PR2GG0": {
@@ -990,10 +1033,10 @@
     "role": "member",
     "joined_at": "2026-11-30T20:15:20+05:30",
     "last_seen": "2026-12-11T22:32:04+05:30",
-    "login_count": 4,
-    "last_login_counted_at": "2026-12-11T22:32:04+05:30",
-    "decks_prev_days": 1,
-    "decks_today": 4,
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 5,
+    "decks_today": 0,
     "decks_used": 5,
     "training_decks": 0,
     "fame": 800,
@@ -1002,7 +1045,8 @@
     "last_war_actual_score": 2300,
     "last_war_days": 4,
     "daily_decks": {
-      "1": 1
+      "1": 1,
+      "2": 4
     }
   },
   "#PRCU9U8J": {
@@ -1010,10 +1054,10 @@
     "role": "member",
     "joined_at": "2026-12-01T02:00:28+05:30",
     "last_seen": "2026-12-12T14:43:20+05:30",
-    "login_count": 4,
-    "last_login_counted_at": "2026-12-12T14:43:20+05:30",
-    "decks_prev_days": 2,
-    "decks_today": 4,
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 6,
+    "decks_today": 0,
     "decks_used": 6,
     "training_decks": 0,
     "fame": 1000,
@@ -1022,7 +1066,8 @@
     "last_war_actual_score": 2400,
     "last_war_days": 4,
     "daily_decks": {
-      "1": 2
+      "1": 2,
+      "2": 4
     }
   },
   "#2L9LJU298": {
@@ -1030,10 +1075,10 @@
     "role": "member",
     "joined_at": "2026-12-05T15:20:23+05:30",
     "last_seen": "2026-12-12T12:29:33+05:30",
-    "login_count": 3,
-    "last_login_counted_at": "2026-12-12T12:29:33+05:30",
-    "decks_prev_days": 0,
-    "decks_today": 4,
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 4,
+    "decks_today": 0,
     "decks_used": 4,
     "training_decks": 0,
     "fame": 550,
@@ -1042,7 +1087,8 @@
     "last_war_actual_score": 700,
     "last_war_days": 4,
     "daily_decks": {
-      "1": 0
+      "1": 0,
+      "2": 4
     }
   },
   "#9028JJGP9": {
@@ -1050,8 +1096,8 @@
     "role": "member",
     "joined_at": "2026-12-07T16:30:37+05:30",
     "last_seen": "2026-12-12T05:30:19+05:30",
-    "login_count": 9,
-    "last_login_counted_at": "2026-12-12T05:30:19+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
     "decks_prev_days": 4,
     "decks_today": 0,
     "decks_used": 4,
@@ -1062,7 +1108,8 @@
     "last_war_actual_score": null,
     "last_war_days": 4,
     "daily_decks": {
-      "1": 4
+      "1": 4,
+      "2": 0
     }
   },
   "#CVY8LRGJU": {
@@ -1077,7 +1124,8 @@
     "decks_used": 0,
     "training_decks": 0,
     "daily_decks": {
-      "1": 0
+      "1": 0,
+      "2": 0
     },
     "fame": 0,
     "status": "Orange",
@@ -1090,14 +1138,15 @@
     "role": "member",
     "joined_at": "2026-12-10T07:00:28+05:30",
     "last_seen": "2026-12-12T07:41:17+05:30",
-    "login_count": 1,
-    "last_login_counted_at": "2026-12-12T07:41:17+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
     "decks_prev_days": 0,
     "decks_today": 0,
     "decks_used": 0,
     "training_decks": 0,
     "daily_decks": {
-      "1": 0
+      "1": 0,
+      "2": 0
     },
     "fame": 0,
     "status": "Orange",
