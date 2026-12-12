@@ -1705,10 +1705,6 @@
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
-      "#98L8U02P": {
-        "clan_tag": "#PPVG8J0J",
-        "clan_name": "Battlefiel RD"
-      },
       "#JVQR0VP2": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
@@ -1730,6 +1726,10 @@
         "clan_name": "Battlefiel RD"
       },
       "#90C8R2P99": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
+      "#98L8U02P": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
@@ -1885,10 +1885,6 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#88UV9R8R": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
-      },
       "#QY2YGPGQR": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1934,6 +1930,10 @@
         "clan_name": "poder mexicano"
       },
       "#P288888": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
+      "#88UV9R8R": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -2292,12 +2292,12 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 8100
+      "points": 8500
     },
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 4700
+      "points": 5025
     },
     {
       "tag": "#QVRR8VR2",
