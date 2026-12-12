@@ -1745,15 +1745,15 @@
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
-      "#JC2QUQC88": {
-        "clan_tag": "#PPVG8J0J",
-        "clan_name": "Battlefiel RD"
-      },
       "#GCVP22Y8U": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
       "#90C8R2P99": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
+      "#JC2QUQC88": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
@@ -2101,11 +2101,11 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#208LQU8JVG": {
+      "#20VVQ0G9": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#20VVQ0G9": {
+      "#208LQU8JVG": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -2248,7 +2248,7 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 19650
+      "points": 19750
     },
     {
       "tag": "#LGCPCG8R",
@@ -2258,12 +2258,12 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 19400
+      "points": 19500
     },
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 15650
+      "points": 15750
     },
     {
       "tag": "#GJ0G9Q9",
