@@ -1977,10 +1977,6 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#CYRRRC8GL": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
       "#28RPY900": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -2046,6 +2042,10 @@
         "clan_name": "Game of thrones"
       },
       "#CJRGUYRRC": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
+      "#CYRRRC8GL": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -2290,12 +2290,12 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 4600
+      "points": 5300
     },
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 1800
+      "points": 2400
     },
     {
       "tag": "#GJ0G9Q9",
