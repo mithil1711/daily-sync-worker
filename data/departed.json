@@ -538,5 +538,24 @@
     "last_war_actual_score": null,
     "last_war_days": 4,
     "left_at": "2026-12-13T12:15:21+05:30"
+  },
+  "#Y0UCLGYJP": {
+    "name": "Clasher",
+    "role": "member",
+    "joined_at": "2026-12-13T12:15:21+05:30",
+    "last_seen": "2026-12-13T12:10:07+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 0,
+    "decks_today": 1,
+    "decks_used": 1,
+    "training_decks": 0,
+    "daily_decks": {},
+    "fame": 200,
+    "status": "Pending",
+    "last_war_score": null,
+    "last_war_actual_score": null,
+    "last_war_days": 4,
+    "left_at": "2026-12-13T12:30:44+05:30"
   }
 }
