@@ -1901,11 +1901,11 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#PRPG89JVL": {
+      "#8U89L00RC": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#8U89L00RC": {
+      "#PRPG89JVL": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -1929,10 +1929,6 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#V999VG9QY": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
-      },
       "#GJC9G22U0": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1942,6 +1938,10 @@
         "clan_name": "poder mexicano"
       },
       "#QGQ09GUYG": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
+      "#V999VG9QY": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -1973,10 +1973,6 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#UJQRC8G8P": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
-      },
       "#CR2YP90JC": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1990,6 +1986,10 @@
         "clan_name": "poder mexicano"
       },
       "#PPGYGLLLJ": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
+      "#UJQRC8G8P": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -2337,7 +2337,7 @@
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 6325
+      "points": 6850
     },
     {
       "tag": "#QVRR8VR2",
