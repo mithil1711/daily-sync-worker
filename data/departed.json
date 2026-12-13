@@ -137,5 +137,42 @@
     },
     "last_war_excused_days": [],
     "left_at": "2026-12-13T15:15:20+05:30"
+  },
+  "#PRVRU8V8": {
+    "name": "Power_house",
+    "role": "member",
+    "joined_at": "2026-11-25T18:08:10+05:30",
+    "last_seen": "2026-12-12T22:56:54+05:30",
+    "login_count": 0,
+    "decks_today": 0,
+    "decks_used": 12,
+    "status": "Green",
+    "last_war_score": 2400,
+    "decks_prev_days": 12,
+    "fame": 1800,
+    "boat_attacks": 0,
+    "prev_day_decks": 4,
+    "prev_day_logins": 4,
+    "last_login_counted_at": null,
+    "last_war_actual_score": 1800,
+    "last_war_days": 3,
+    "training_decks": 0,
+    "daily_decks": {
+      "1": 4,
+      "2": 4,
+      "3": 4
+    },
+    "last_war_eligible_days": [
+      1,
+      2,
+      3
+    ],
+    "last_war_daily_decks": {
+      "1": 4,
+      "2": 4,
+      "3": 4
+    },
+    "last_war_excused_days": [],
+    "left_at": "2026-12-13T17:45:19+05:30"
   }
 }

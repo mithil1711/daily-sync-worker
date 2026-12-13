@@ -602,5 +602,39 @@
     "appeal_approved": false,
     "summary": "Day 4 (After Day 3 Early Finish) \u2014 Status: Red (667 medals)",
     "instant_detected": false
+  },
+  "#PRVRU8V8": {
+    "tag": "#PRVRU8V8",
+    "name": "Power_house",
+    "role": "member",
+    "left_at": "2026-12-13T17:45:19+05:30",
+    "exit_cycle_week": "2026-12-10",
+    "appeal_war_week": "2026-12-10",
+    "appeal_war_week_label": "Dec 10 \u2013 Dec 14",
+    "appeal_days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "appeal_days_label": "Full War (All Battle Days)",
+    "phase_type": "day4_early_finish",
+    "phase_label": "Day 4 (After Day 3 Early Finish)",
+    "exit_timing": "post_war",
+    "eval_days": 3,
+    "avail_days": 3,
+    "actual_score": 1800,
+    "projected_score": 2400,
+    "was_projected": false,
+    "override_score": 2400,
+    "status_at_exit": "Green",
+    "day_breakdown": "",
+    "skipped_last_day": false,
+    "was_excused": false,
+    "appeal_required": false,
+    "override_status": null,
+    "appeal_approved": false,
+    "summary": "Day 4 (After Day 3 Early Finish) \u2014 Status: Green (2400 medals)",
+    "instant_detected": false
   }
 }
