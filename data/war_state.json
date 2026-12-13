@@ -1957,10 +1957,6 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#UL0Q00LG8": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
-      },
       "#GJC9G22U0": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1998,6 +1994,10 @@
         "clan_name": "poder mexicano"
       },
       "#CR2YP90JC": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
+      "#UL0Q00LG8": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -2337,7 +2337,7 @@
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 0
+      "points": 500
     },
     {
       "tag": "#QVRR8VR2",
