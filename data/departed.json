@@ -1,1 +1,141 @@
-{}
+{
+  "#C9Y8CY2JY": {
+    "name": "PHANToM",
+    "role": "elder",
+    "joined_at": "2026-11-25T18:08:10+05:30",
+    "last_seen": "2026-12-10T14:19:04+05:30",
+    "login_count": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "status": "Red",
+    "last_war_score": 0,
+    "decks_prev_days": 0,
+    "fame": 0,
+    "boat_attacks": 0,
+    "prev_day_decks": 0,
+    "prev_day_logins": 1,
+    "last_login_counted_at": null,
+    "last_war_actual_score": 0,
+    "last_war_days": 3,
+    "training_decks": 0,
+    "daily_decks": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "last_war_eligible_days": [
+      1,
+      2,
+      3
+    ],
+    "last_war_daily_decks": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "last_war_excused_days": [],
+    "left_at": "2026-12-13T15:15:20+05:30"
+  },
+  "#2L9LJU298": {
+    "name": "sarthak..",
+    "role": "member",
+    "joined_at": "2026-12-05T15:20:23+05:30",
+    "last_seen": "2026-12-12T12:29:33+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 4,
+    "decks_today": 0,
+    "decks_used": 4,
+    "training_decks": 0,
+    "fame": 550,
+    "status": "Red",
+    "last_war_score": 733,
+    "last_war_actual_score": 550,
+    "last_war_days": 3,
+    "daily_decks": {
+      "1": 0,
+      "2": 4,
+      "3": 0
+    },
+    "last_war_eligible_days": [
+      1,
+      2,
+      3
+    ],
+    "last_war_daily_decks": {
+      "1": 0,
+      "2": 4,
+      "3": 0
+    },
+    "last_war_excused_days": [],
+    "left_at": "2026-12-13T15:15:20+05:30"
+  },
+  "#CVY8LRGJU": {
+    "name": "Legend",
+    "role": "member",
+    "joined_at": "2026-12-08T21:00:28+05:30",
+    "last_seen": "2026-12-08T20:46:23+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "daily_decks": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "fame": 0,
+    "status": "Red",
+    "last_war_score": 0,
+    "last_war_actual_score": 0,
+    "last_war_days": 3,
+    "last_war_eligible_days": [
+      1,
+      2,
+      3
+    ],
+    "last_war_daily_decks": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "last_war_excused_days": [],
+    "left_at": "2026-12-13T15:15:20+05:30"
+  },
+  "#CCU2Y2PJV": {
+    "name": "Mr Lucifer",
+    "role": "member",
+    "joined_at": "2026-12-10T07:00:28+05:30",
+    "last_seen": "2026-12-13T07:50:29+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 4,
+    "decks_today": 0,
+    "decks_used": 4,
+    "training_decks": 0,
+    "daily_decks": {
+      "1": 0,
+      "2": 0,
+      "3": 4
+    },
+    "fame": 500,
+    "status": "Red",
+    "last_war_score": 667,
+    "last_war_actual_score": 500,
+    "last_war_days": 3,
+    "last_war_eligible_days": [
+      1,
+      2,
+      3
+    ],
+    "last_war_daily_decks": {
+      "1": 0,
+      "2": 0,
+      "3": 4
+    },
+    "last_war_excused_days": [],
+    "left_at": "2026-12-13T15:15:20+05:30"
+  }
+}
