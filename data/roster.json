@@ -1408,11 +1408,9 @@
     "training_decks": 0,
     "daily_decks": {},
     "fame": 0,
-    "status": "Pending",
-    "last_war_score": null,
+    "status": "Orange",
+    "last_war_score": 1600,
     "last_war_actual_score": null,
-    "last_war_days": 4,
-    "partial_score": 1600,
-    "partial_decks": 12
+    "last_war_days": 4
   }
 }
