@@ -192,5 +192,24 @@
     "last_war_actual_score": null,
     "last_war_days": 4,
     "left_at": "2026-12-14T21:30:38+05:30"
+  },
+  "#8C2QR2VR": {
+    "name": "V J Y",
+    "role": "member",
+    "joined_at": "2026-12-15T00:45:25+05:30",
+    "last_seen": "2026-12-15T00:41:08+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "daily_decks": {},
+    "fame": 0,
+    "status": "Pending",
+    "last_war_score": null,
+    "last_war_actual_score": null,
+    "last_war_days": 4,
+    "left_at": "2026-12-15T01:30:43+05:30"
   }
 }
