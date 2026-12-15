@@ -48,13 +48,17 @@ jobs:
           MEDALS: ${{ inputs.medals }}
         run: python bot.py --manual-tag "$PLAYER_TAG" --manual-score "$MEDALS"
 
-      - name: Commit updated roster
+      - name: Commit updated state
         env:
           PLAYER_TAG: ${{ inputs.player_tag }}
         run: |
           git config user.name "CW2 Bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/roster.json
+          for f in data/roster.json data/war_state.json data/departed.json data/exit_history.json; do
+            if [ -f "$f" ]; then
+              git add "$f"
+            fi
+          done
           if ! git diff --staged --quiet; then
             git commit -m "Manual score for $PLAYER_TAG"
             git pull --rebase --autostash origin main
