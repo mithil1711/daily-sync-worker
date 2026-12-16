@@ -942,5 +942,39 @@
     "appeal_approved": false,
     "summary": "Training Day \u2014 Status: Orange (933 medals)",
     "instant_detected": false
+  },
+  "#RGU9J2JQ2": {
+    "tag": "#RGU9J2JQ2",
+    "name": "ketulyyy",
+    "role": "member",
+    "left_at": "2026-12-16T13:45:21+05:30",
+    "exit_cycle_week": "2026-12-17",
+    "appeal_war_week": "2026-12-10",
+    "appeal_war_week_label": "Dec 10 \u2013 Dec 14",
+    "appeal_days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "appeal_days_label": "Full War (All Battle Days)",
+    "phase_type": "training",
+    "phase_label": "Training Day",
+    "exit_timing": "post_war",
+    "eval_days": 4,
+    "avail_days": 4,
+    "actual_score": 40,
+    "projected_score": 40,
+    "was_projected": false,
+    "override_score": 40,
+    "status_at_exit": "Red",
+    "day_breakdown": "",
+    "skipped_last_day": false,
+    "was_excused": false,
+    "appeal_required": true,
+    "override_status": "Red",
+    "appeal_approved": false,
+    "summary": "Training Day \u2014 Status: Red (40 medals)",
+    "instant_detected": false
   }
 }
