@@ -1256,6 +1256,38 @@ def check_opponent_spy(tag, battles, war_state):
     return alerts
 
 
+def run_joiner_safety_check(tag, war_state):
+    """Run Opponent Spy Check + Today's War Deck Check via /battlelog for a joining/appealing player."""
+    raw_battles = api_get(f"/players/{encode_tag(tag)}/battlelog")
+    if raw_battles is None:
+        return {
+            "api_failed": True,
+            "decks_elsewhere": 0,
+            "spy_alerts": [],
+            "skipped_battles": 0,
+            "warning_lines": [],
+        }
+
+    battles, skipped_battles = filter_valid_battles(raw_battles)
+    decks_elsewhere = check_today_war_decks_elsewhere(battles, war_state)
+    spy_alerts = check_opponent_spy(tag, battles, war_state)
+
+    warning_lines = []
+    if decks_elsewhere > 0:
+        warning_lines.append(
+            f"⚠️ **War Deck Alert:** Already used **{decks_elsewhere}/4** war deck(s) in another clan today!"
+        )
+    warning_lines.extend(spy_alerts)
+
+    return {
+        "api_failed": False,
+        "decks_elsewhere": decks_elsewhere,
+        "spy_alerts": spy_alerts,
+        "skipped_battles": skipped_battles,
+        "warning_lines": warning_lines,
+    }
+
+
 # ==========================================
 # 50/50 HOLD-LIST KICK SUGGESTION
 # ==========================================
@@ -2101,6 +2133,7 @@ def _grade_and_post_eow(
         roster[tag]["last_war_daily_decks"] = e["daily_decks"]
         roster[tag]["last_war_excused_days"] = ex_days
         roster[tag].pop("needs_vetting", None)
+        roster[tag].pop("needs_safety_check", None)
         roster[tag].pop("vetting_queued_at", None)
         roster[tag].pop("vetting_delay_alerted", None)
         roster[tag].pop("partial_score", None)
@@ -2976,16 +3009,54 @@ def handle_excuse_player(player_tag, days_str, war_week_str="", social_source="d
             extra_excuse_note = f"\n**Future War Excuse:** Scheduled for **{week_label}** ({days_label})."
 
         save_json(WAR_STATE_FILE, war_state)
+
+        safety = run_joiner_safety_check(tag, war_state)
+        safety_warnings = safety["warning_lines"]
+        skipped_note = (
+            f"\nℹ️ **Battlelog Notice:** Skipped **{safety['skipped_battles']}** empty/malformed battle "
+            f"{'entry' if safety['skipped_battles'] == 1 else 'entries'} returned by Supercell."
+            if safety["skipped_battles"] > 0
+            else ""
+        )
+
+        if safety_warnings:
+            if safety["spy_alerts"]:
+                embed_title = f"🚨 SPY ALERT — Kick Appeal Approved (72h Pass): {name}"
+                embed_color = 0xE74C3C
+                action_line = (
+                    "👉 **Verify spy alert before accepting in-game!** "
+                    "Appeal & 72h Safe pass were saved — reject their in-game request (or kick) if unauthorized."
+                )
+            else:
+                embed_title = f"⚠️ War Deck Alert — Kick Appeal Approved (72h Pass): {name}"
+                embed_color = 0xE67E22
+                action_line = (
+                    "👉 **Warning:** Already used war deck(s) elsewhere today — consider waiting until next Battle Day reset "
+                    "before accepting in-game (appeal & 72h Safe pass saved)."
+                )
+            safety_block = "\n\n" + "\n".join(safety_warnings) + skipped_note + "\n\n"
+            should_ping = True
+        else:
+            embed_title = f"🛡️ Kick Appeal Approved (72h Safe Rejoin Pass): {name}"
+            embed_color = 0x2ECC71
+            action_line = "👉 Clear to accept in-game (no separate `#join-requests` card needed)."
+            if safety["api_failed"]:
+                safety_block = "\n**Safety Check:** ⚠️ Temporary `/battlelog` API error — will re-check automatically on join.\n"
+            else:
+                safety_block = f"\n**Safety Check:** ✅ Spy Check Clean | Today's War Decks: 0/4 used elsewhere{skipped_note}\n"
+            should_ping = False
+
         send_discord_embed(
-            title=f"🛡️ Kick Appeal Approved (72h Safe Rejoin Pass): {name}",
+            title=embed_title,
             description=(
                 f"**Player:** {name} {badge} (`{tag}`){proxy_note}\n"
                 f"**Appealed War Week:** {week_label} ({days_label})\n"
-                f"**Rejoin Status:** Unappealed exit cleared + 🟢 **Green ({SAFE_THRESHOLD}+ medals)** auto-applied on rejoin for 72h.{extra_excuse_note}\n"
-                f"👉 Clear to accept in-game (no separate `#join-requests` card needed)."
+                f"**Rejoin Status:** Unappealed exit cleared + 🟢 **Green ({SAFE_THRESHOLD}+ medals)** auto-applied on rejoin for 72h.{extra_excuse_note}"
+                f"{safety_block}"
+                f"{action_line}"
             ),
-            color=0x2ECC71,
-            ping=False,
+            color=embed_color,
+            ping=should_ping,
         )
         return
 
@@ -3749,6 +3820,7 @@ def main():
                 roster[tag].pop("partial_score", None)
                 roster[tag].pop("partial_decks", None)
             roster[tag].pop("needs_vetting", None)
+            roster[tag].pop("needs_safety_check", None)
             roster[tag].pop("vetting_queued_at", None)
             roster[tag].pop("vetting_delay_alerted", None)
             apply_exit_override(tag, exit_rec)
@@ -3757,6 +3829,42 @@ def main():
                 qualifying_joiners.append(member["name"])
         else:
             queue_vetting_retry(tag, member)
+
+    def try_safety_check_member(tag, member, context_label="Rejoined Player"):
+        """Run spy + today's war deck check for joiners/rejoiners who skip full medal vetting (silent if clean)."""
+        safety = run_joiner_safety_check(tag, war_state)
+        if safety["api_failed"]:
+            roster[tag]["needs_safety_check"] = True
+            return
+        roster[tag].pop("needs_safety_check", None)
+        if not safety["warning_lines"]:
+            return
+
+        badge = get_social_badge(tag, socials)[0]
+        role_str = format_role(member.get("role", "member"))
+        skipped_note = (
+            f"\nℹ️ **Battlelog Notice:** Skipped **{safety['skipped_battles']}** empty/malformed battle "
+            f"{'entry' if safety['skipped_battles'] == 1 else 'entries'} returned by Supercell."
+            if safety["skipped_battles"] > 0
+            else ""
+        )
+        if safety["spy_alerts"]:
+            title = f"🚨 SPY ALERT — {context_label}: {member['name']}"
+            color = 0xE74C3C
+        else:
+            title = f"⚠️ War Deck Alert — {context_label}: {member['name']}"
+            color = 0xE67E22
+
+        send_discord_embed(
+            title=title,
+            description=(
+                f"**Player:** {member['name']} ({role_str}) {badge} (`{tag}`)\n\n"
+                + "\n".join(safety["warning_lines"])
+                + skipped_note
+            ),
+            color=color,
+            ping=True,
+        )
 
     preapproved_joiners = war_state.setdefault("preapproved_joiners", {})
     for p_tag in list(preapproved_joiners.keys()):
@@ -3859,35 +3967,41 @@ def main():
                     )
                 if roster[tag].get("needs_vetting"):
                     try_vet_member(tag, m, exit_rec=exit_rec)
-                elif restored_status == "Pending":
-                    badge, in_social = get_social_badge(tag, socials)
-                    social_note = get_social_vetting_note(in_social)
-                    rapi_url = f"https://royaleapi.com/player/{tag.replace('#', '')}"
-                    p_score = roster[tag].get("partial_score")
-                    p_decks = roster[tag].get("partial_decks", 0)
-                    if p_score is not None:
-                        pending_detail = (
-                            f"**Captured Last War (Partial):** **{p_score} medals** ({p_decks} decks incl. training)\n"
-                            f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})** — add any unlisted last-week clan to **{p_score}** "
-                            f"(or use **{p_score}** directly if RoyaleAPI is stale/missing last week) & run `/score tag:{tag} medals:<score>`."
-                        )
-                    else:
-                        pending_detail = (
-                            f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})** for **exact last week war medals** "
-                            f"(or **latest moving avg** if not in a clan that week) & run `/score tag:{tag} medals:<score>`."
-                        )
-                    send_discord_embed(
-                        title=f"🔎 Pending Player Rejoined: {m['name']}",
-                        description=(
-                            f"**Player:** {m['name']} ({format_role(m['role'])}) {badge} (`{tag}`)\n"
-                            f"{pending_detail}"
-                            f"{social_note}"
-                        ),
-                        color=0x95A5A6,
-                        url=rapi_url,
+                else:
+                    try_safety_check_member(
+                        tag,
+                        m,
+                        context_label="Pre-Approved Rejoiner" if is_preapproved else "Returning Member",
                     )
-                elif restored_status in ("Orange", "Green"):
-                    qualifying_joiners.append(m["name"])
+                    if restored_status == "Pending":
+                        badge, in_social = get_social_badge(tag, socials)
+                        social_note = get_social_vetting_note(in_social)
+                        rapi_url = f"https://royaleapi.com/player/{tag.replace('#', '')}"
+                        p_score = roster[tag].get("partial_score")
+                        p_decks = roster[tag].get("partial_decks", 0)
+                        if p_score is not None:
+                            pending_detail = (
+                                f"**Captured Last War (Partial):** **{p_score} medals** ({p_decks} decks incl. training)\n"
+                                f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})** — add any unlisted last-week clan to **{p_score}** "
+                                f"(or use **{p_score}** directly if RoyaleAPI is stale/missing last week) & run `/score tag:{tag} medals:<score>`."
+                            )
+                        else:
+                            pending_detail = (
+                                f"👉 **[Check RoyaleAPI CW2 History]({rapi_url})** for **exact last week war medals** "
+                                f"(or **latest moving avg** if not in a clan that week) & run `/score tag:{tag} medals:<score>`."
+                            )
+                        send_discord_embed(
+                            title=f"🔎 Pending Player Rejoined: {m['name']}",
+                            description=(
+                                f"**Player:** {m['name']} ({format_role(m['role'])}) {badge} (`{tag}`)\n"
+                                f"{pending_detail}"
+                                f"{social_note}"
+                            ),
+                            color=0x95A5A6,
+                            url=rapi_url,
+                        )
+                    elif restored_status in ("Orange", "Green"):
+                        qualifying_joiners.append(m["name"])
             else:
                 init_score = last_war_scores.get(tag) if first_run else (SAFE_THRESHOLD if is_preapproved else None)
                 if first_run:
@@ -3937,6 +4051,7 @@ def main():
                 }
                 if not first_run:
                     if is_preapproved:
+                        try_safety_check_member(tag, m, context_label="Pre-Approved Joiner")
                         qualifying_joiners.append(m["name"])
                     else:
                         try_vet_member(tag, m, exit_rec=exit_rec)
@@ -3990,6 +4105,8 @@ def main():
 
             if roster[tag].get("needs_vetting"):
                 try_vet_member(tag, m, exit_rec=exit_history.get(tag))
+            elif roster[tag].get("needs_safety_check"):
+                try_safety_check_member(tag, m, context_label="Returning / Pre-Approved Member")
 
     # 5. Trigger 50/50 Hold-List Kick Suggestion if any qualifying joiner brought clan to 50/50
     active_minis_for_50 = build_active_minis_list(
