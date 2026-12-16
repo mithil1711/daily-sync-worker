@@ -306,5 +306,35 @@
     "last_war_actual_score": null,
     "last_war_days": 4,
     "left_at": "2026-12-16T02:00:22+05:30"
+  },
+  "#UUCJC0UCR": {
+    "name": "Aman raj",
+    "role": "member",
+    "joined_at": "2026-11-29T19:45:22+05:30",
+    "last_seen": "2026-12-16T08:57:13+05:30",
+    "login_count": 4,
+    "last_login_counted_at": "2026-12-16T08:57:13+05:30",
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "fame": 0,
+    "status": "Orange",
+    "last_war_score": 933,
+    "last_war_actual_score": 700,
+    "last_war_days": 3,
+    "daily_decks": {},
+    "last_war_eligible_days": [
+      1,
+      2,
+      3
+    ],
+    "last_war_daily_decks": {
+      "1": 0,
+      "2": 0,
+      "3": 4
+    },
+    "last_war_excused_days": [],
+    "left_at": "2026-12-16T09:30:23+05:30"
   }
 }

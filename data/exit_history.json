@@ -908,5 +908,39 @@
     "appeal_approved": false,
     "summary": "Training Day \u2014 Status: Red (450 medals)",
     "instant_detected": false
+  },
+  "#UUCJC0UCR": {
+    "tag": "#UUCJC0UCR",
+    "name": "Aman raj",
+    "role": "member",
+    "left_at": "2026-12-16T09:30:23+05:30",
+    "exit_cycle_week": "2026-12-17",
+    "appeal_war_week": "2026-12-10",
+    "appeal_war_week_label": "Dec 10 \u2013 Dec 14",
+    "appeal_days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "appeal_days_label": "Full War (All Battle Days)",
+    "phase_type": "training",
+    "phase_label": "Training Day",
+    "exit_timing": "post_war",
+    "eval_days": 3,
+    "avail_days": 3,
+    "actual_score": 700,
+    "projected_score": 933,
+    "was_projected": false,
+    "override_score": 933,
+    "status_at_exit": "Orange",
+    "day_breakdown": "",
+    "skipped_last_day": false,
+    "was_excused": false,
+    "appeal_required": true,
+    "override_status": "Orange",
+    "appeal_approved": false,
+    "summary": "Training Day \u2014 Status: Orange (933 medals)",
+    "instant_detected": false
   }
 }
