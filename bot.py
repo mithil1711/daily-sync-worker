@@ -36,6 +36,8 @@ LOGIN_COOLDOWN_MINUTES = 14
 EOW_FRESHNESS_HOURS = 48
 EXIT_HISTORY_MAX_DAYS = 14
 PREV_DAY_KICK_WINDOW_HOURS = 18
+MINI_REMINDER_INITIAL_HOURS = 2
+MINI_REMINDER_REPEAT_HOURS = 6
 APPEALS_CHANNEL_NAME = "#missed-war-appeals"
 WAR_PERIOD_TYPES = ("warDay", "colosseum")
 WAR_BATTLE_TYPES = ("riverRacePvP", "riverRaceDuel", "riverRaceDuelColosseum", "boatBattle")
@@ -56,6 +58,7 @@ WAR_STATE_FILE = os.path.join(DATA_DIR, "war_state.json")
 SOCIALS_FILE = os.path.join(DATA_DIR, "socials.json")
 DEPARTED_FILE = os.path.join(DATA_DIR, "departed.json")
 EXIT_HISTORY_FILE = os.path.join(DATA_DIR, "exit_history.json")
+MINIS_FILE = os.path.join(DATA_DIR, "minis.json")
 
 os.makedirs(DATA_DIR, exist_ok=True)
 
@@ -73,6 +76,183 @@ def load_json(path, default):
 def save_json(path, data):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
+
+
+def normalize_tag(tag):
+    clean = (tag or "").strip().upper()
+    if clean and not clean.startswith("#"):
+        clean = "#" + clean
+    return clean
+
+
+def load_minis(war_state=None):
+    """Load read-only mini account allowlist from data/minis.json as {#TAG: label}."""
+    if not os.path.exists(MINIS_FILE):
+        if war_state is not None:
+            war_state.pop("minis_json_error_alerted", None)
+        return {}
+    try:
+        with open(MINIS_FILE, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+    except (OSError, ValueError) as exc:
+        print(f"[CONFIG WARNING] Failed to parse {MINIS_FILE}: {exc}")
+        if war_state is not None and not war_state.get("minis_json_error_alerted"):
+            send_discord_embed(
+                title="⚠️ Invalid data/minis.json",
+                description=(
+                    f"Could not parse `{MINIS_FILE}` (`{exc}`).\n"
+                    f"Fix the JSON formatting (e.g. missing quote or trailing comma) so mini accounts are ignored properly."
+                ),
+                color=0xE67E22,
+                ping=False,
+            )
+            war_state["minis_json_error_alerted"] = True
+        return {}
+
+    minis = {}
+    if isinstance(raw, dict):
+        for raw_tag, label in raw.items():
+            if not isinstance(raw_tag, str) or raw_tag.strip().startswith("_"):
+                continue
+            norm = normalize_tag(raw_tag)
+            if norm:
+                minis[norm] = str(label).strip() if label is not None else ""
+    elif isinstance(raw, list):
+        for item in raw:
+            if isinstance(item, str):
+                norm = normalize_tag(item)
+                if norm:
+                    minis[norm] = ""
+    else:
+        print(f"[CONFIG WARNING] {MINIS_FILE} must be a JSON object or list.")
+        return {}
+
+    if war_state is not None:
+        war_state.pop("minis_json_error_alerted", None)
+    return minis
+
+
+def fmt_elapsed_duration(delta):
+    total_mins = max(0, int(delta.total_seconds() // 60))
+    hrs, mins = divmod(total_mins, 60)
+    if hrs > 0:
+        return f"{hrs}h {mins:02d}m"
+    return f"{mins}m"
+
+
+def cleanup_minis_from_state(minis, roster, departed, exit_history, war_state):
+    """Silently remove any newly-listed mini tags from tracked state so no false alerts fire."""
+    if not minis:
+        return
+    excused = war_state.get("excused_players")
+    preapproved = war_state.get("preapproved_joiners")
+    for m_tag in minis:
+        roster.pop(m_tag, None)
+        departed.pop(m_tag, None)
+        exit_history.pop(m_tag, None)
+        if isinstance(excused, dict):
+            excused.pop(m_tag, None)
+        if isinstance(preapproved, dict):
+            preapproved.pop(m_tag, None)
+        remove_from_kick_lists(war_state, m_tag, remove_mid_war=True, remove_50_50=True)
+    if isinstance(excused, dict) and not excused:
+        war_state.pop("excused_players", None)
+
+
+def build_active_minis_list(live_items, minis, war_state):
+    """Return sorted list of listed mini accounts currently inside the clan."""
+    if not minis:
+        return []
+    active_map = (war_state or {}).get("active_minis") or {}
+    found = []
+    for m in live_items or []:
+        m_tag = m.get("tag")
+        if m_tag in minis:
+            joined_at = (active_map.get(m_tag) or {}).get("joined_at")
+            joined_dt = parse_cr_time(joined_at)
+            found.append({
+                "tag": m_tag,
+                "name": m.get("name", m_tag),
+                "role": format_role(m.get("role", "member")),
+                "label": minis.get(m_tag, ""),
+                "joined_at": joined_at,
+                "joined_ts": joined_dt.timestamp() if joined_dt else float("inf"),
+            })
+    found.sort(key=lambda x: (x["joined_ts"], x["name"].lower()))
+    return found
+
+
+def track_and_remind_minis(
+    active_mini_members,
+    minis,
+    war_state,
+    now_ist,
+    total_live_count,
+    curr_period_type,
+    decks_today_map,
+):
+    """Track active minis silently; ping after 2h in clan and repeat every 6h until they leave."""
+    now_ist_str = now_ist.isoformat(timespec="seconds")
+    active_minis = war_state.setdefault("active_minis", {})
+
+    # Silently clear minis that have left the clan
+    for tag in list(active_minis.keys()):
+        if tag not in active_mini_members:
+            del active_minis[tag]
+
+    for tag, m in active_mini_members.items():
+        if tag not in active_minis:
+            active_minis[tag] = {
+                "name": m["name"],
+                "joined_at": now_ist_str,
+                "last_reminded_at": None,
+                "reminder_count": 0,
+            }
+            continue
+
+        entry = active_minis[tag]
+        entry["name"] = m["name"]
+        joined_dt = parse_cr_time(entry.get("joined_at")) or now_ist
+        elapsed = now_ist - joined_dt
+        last_rem_dt = parse_cr_time(entry.get("last_reminded_at"))
+
+        should_remind = False
+        if last_rem_dt is None:
+            should_remind = elapsed >= timedelta(hours=MINI_REMINDER_INITIAL_HOURS)
+        else:
+            should_remind = (now_ist - last_rem_dt) >= timedelta(hours=MINI_REMINDER_REPEAT_HOURS)
+
+        if should_remind:
+            rem_count = int(entry.get("reminder_count") or 0) + 1
+            label = minis.get(tag, "")
+            role_str = format_role(m.get("role", "member"))
+            lines = [f"**Mini Account:** {m['name']} ({role_str}) (`{tag}`)"]
+            if label:
+                lines.append(f"**Owner / Note:** {label}")
+            lines.append(f"**In Clan For:** **{fmt_elapsed_duration(elapsed)}** *(joined {fmt_ist_date(joined_dt)})*")
+            lines.append(f"**Clan Count:** **{total_live_count}/50**")
+            if curr_period_type in WAR_PERIOD_TYPES:
+                lines.append(f"**Today's War Decks:** **{decks_today_map.get(tag, 0)}/4**")
+            lines.append(
+                f"👉 Forgot to leave? Please remove this mini account when done "
+                f"*(repeats every {MINI_REMINDER_REPEAT_HOURS}h until removed)*."
+            )
+            title = (
+                f"🤖 Mini Account Still in Clan: {m['name']}"
+                if rem_count == 1
+                else f"🤖 Mini Account Still in Clan (Reminder #{rem_count}): {m['name']}"
+            )
+            send_discord_embed(
+                title=title,
+                description="\n".join(lines),
+                color=0x9B59B6,
+                ping=True,
+            )
+            entry["last_reminded_at"] = now_ist_str
+            entry["reminder_count"] = rem_count
+
+    if not active_minis:
+        war_state.pop("active_minis", None)
 
 
 def api_get(endpoint, retries=2, return_status=False):
@@ -474,14 +654,18 @@ def activate_scheduled_excuses(war_state, now_ist):
         war_state.pop("scheduled_excuses", None)
 
 
-def build_live_roster_for_50_check(roster, members_resp, war_state):
-    """Build live roster for 50/50 check, injecting unsynced live members as Pending (or Green if preapproved)."""
+def build_live_roster_for_50_check(roster, members_resp, war_state, minis=None):
+    """Build live roster for 50/50 check, excluding minis from Pending blockers while keeping true headcount."""
+    if minis is None:
+        minis = load_minis()
     live_items = (members_resp or {}).get("items") or []
     live_tags = {m["tag"] for m in live_items}
-    live_roster = {t: info for t, info in roster.items() if t in live_tags}
+    live_roster = {t: info for t, info in roster.items() if t in live_tags and t not in minis}
     preapproved = (war_state or {}).get("preapproved_joiners") or {}
     for m in live_items:
         m_tag = m["tag"]
+        if m_tag in minis:
+            continue
         if m_tag not in live_roster:
             if m_tag in preapproved:
                 live_roster[m_tag] = {
@@ -497,7 +681,8 @@ def build_live_roster_for_50_check(roster, members_resp, war_state):
                     "status": "Pending",
                     "needs_vetting": True,
                 }
-    return live_roster, len(live_tags)
+    active_minis = build_active_minis_list(live_items, minis, war_state)
+    return live_roster, len(live_tags), active_minis
 
 
 # ==========================================
@@ -1112,11 +1297,25 @@ def fmt_kick_score(m):
     return f"**{m['score']} medals**"
 
 
-def post_hold_kick_suggestion(roster, war_state, socials, trigger_name, trigger_action="joined", live_member_count=None):
+def fmt_mini_line(idx, m):
+    label_part = f" — {m['label']}" if m.get("label") else ""
+    return f"{idx}. **{m['name']}** ({m['role']}) (`{m['tag']}`){label_part}"
+
+
+def post_hold_kick_suggestion(
+    roster,
+    war_state,
+    socials,
+    trigger_name,
+    trigger_action="joined",
+    live_member_count=None,
+    active_minis=None,
+):
     effective_count = live_member_count if live_member_count is not None else len(roster)
     if effective_count < 50:
         return
 
+    mini_list = list(active_minis or [])
     is_battle_day = war_state.get("period_type") in WAR_PERIOD_TYPES and not is_early_war_finished(war_state)
     curr_period_idx = war_state.get("period_index")
     war_day_num = max(1, min(4, (curr_period_idx % 7) - 2)) if (is_battle_day and curr_period_idx is not None) else 0
@@ -1150,11 +1349,19 @@ def post_hold_kick_suggestion(roster, war_state, socials, trigger_name, trigger_
             pending_lines.append(
                 f"• **{m['name']}** ({m['role']}) {m['badge']} (`{m['tag']}`) — {action_note}"
             )
+        mini_block = ""
+        if mini_list:
+            mini_lines = [fmt_mini_line(i, m) for i, m in enumerate(mini_list, start=1)]
+            mini_block = (
+                f"\n\n**🤖 Active Mini Accounts in Clan (Remove to Free Slot):**\n"
+                + "\n".join(mini_lines)
+            )
         desc = (
             f"Clan is at **50/50** after **{trigger_name}** {trigger_action}.\n"
             f"Classify the unvetted **Pending** player(s) first — once none remain, the 50/50 kick list will post automatically if still needed.\n\n"
             f"**⚪ Pending Review ({len(pending_members)}):**\n"
             + "\n".join(pending_lines)
+            + mini_block
         )
         send_discord_embed(
             title="⚪ 50/50 Reached — Pending Players Need /score First",
@@ -1166,31 +1373,50 @@ def post_hold_kick_suggestion(roster, war_state, socials, trigger_name, trigger_
     red_members = build_kick_candidates(roster, socials, "Red")
 
     if is_battle_day:
-        if not red_members:
+        if not mini_list and not red_members:
             war_state.pop("last_50_50_kicks", None)
             return
-        war_state["last_50_50_kicks"] = [red_members[0]["tag"]]
-        red_lines = [
-            f"{i}. **{m['name']}** ({m['role']}) {m['badge']} — {fmt_kick_score(m)} (`{m['tag']}`)"
-            for i, m in enumerate(red_members, start=1)
-        ]
+        sections = []
+        if mini_list:
+            mini_lines = [fmt_mini_line(i, m) for i, m in enumerate(mini_list, start=1)]
+            sections.append("**🤖 Active Mini Accounts (Remove First):**\n" + "\n".join(mini_lines))
+        if red_members:
+            red_lines = [
+                f"{i}. **{m['name']}** ({m['role']}) {m['badge']} — {fmt_kick_score(m)} (`{m['tag']}`)"
+                for i, m in enumerate(red_members, start=1)
+            ]
+            sections.append("**🔴 Unkicked Red Members (Kick First):**\n" + "\n".join(red_lines))
+        if mini_list:
+            top_pick = mini_list[0]
+            war_state.pop("last_50_50_kicks", None)
+            title = (
+                f"⚖️ 50/50 Battle Day {war_day_num} — Remove Mini / Unkicked Red"
+                if red_members
+                else f"⚖️ 50/50 Battle Day {war_day_num} — Remove Active Mini"
+            )
+            embed_color = 0xE74C3C if red_members else 0x9B59B6
+        else:
+            top_pick = red_members[0]
+            war_state["last_50_50_kicks"] = [top_pick["tag"]]
+            title = f"⚖️ 50/50 Battle Day {war_day_num} — Unkicked Red Review"
+            embed_color = 0xE74C3C
         desc = (
             f"Clan is at **50/50** after **{trigger_name}** {trigger_action} (Battle Day {war_day_num} — Hold kicks skipped).\n"
-            f"**Recommended Kick:** 👉 **{red_members[0]['name']}** (`{red_members[0]['tag']}`)\n\n"
-            f"**🔴 Unkicked Red Members (Kick First):**\n" + "\n".join(red_lines)
+            f"**Recommended Removal:** 👉 **{top_pick['name']}** (`{top_pick['tag']}`)\n\n"
+            + "\n\n".join(sections)
         )
         send_discord_embed(
-            title=f"⚖️ 50/50 Battle Day {war_day_num} — Unkicked Red Review",
+            title=title,
             description=desc,
-            color=0xE74C3C,
+            color=embed_color,
         )
         return
 
     hold_members = build_kick_candidates(roster, socials, "Orange")
 
-    if not red_members and not hold_members:
+    if not mini_list and not red_members and not hold_members:
         war_state.pop("last_50_50_kicks", None)
-        desc = f"Triggered after **{trigger_name}** {trigger_action}. No Red or eligible Orange (Hold) members to kick."
+        desc = f"Triggered after **{trigger_name}** {trigger_action}. No active minis, Red, or eligible Orange (Hold) members to remove."
         send_discord_embed(
             title="✅ Clan at 50/50 — Hold List Empty",
             description=desc,
@@ -1199,6 +1425,10 @@ def post_hold_kick_suggestion(roster, war_state, socials, trigger_name, trigger_
         return
 
     sections = []
+    if mini_list:
+        mini_lines = [fmt_mini_line(i, m) for i, m in enumerate(mini_list, start=1)]
+        sections.append("**🤖 Active Mini Accounts (Remove First):**\n" + "\n".join(mini_lines))
+
     if red_members:
         red_lines = [
             f"{i}. **{m['name']}** ({m['role']}) {m['badge']} — {fmt_kick_score(m)} (`{m['tag']}`)"
@@ -1213,9 +1443,20 @@ def post_hold_kick_suggestion(roster, war_state, socials, trigger_name, trigger_
         ]
         sections.append("**🟠 Hold List Priority:**\n" + "\n".join(lines))
 
-    mode_label = "Lowest Medals + Social Priority (+50 IG / +100 DC) → Newest"
-    top_pick = red_members[0] if red_members else hold_members[0]
-    war_state["last_50_50_kicks"] = [top_pick["tag"]]
+    mode_label = "Active Minis First → Lowest Medals + Social Priority (+50 IG / +100 DC) → Newest"
+    if mini_list:
+        top_pick = mini_list[0]
+        war_state.pop("last_50_50_kicks", None)
+        embed_color = 0x9B59B6
+    elif red_members:
+        top_pick = red_members[0]
+        war_state["last_50_50_kicks"] = [top_pick["tag"]]
+        embed_color = 0xE74C3C
+    else:
+        top_pick = hold_members[0]
+        war_state["last_50_50_kicks"] = [top_pick["tag"]]
+        embed_color = 0xE67E22
+
     desc = (
         f"Clan is at **50/50** after **{trigger_name}** {trigger_action}.\n"
         f"**Sorting Rule:** {mode_label}\n"
@@ -1225,7 +1466,7 @@ def post_hold_kick_suggestion(roster, war_state, socials, trigger_name, trigger_
     send_discord_embed(
         title="⚖️ 50/50 Roster Optimization — Suggested Kick",
         description=desc,
-        color=0xE74C3C if red_members else 0xE67E22,
+        color=embed_color,
     )
 
 
@@ -2043,6 +2284,20 @@ def handle_manual_score(player_tag, raw_score):
 
     now_ist = datetime.now(IST)
     now_ist_str = now_ist.isoformat(timespec="seconds")
+    minis = load_minis()
+    if tag in minis:
+        label_note = f" ({minis[tag]})" if minis[tag] else ""
+        send_discord_embed(
+            title=f"🤖 Mini Account Ignored: {tag}",
+            description=(
+                f"`{tag}`{label_note} is listed in `data/minis.json`.\n"
+                f"Mini accounts are excluded from `/score` and roster tracking."
+            ),
+            color=0x9B59B6,
+            ping=False,
+        )
+        return
+
     roster = load_json(ROSTER_FILE, {})
     war_state = load_json(WAR_STATE_FILE, {})
     socials = load_json(SOCIALS_FILE, {})
@@ -2202,7 +2457,9 @@ def handle_manual_score(player_tag, raw_score):
     if status in ("Orange", "Green"):
         members_resp = api_get(f"/clans/{encode_tag(CLAN_TAG)}/members")
         if members_resp and members_resp.get("items"):
-            live_roster, live_count = build_live_roster_for_50_check(roster, members_resp, war_state)
+            live_roster, live_count, active_minis = build_live_roster_for_50_check(
+                roster, members_resp, war_state, minis=minis
+            )
             if live_count >= 50:
                 post_hold_kick_suggestion(
                     live_roster,
@@ -2211,6 +2468,7 @@ def handle_manual_score(player_tag, raw_score):
                     name,
                     trigger_action="was updated via `/score`",
                     live_member_count=live_count,
+                    active_minis=active_minis,
                 )
                 war_state_dirty = True
         elif len(roster) >= 50:
@@ -2322,6 +2580,7 @@ def handle_vet_applicant(player_tag, committed=False):
         return
 
     now_ist = datetime.now(IST)
+    minis = load_minis()
     roster = load_json(ROSTER_FILE, {})
     war_state = load_json(WAR_STATE_FILE, {})
     exit_history = load_json(EXIT_HISTORY_FILE, {})
@@ -2332,6 +2591,10 @@ def handle_vet_applicant(player_tag, committed=False):
     live_clan_tag = (player.get("clan") or {}).get("tag")
 
     in_clan_warning = None
+    mini_warning = None
+    if p_tag in minis:
+        label_note = f" — {minis[p_tag]}" if minis[p_tag] else ""
+        mini_warning = f"🤖 **Listed Mini Account** (`data/minis.json`{label_note}) — ignored automatically on join."
     exit_rec = exit_history.get(p_tag)
 
     if p_tag in roster:
@@ -2369,6 +2632,8 @@ def handle_vet_applicant(player_tag, committed=False):
         info_lines = []
         appeal_alert = False
 
+        if mini_warning:
+            info_lines.append(mini_warning)
         if in_clan_warning:
             warning_lines.append(in_clan_warning)
         if exit_rec:
@@ -2439,7 +2704,7 @@ def handle_vet_applicant(player_tag, committed=False):
         )
         return
 
-    extra_warnings = [in_clan_warning] if in_clan_warning else None
+    extra_warnings = [w for w in (mini_warning, in_clan_warning) if w] or None
     _, _, retry_needed, _ = vet_new_joiner(
         {"tag": p_tag, "name": p_name},
         war_start,
@@ -2524,7 +2789,7 @@ def handle_approve_joiner(player_tag, social_source="discord"):
 
         members_resp = api_get(f"/clans/{encode_tag(CLAN_TAG)}/members")
         if members_resp and members_resp.get("items"):
-            live_roster, live_count = build_live_roster_for_50_check(roster, members_resp, war_state)
+            live_roster, live_count, active_minis = build_live_roster_for_50_check(roster, members_resp, war_state)
             if live_count >= 50:
                 post_hold_kick_suggestion(
                     live_roster,
@@ -2533,6 +2798,7 @@ def handle_approve_joiner(player_tag, social_source="discord"):
                     name,
                     trigger_action="was approved via `#join-requests`",
                     live_member_count=live_count,
+                    active_minis=active_minis,
                 )
                 war_state_dirty = True
         elif len(roster) >= 50:
@@ -3043,6 +3309,7 @@ def main():
     socials = load_json(SOCIALS_FILE, {})
     departed = load_json(DEPARTED_FILE, {})
     exit_history = load_json(EXIT_HISTORY_FILE, {})
+    minis = load_minis(war_state)
 
     members_resp = api_get(f"/clans/{encode_tag(CLAN_TAG)}/members")
     race_resp = api_get(f"/clans/{encode_tag(CLAN_TAG)}/currentriverrace")
@@ -3050,8 +3317,14 @@ def main():
         print("Failed to fetch clan data. Exiting.")
         return
 
-    current_members = {m["tag"]: m for m in members_resp.get("items", [])}
+    all_current_members = {m["tag"]: m for m in members_resp.get("items", [])}
+    active_mini_members = {t: m for t, m in all_current_members.items() if t in minis}
+    current_members = {t: m for t, m in all_current_members.items() if t not in minis}
+    total_live_count = len(all_current_members)
     active_tags = set(current_members.keys())
+
+    # Silently strip any newly-added mini tags from tracked state before Step 1 / Step 3
+    cleanup_minis_from_state(minis, roster, departed, exit_history, war_state)
     first_run = len(roster) == 0
 
     for tag, m in current_members.items():
@@ -3353,6 +3626,17 @@ def main():
         if curr_period_type in WAR_PERIOD_TYPES:
             decks_today_map[p["tag"]] = p.get("decksUsedToday", 0)
             fame_map[p["tag"]] = p.get("fame", 0)
+
+    # 2b. Track active minis silently; ping after 2h in clan and repeat every 6h until removed
+    track_and_remind_minis(
+        active_mini_members,
+        minis,
+        war_state,
+        now_ist,
+        total_live_count,
+        curr_period_type,
+        decks_today_map,
+    )
 
     # 3. Archive players who left (7-day departed.json + 2-week read-only exit_history.json) + Exit alerts
     suppressed_kicks = (
@@ -3708,9 +3992,21 @@ def main():
                 try_vet_member(tag, m, exit_rec=exit_history.get(tag))
 
     # 5. Trigger 50/50 Hold-List Kick Suggestion if any qualifying joiner brought clan to 50/50
-    if qualifying_joiners and len(roster) >= 50:
-        post_hold_kick_suggestion(roster, war_state, socials, ", ".join(qualifying_joiners))
-    elif len(roster) < 50:
+    active_minis_for_50 = build_active_minis_list(
+        list(all_current_members.values()),
+        minis,
+        war_state,
+    )
+    if qualifying_joiners and total_live_count >= 50:
+        post_hold_kick_suggestion(
+            roster,
+            war_state,
+            socials,
+            ", ".join(qualifying_joiners),
+            live_member_count=total_live_count,
+            active_minis=active_minis_for_50,
+        )
+    elif total_live_count < 50:
         war_state.pop("last_50_50_kicks", None)
 
     # 6. On-demand live mid-day war report (/report)
@@ -3737,7 +4033,7 @@ def main():
     save_json(WAR_STATE_FILE, war_state)
     save_json(DEPARTED_FILE, departed)
     save_json(EXIT_HISTORY_FILE, exit_history)
-    print(f"Run complete at {now_ist_str}. Tracked {len(roster)} members.")
+    print(f"Run complete at {now_ist_str}. Tracked {len(roster)} members ({len(active_mini_members)} active minis ignored).")
 
 
 if __name__ == "__main__":
