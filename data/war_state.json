@@ -1668,6 +1668,10 @@
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
+      "#V9VUVURC2": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
       "#UGJLP2JU9": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
@@ -1708,13 +1712,17 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
+      "#CUG2QJ9PL": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
       "#P288888": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#CUG2QJ9PL": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
+      "#VYLR0YVCG": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
       },
       "#UP0QCVCGR": {
         "clan_tag": "#G0PCJCY8",
@@ -1760,10 +1768,6 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#R9V0PG2JV": {
-        "clan_tag": "#GJ0G9Q9",
-        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
-      },
       "#22P0URYCG": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
@@ -1773,6 +1777,10 @@
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
       "#8U20LCULP": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
+      },
+      "#R9V0PG2JV": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
@@ -1799,27 +1807,27 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 7500
+      "points": 8050
     },
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 1100
+      "points": 1400
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 10400
+      "points": 11400
     },
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 6950
+      "points": 7250
     },
     {
       "tag": "#GJ0G9Q9",
       "name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
-      "points": 4550
+      "points": 4950
     }
   ],
   "preapproved_joiners": {}
