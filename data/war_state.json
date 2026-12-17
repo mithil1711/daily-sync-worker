@@ -1640,6 +1640,10 @@
       }
     },
     "current_week_players": {
+      "#UGJLP2JU9": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
       "#8Q2JVUPR": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
@@ -1651,7 +1655,7 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 0
+      "points": 200
     },
     {
       "tag": "#LGCPCG8R",
@@ -1661,7 +1665,7 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 1200
+      "points": 1400
     },
     {
       "tag": "#G0PCJCY8",
