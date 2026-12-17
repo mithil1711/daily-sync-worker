@@ -1,8 +1,8 @@
 {
-  "period_index": 9,
-  "period_type": "training",
-  "day_start_ist": "2026-12-16T15:10:18+05:30",
-  "war_week_start_ist": "2026-12-10T15:10:20+05:30",
+  "period_index": 10,
+  "period_type": "warDay",
+  "day_start_ist": "2026-12-17T15:10:19+05:30",
+  "war_week_start_ist": "2026-12-17T15:10:19+05:30",
   "opponent_spy_cache": {
     "week_key": "1|#G0PCJCY8|#GJ0G9Q9|#LGCPCG8R|#PPVG8J0J",
     "incomplete": false,
@@ -1646,12 +1646,12 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 21775
+      "points": 0
     },
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 20625
+      "points": 0
     },
     {
       "tag": "#QVRR8VR2",
@@ -1661,17 +1661,13 @@
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 24875
+      "points": 0
     },
     {
       "tag": "#GJ0G9Q9",
       "name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
-      "points": 14550
+      "points": 0
     }
   ],
-  "preapproved_joiners": {},
-  "early_eow_section": 0,
-  "last_50_50_kicks": [
-    "#V9YCGV8QR"
-  ]
+  "preapproved_joiners": {}
 }
