@@ -1640,10 +1640,6 @@
       }
     },
     "current_week_players": {
-      "#CJ8RYVQU2": {
-        "clan_tag": "#PPVG8J0J",
-        "clan_name": "Battlefiel RD"
-      },
       "#PYGQJU20": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
@@ -1652,11 +1648,11 @@
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
-      "#8PUQGG0UQ": {
+      "#VPPC9UJ0J": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
-      "#VPPC9UJ0J": {
+      "#8PUQGG0UQ": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
@@ -1673,6 +1669,10 @@
         "clan_name": "Battlefiel RD"
       },
       "#J0Y9QQ89Y": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
+      "#CJ8RYVQU2": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
@@ -1816,6 +1816,10 @@
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
+      "#RRU0PQRLC": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
+      },
       "#8U20LCULP": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
@@ -1855,7 +1859,7 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 9825
+      "points": 10425
     },
     {
       "tag": "#LGCPCG8R",
@@ -1865,7 +1869,7 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 14000
+      "points": 15200
     },
     {
       "tag": "#G0PCJCY8",
@@ -1875,7 +1879,7 @@
     {
       "tag": "#GJ0G9Q9",
       "name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
-      "points": 6750
+      "points": 7250
     }
   ],
   "preapproved_joiners": {}
