@@ -1664,10 +1664,6 @@
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
-      "#2VRPUL28P": {
-        "clan_tag": "#PPVG8J0J",
-        "clan_name": "Battlefiel RD"
-      },
       "#V9VUVURC2": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
@@ -1701,6 +1697,10 @@
         "clan_name": "Battlefiel RD"
       },
       "#80QQ88JQ": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
+      "#2VRPUL28P": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
@@ -1968,10 +1968,6 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#CJJQ88Y9G": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
       "#YJUQJ9V9": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -1981,6 +1977,10 @@
         "clan_name": "Game of thrones"
       },
       "#VJL2RCG8L": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
+      "#CJJQ88Y9G": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -2203,7 +2203,7 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 15050
+      "points": 15250
     },
     {
       "tag": "#LGCPCG8R",
@@ -2218,7 +2218,7 @@
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 17625
+      "points": 17725
     },
     {
       "tag": "#GJ0G9Q9",
