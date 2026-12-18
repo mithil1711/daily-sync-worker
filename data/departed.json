@@ -18,7 +18,9 @@
     "last_war_actual_score": 0,
     "last_war_days": 3,
     "training_decks": 0,
-    "daily_decks": {},
+    "daily_decks": {
+      "1": 0
+    },
     "last_war_eligible_days": [
       1,
       2,
@@ -48,7 +50,9 @@
     "last_war_score": 733,
     "last_war_actual_score": 550,
     "last_war_days": 3,
-    "daily_decks": {},
+    "daily_decks": {
+      "1": 0
+    },
     "last_war_eligible_days": [
       1,
       2,
@@ -73,7 +77,9 @@
     "decks_today": 0,
     "decks_used": 0,
     "training_decks": 0,
-    "daily_decks": {},
+    "daily_decks": {
+      "1": 0
+    },
     "fame": 0,
     "status": "Red",
     "last_war_score": 0,
@@ -103,7 +109,9 @@
     "decks_today": 0,
     "decks_used": 0,
     "training_decks": 0,
-    "daily_decks": {},
+    "daily_decks": {
+      "1": 0
+    },
     "fame": 0,
     "status": "Red",
     "last_war_score": 667,
@@ -141,7 +149,9 @@
     "last_war_actual_score": 1800,
     "last_war_days": 3,
     "training_decks": 0,
-    "daily_decks": {},
+    "daily_decks": {
+      "1": 0
+    },
     "last_war_eligible_days": [
       1,
       2,
@@ -166,7 +176,9 @@
     "decks_today": 0,
     "decks_used": 0,
     "training_decks": 0,
-    "daily_decks": {},
+    "daily_decks": {
+      "1": 0
+    },
     "fame": 0,
     "status": "Pending",
     "last_war_score": null,
@@ -185,7 +197,9 @@
     "decks_today": 0,
     "decks_used": 0,
     "training_decks": 0,
-    "daily_decks": {},
+    "daily_decks": {
+      "1": 0
+    },
     "fame": 0,
     "status": "Pending",
     "last_war_score": null,
@@ -204,7 +218,9 @@
     "decks_today": 0,
     "decks_used": 0,
     "training_decks": 0,
-    "daily_decks": {},
+    "daily_decks": {
+      "1": 0
+    },
     "fame": 0,
     "status": "Pending",
     "last_war_score": null,
@@ -223,7 +239,9 @@
     "decks_today": 0,
     "decks_used": 0,
     "training_decks": 0,
-    "daily_decks": {},
+    "daily_decks": {
+      "1": 0
+    },
     "fame": 0,
     "status": "Red",
     "last_war_score": 0,
@@ -242,7 +260,9 @@
     "decks_today": 0,
     "decks_used": 0,
     "training_decks": 0,
-    "daily_decks": {},
+    "daily_decks": {
+      "1": 0
+    },
     "fame": 0,
     "status": "Red",
     "last_war_score": 0,
@@ -261,7 +281,9 @@
     "decks_today": 0,
     "decks_used": 0,
     "training_decks": 0,
-    "daily_decks": {},
+    "daily_decks": {
+      "1": 0
+    },
     "fame": 0,
     "status": "Red",
     "last_war_score": 0,
@@ -280,7 +302,9 @@
     "decks_today": 0,
     "decks_used": 0,
     "training_decks": 0,
-    "daily_decks": {},
+    "daily_decks": {
+      "1": 0
+    },
     "fame": 0,
     "status": "Red",
     "last_war_score": 775,
@@ -299,7 +323,9 @@
     "decks_today": 0,
     "decks_used": 0,
     "training_decks": 0,
-    "daily_decks": {},
+    "daily_decks": {
+      "1": 0
+    },
     "fame": 0,
     "status": "Red",
     "last_war_score": 450,
@@ -323,7 +349,9 @@
     "last_war_score": 933,
     "last_war_actual_score": 700,
     "last_war_days": 3,
-    "daily_decks": {},
+    "daily_decks": {
+      "1": 0
+    },
     "last_war_eligible_days": [
       1,
       2,
@@ -348,7 +376,9 @@
     "decks_today": 0,
     "decks_used": 0,
     "training_decks": 0,
-    "daily_decks": {},
+    "daily_decks": {
+      "1": 0
+    },
     "fame": 0,
     "status": "Red",
     "last_war_score": 40,
