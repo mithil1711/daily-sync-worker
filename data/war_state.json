@@ -1640,6 +1640,10 @@
       }
     },
     "current_week_players": {
+      "#GCVP22Y8U": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
       "#PYGQJU20": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
@@ -1649,10 +1653,6 @@
         "clan_name": "Battlefiel RD"
       },
       "#20VPP0YRUY": {
-        "clan_tag": "#PPVG8J0J",
-        "clan_name": "Battlefiel RD"
-      },
-      "#8RVLQ8V9Q": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
@@ -1693,6 +1693,10 @@
         "clan_name": "Battlefiel RD"
       },
       "#V9VUVURC2": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
+      "#8RVLQ8V9Q": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
@@ -1852,6 +1856,10 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
+      "#UU0JCYV0U": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
       "#VYLR0YVCG": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -2003,7 +2011,7 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 14575
+      "points": 15075
     },
     {
       "tag": "#LGCPCG8R",
@@ -2013,12 +2021,12 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 20100
+      "points": 20300
     },
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 13600
+      "points": 14000
     },
     {
       "tag": "#GJ0G9Q9",
