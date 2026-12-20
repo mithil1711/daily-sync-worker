@@ -1852,10 +1852,6 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#L9GUJPVC8": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
-      },
       "#UVL889V0Y": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1885,6 +1881,10 @@
         "clan_name": "poder mexicano"
       },
       "#QY2YGPGQR": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
+      "#L9GUJPVC8": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -2271,12 +2271,12 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 16600
+      "points": 16725
     },
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 10875
+      "points": 11375
     },
     {
       "tag": "#QVRR8VR2",
