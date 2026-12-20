@@ -911,5 +911,36 @@
     "appeal_approved": false,
     "summary": "Battle Day 3 (1h 5m after Day 2 reset \u2014 Day 2 EOD window) | Day 1: 0/4 | Day 2: 0/4 | Day 3: 0/4 | 0 medals (Red at Day 2) | Skipped Day 2",
     "instant_detected": false
+  },
+  "#VL2CLU8U0": {
+    "tag": "#VL2CLU8U0",
+    "name": "ALPHA",
+    "role": "elder",
+    "left_at": "2026-12-20T08:30:29+05:30",
+    "exit_cycle_week": "2026-12-17",
+    "appeal_war_week": "2026-12-17",
+    "appeal_war_week_label": "Dec 17 \u2013 Dec 21",
+    "appeal_days": [
+      2
+    ],
+    "appeal_days_label": "Battle Day 2",
+    "phase_type": "battle_day",
+    "phase_label": "Battle Day 3 (17h 20m after Day 2 reset \u2014 Day 2 EOD window)",
+    "exit_timing": "after_prev_day",
+    "eval_days": 2,
+    "avail_days": 2,
+    "actual_score": 1500,
+    "projected_score": 1500,
+    "was_projected": false,
+    "override_score": 1500,
+    "status_at_exit": "Green",
+    "day_breakdown": "Day 1: 4/4 | Day 2: 4/4 | Day 3: 0/4",
+    "skipped_last_day": false,
+    "was_excused": false,
+    "appeal_required": false,
+    "override_status": null,
+    "appeal_approved": false,
+    "summary": "Battle Day 3 (17h 20m after Day 2 reset \u2014 Day 2 EOD window) | Day 1: 4/4 | Day 2: 4/4 | Day 3: 0/4 | 1500 medals (Green at Day 2)",
+    "instant_detected": false
   }
 }

@@ -436,5 +436,41 @@
     },
     "last_war_excused_days": [],
     "left_at": "2026-12-19T16:15:22+05:30"
+  },
+  "#VL2CLU8U0": {
+    "name": "ALPHA",
+    "role": "elder",
+    "joined_at": "2026-11-25T18:08:10+05:30",
+    "last_seen": "2026-12-20T08:09:50+05:30",
+    "login_count": 3,
+    "decks_today": 0,
+    "decks_used": 8,
+    "status": "Green",
+    "last_war_score": 2933,
+    "decks_prev_days": 8,
+    "fame": 1500,
+    "boat_attacks": 0,
+    "prev_day_decks": 4,
+    "prev_day_logins": 3,
+    "last_login_counted_at": "2026-12-20T08:09:50+05:30",
+    "last_war_actual_score": 2200,
+    "last_war_days": 3,
+    "training_decks": 0,
+    "daily_decks": {
+      "1": 4,
+      "2": 4
+    },
+    "last_war_eligible_days": [
+      1,
+      2,
+      3
+    ],
+    "last_war_daily_decks": {
+      "1": 4,
+      "2": 4,
+      "3": 4
+    },
+    "last_war_excused_days": [],
+    "left_at": "2026-12-20T08:30:29+05:30"
   }
 }
