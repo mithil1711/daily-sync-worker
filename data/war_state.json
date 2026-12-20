@@ -1,7 +1,7 @@
 {
-  "period_index": 12,
+  "period_index": 13,
   "period_type": "warDay",
-  "day_start_ist": "2026-12-19T15:10:21+05:30",
+  "day_start_ist": "2026-12-20T15:10:23+05:30",
   "war_week_start_ist": "2026-12-17T15:10:19+05:30",
   "opponent_spy_cache": {
     "week_key": "1|#G0PCJCY8|#GJ0G9Q9|#LGCPCG8R|#PPVG8J0J",
@@ -2076,10 +2076,6 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#LYQ2L0CY9": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
       "#UYPG8G9Q9": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -2101,6 +2097,10 @@
         "clan_name": "Game of thrones"
       },
       "#V20Q9LQJV": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
+      "#LYQ2L0CY9": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -2255,28 +2255,36 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 20450
+      "points": 0
     },
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 15975
+      "points": 0
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 24250
+      "points": 300
     },
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 22900
+      "points": 0
     },
     {
       "tag": "#GJ0G9Q9",
       "name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
-      "points": 9000
+      "points": 0
     }
   ],
-  "preapproved_joiners": {}
+  "preapproved_joiners": {},
+  "mid_war_suggested_kicks": {
+    "section_index": 1,
+    "war_day": 3,
+    "tags": [
+      "#V9YCGV8QR",
+      "#9Y808V9Q"
+    ]
+  }
 }
