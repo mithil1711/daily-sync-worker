@@ -1,1 +1,34 @@
-{}
+{
+  "#V9YCGV8QR": {
+    "name": "joyal rCB",
+    "role": "member",
+    "joined_at": "2026-12-17T11:30:24+05:30",
+    "last_seen": "2026-12-20T10:58:16+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "daily_decks": {},
+    "fame": 0,
+    "status": "Red",
+    "last_war_score": 0,
+    "last_war_actual_score": 0,
+    "last_war_days": 4,
+    "last_war_eligible_days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "last_war_daily_decks": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    "last_war_excused_days": [],
+    "left_at": "2026-12-21T15:25:21+05:30"
+  }
+}
