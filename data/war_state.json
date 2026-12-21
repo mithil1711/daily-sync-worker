@@ -1836,10 +1836,6 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#UVUJURGRV": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
-      },
       "#VGCJCVCPG": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1853,6 +1849,10 @@
         "clan_name": "poder mexicano"
       },
       "#UVL889V0Y": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
+      "#UVUJURGRV": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -2276,7 +2276,7 @@
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 16150
+      "points": 16325
     },
     {
       "tag": "#QVRR8VR2",
