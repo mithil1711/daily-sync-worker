@@ -639,5 +639,39 @@
     "appeal_approved": false,
     "summary": "Training Day \u2014 Status: Red (0 medals)",
     "instant_detected": true
+  },
+  "#VVPQYPLVU": {
+    "tag": "#VVPQYPLVU",
+    "name": "Aaditya",
+    "role": "member",
+    "left_at": "2026-12-22T14:30:33+05:30",
+    "exit_cycle_week": "2026-12-24",
+    "appeal_war_week": "2026-12-17",
+    "appeal_war_week_label": "Dec 17 \u2013 Dec 21",
+    "appeal_days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "appeal_days_label": "Full War (All Battle Days)",
+    "phase_type": "training",
+    "phase_label": "Training Day",
+    "exit_timing": "post_war",
+    "eval_days": 4,
+    "avail_days": 4,
+    "actual_score": 350,
+    "projected_score": 350,
+    "was_projected": false,
+    "override_score": 350,
+    "status_at_exit": "Red",
+    "day_breakdown": "",
+    "skipped_last_day": false,
+    "was_excused": false,
+    "appeal_required": true,
+    "override_status": "Red",
+    "appeal_approved": false,
+    "summary": "Training Day \u2014 Status: Red (350 medals)",
+    "instant_detected": false
   }
 }
