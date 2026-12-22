@@ -1619,11 +1619,9 @@
     "training_decks": 0,
     "daily_decks": {},
     "fame": 0,
-    "status": "Pending",
-    "last_war_score": null,
+    "status": "Red",
+    "last_war_score": 200,
     "last_war_actual_score": null,
-    "last_war_days": 4,
-    "partial_score": 200,
-    "partial_decks": 1
+    "last_war_days": 4
   }
 }
