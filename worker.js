@@ -3,6 +3,12 @@ const MAX_WAR_MEDALS = 3600;
 const IST_OFFSET_MS = 5.5 * 3600 * 1000;
 const EXIT_HISTORY_MAX_MS = 14 * 24 * 3600 * 1000;
 const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const BATTLE_DAY_RANGES = {
+  1: { startDay: "Thu", endDay: "Fri", offset: 0 },
+  2: { startDay: "Fri", endDay: "Sat", offset: 1 },
+  3: { startDay: "Sat", endDay: "Sun", offset: 2 },
+  4: { startDay: "Sun", endDay: "Mon", offset: 3 },
+};
 
 export default {
   async fetch(request, env, ctx) {
@@ -141,10 +147,10 @@ export default {
                 description:
                   "Use this channel for **both** war excuses and war-kick appeals (for yourself or on behalf of an **Instagram** clan member):\n\n" +
                   "• **🛡️ Still in Clan (Avoid Kick):** Going to miss upcoming Battle Days, or already missed attacks in the current / previous war.\n" +
-                  "• **🔄 Kicked for Missing War (Mid-War or After Day 4):** Want to rejoin after a war kick? Submit your appeal here instead of `#join-requests`. Once a Co-Leader approves your card, simply send a join request in-game (72h Safe rejoin pass applied automatically).\n\n" +
+                  "• **🔄 Kicked for Missing War (Mid-War or After Day 4):** Want to rejoin after a war kick? Submit your appeal here instead of `#join-requests`. Once a Co-Leader approves your card, the bot recalculates your deck-adjusted score and grants a 72h rejoin pass if eligible (still-Red scores are blocked until `#join-requests` eligibility).\n\n" +
                   "**Before you submit:**\n" +
                   "• You must confirm the player will complete the clan's **minimum required war medals** next war week.\n" +
-                  "• Select the exact **War Week** and **Battle Day(s)** missed or to be missed, and explain the reason.\n" +
+                  "• Select the exact **War Week** and **Battle Day(s)** (each Battle Day runs ~3:30 PM to ~3:30 PM IST across two dates), and explain the reason.\n" +
                   "• Co-Leaders will tap **✅ Approve & Protect** or **❌ Reject** on the card.",
               },
             ],
@@ -312,13 +318,14 @@ export default {
         const source = normalizeSocialSource(customId.split(":")[1]);
         const selectedWeek = (interaction.data?.values || [])[0] || "";
         const weekLabel = formatWarWeekLabel(selectedWeek);
+        const dayOptions = getBattleDayOptions(selectedWeek);
         const proxyTag = source === "instagram" ? " *(Instagram Proxy)*" : "";
         return jsonResponse({
           type: 7,
           data: {
             content:
               `**Step 2 of 2${proxyTag} — War Week:** \`${weekLabel}\`\n` +
-              `**Select the Battle Day(s) missed or to be missed:** *(pick Full War for post-Day-4 kicks, or select multiple days)*`,
+              `**Select the Battle Day(s) missed or to be missed:** *(each Battle Day runs ~3:30 PM to ~3:30 PM IST across two dates — pick Full War for post-Day-4 kicks, or select multiple days)*`,
             components: [
               {
                 type: 1,
@@ -329,17 +336,7 @@ export default {
                     placeholder: "Choose Battle Day(s)...",
                     min_values: 1,
                     max_values: 5,
-                    options: [
-                      {
-                        label: "Full War / Post-War Kick (All 4 Days)",
-                        value: "1,2,3,4",
-                        description: "Missed full war, Day 3 early finish, or post-Day-4 kick appeal",
-                      },
-                      { label: "Battle Day 1 (Thursday)", value: "1" },
-                      { label: "Battle Day 2 (Friday)", value: "2" },
-                      { label: "Battle Day 3 (Saturday)", value: "3" },
-                      { label: "Battle Day 4 (Sunday)", value: "4" },
-                    ],
+                    options: dayOptions,
                   },
                 ],
               },
@@ -669,8 +666,8 @@ export default {
             }
             const footerText =
               source === "instagram"
-                ? "Queued in bot (Instagram social synced + excuse/72h Safe rejoin pass — check admin channel)."
-                : "Queued in bot (excuse applied or 72h Safe rejoin pass granted — check admin channel).";
+                ? "Queued in bot (Instagram social synced + deck-adjusted excuse/rejoin check — see admin channel)."
+                : "Queued in bot (deck-adjusted excuse/rejoin check — see admin channel).";
             await editOriginalInteraction(interaction, {
               embeds: [
                 {
@@ -746,8 +743,7 @@ export default {
         }
 
         const isIg = source === "instagram";
-        const dayNums = daysCsv.split(",").filter(Boolean);
-        const daysLabel = dayNums.length === 4 ? "All Battle Days (1–4)" : dayNums.map(d => `Battle Day ${d}`).join(", ");
+        const daysLabel = formatBattleDaysLabel(daysCsv);
         const weekLine = weekStr ? `**War Week:** ${formatWarWeekLabel(weekStr)}\n` : "";
         const reasonText = (fields.reason || "").trim();
 
@@ -762,7 +758,7 @@ export default {
             const proxySuffix = isIg ? " (IG Proxy)" : "";
             const cardTitle = (isKickAppeal ? "🔄 Missed War Kick Appeal" : "📝 Missed War Excuse / Appeal") + proxySuffix;
             const cardFooter = isKickAppeal
-              ? "Co-Leaders: Approving clears their exit record & grants a 72h Safe rejoin pass."
+              ? "Co-Leaders: Approving runs deck-adjusted score & safety checks (grants 72h pass if Green/Orange, blocks if still Red)."
               : "Co-Leaders: Tap Approve & Protect or Reject.";
             const submitterLines = isIg
               ? `**Submitted By (IG Proxy):** <@${userId}>\n**Social Source:** Instagram (\`[IG]\`)\n`
@@ -856,7 +852,7 @@ export default {
                   `👉 Please submit the appeal in **${APPEALS_CHANNEL}** instead by selecting:\n` +
                   `• **War Week:** \`${exitRec.appeal_war_week_label || "Relevant War Week"}\`\n` +
                   `• **Battle Day(s):** \`${exitRec.appeal_days_label || "Full War (All Battle Days)"}\`\n\n` +
-                  `*Once a Co-Leader approves the appeal there, a 72h Safe rejoin pass is applied automatically — no need to apply here again.*`,
+                  `*Once a Co-Leader approves the appeal there, the bot recalculates your score & grants a 72h rejoin pass if eligible — no need to apply here again.*`,
               });
               return;
             }
@@ -1086,6 +1082,56 @@ function formatWarWeekLabel(ymd) {
   return `${fmt(thu)} – ${fmt(mon)}`;
 }
 
+function getBattleDayOptions(ymd) {
+  const hasValidWeek = Boolean(ymd && /^\d{4}-\d{2}-\d{2}$/.test(ymd));
+  let baseThu = null;
+  if (hasValidWeek) {
+    const [y, m, d] = ymd.split("-").map(Number);
+    baseThu = new Date(Date.UTC(y, m - 1, d));
+  }
+  const fmtDate = dt => `${MONTH_NAMES[dt.getUTCMonth()]} ${String(dt.getUTCDate()).padStart(2, "0")}`;
+
+  const dayOpts = [1, 2, 3, 4].map(dayNum => {
+    const info = BATTLE_DAY_RANGES[dayNum];
+    let label = `Battle Day ${dayNum} (${info.startDay}–${info.endDay})`;
+    if (baseThu) {
+      const startDt = addUtcDays(baseThu, info.offset);
+      const endDt = addUtcDays(baseThu, info.offset + 1);
+      label = `Battle Day ${dayNum} (${info.startDay} ${fmtDate(startDt)} – ${info.endDay} ${fmtDate(endDt)})`;
+    }
+    return {
+      label,
+      value: String(dayNum),
+      description: `${info.startDay} ~3:30 PM → ${info.endDay} ~3:30 PM IST`,
+    };
+  });
+
+  return [
+    {
+      label: "Full War / Post-War Kick (All 4 Days)",
+      value: "1,2,3,4",
+      description: "Missed full war, Day 3 early finish, or post-Day-4 kick appeal",
+    },
+    ...dayOpts,
+  ];
+}
+
+function formatBattleDaysLabel(daysCsv) {
+  const dayNums = String(daysCsv || "")
+    .split(",")
+    .map(s => Number(s.trim()))
+    .filter(n => n >= 1 && n <= 4);
+  if (!dayNums.length || dayNums.length === 4) {
+    return "All Battle Days (1–4, Thu–Mon)";
+  }
+  return dayNums
+    .map(d => {
+      const info = BATTLE_DAY_RANGES[d];
+      return info ? `Battle Day ${d} (${info.startDay}–${info.endDay})` : `Battle Day ${d}`;
+    })
+    .join(", ");
+}
+
 function getWarWeekOptions() {
   const istNow = new Date(Date.now() + IST_OFFSET_MS);
   const day = istNow.getUTCDay(); // 0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat
@@ -1102,15 +1148,17 @@ function getWarWeekOptions() {
   };
 
   if (day === 1) {
-    // Monday: reset drifts around 3:18–3:45 PM IST; include ending war, upcoming war & 2-week history
+    // Monday: reset drifts around 3:18–3:45 PM IST; include ending war, upcoming war & full 2-week history
     const endedThu = addUtcDays(todayIst, -4);
     const upcomingThu = addUtcDays(todayIst, 3);
     const prevThu = addUtcDays(todayIst, -11);
     if (hour < 15) {
+      const twoWarsAgoThu = addUtcDays(todayIst, -18);
       return [
         makeOpt("Ending / Just-Ended War", endedThu, "Day 4 excuse, Day 3 early-finish, or kick appeal"),
+        makeOpt("Previous War", prevThu, "Appeal a kick from last week's war"),
+        makeOpt("2 Wars Ago", twoWarsAgoThu, "Appeal an earlier kick within 2 weeks"),
         makeOpt("Upcoming War", upcomingThu, "Advance excuse for this week's Battle Days"),
-        makeOpt("Previous War", prevThu, "Appeal a kick from the prior war week"),
       ];
     }
     const nextThu = addUtcDays(todayIst, 10);
