@@ -372,5 +372,24 @@
     "last_war_actual_score": null,
     "last_war_days": 4,
     "left_at": "2026-12-24T14:45:23+05:30"
+  },
+  "#PGPJL8RVY": {
+    "name": "\u1d00\u0274\u026a_\u1d07\u0280\u1d07\u0274",
+    "role": "member",
+    "joined_at": "2026-12-24T15:00:38+05:30",
+    "last_seen": "2026-12-24T14:46:29+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "daily_decks": {},
+    "fame": 0,
+    "status": "Red",
+    "last_war_score": 0,
+    "last_war_actual_score": null,
+    "last_war_days": 4,
+    "left_at": "2026-12-24T16:00:31+05:30"
   }
 }
