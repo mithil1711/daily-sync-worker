@@ -1589,7 +1589,12 @@
         "weeks_ago": 10
       }
     },
-    "current_week_players": {}
+    "current_week_players": {
+      "#U2VQQVJVG": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      }
+    }
   },
   "section_index": 2,
   "daily_standings": [
@@ -1611,7 +1616,7 @@
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 0
+      "points": 200
     },
     {
       "tag": "#GJ0G9Q9",
