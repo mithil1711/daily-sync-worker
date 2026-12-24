@@ -747,8 +747,6 @@ def build_exit_record(tag, info, war_state, now_ist, instant_detected=False):
             "eligible_days": saved_elig,
             "daily_decks": saved_daily,
             "excused_days": saved_excused,
-            "pre_war_score": info.get("prev_war_score"),
-            "pre_war_status": info.get("prev_war_status"),
             "actual_score": actual_score if actual_score is not None else score,
             "projected_score": score,
             "was_projected": False,
@@ -805,8 +803,6 @@ def build_exit_record(tag, info, war_state, now_ist, instant_detected=False):
             "eligible_days": saved_elig,
             "daily_decks": saved_daily,
             "excused_days": saved_excused,
-            "pre_war_score": info.get("prev_war_score"),
-            "pre_war_status": info.get("prev_war_status"),
             "actual_score": actual_score if actual_score is not None else score,
             "projected_score": score,
             "was_projected": False,
@@ -1149,7 +1145,6 @@ def calculate_appeal_projection(
     daily_decks,
     existing_excused_days,
     appeal_days,
-    pre_war_score=None,
     fallback_score=None,
     is_mid_war_exit=False,
 ):
@@ -1207,26 +1202,9 @@ def calculate_appeal_projection(
                 "is_mid_war_exit": is_mid_war_exit,
             }
 
-        # Responsible decks == 0 (Scenarios 1H / 2B-3): restore prior recalculated score if Orange/Green, else Green 1800
-        if pre_war_score is not None and pre_war_score >= KICK_THRESHOLD:
-            prior_status = classify_score(pre_war_score)[0]
-            return {
-                "mode": "zero_decks_prior",
-                "status": prior_status,
-                "score": pre_war_score,
-                "graded_score": pre_war_score,
-                "actual_score": actual_score,
-                "responsible_decks": 0,
-                "total_possible_decks": 16 if is_mid_war_exit else (eff_war_days * 4),
-                "war_days": eff_war_days,
-                "kick_thresh": KICK_THRESHOLD,
-                "safe_thresh": SAFE_THRESHOLD,
-                "merged_excused": merged_excused,
-                "merged_label": merged_label,
-                "is_mid_war_exit": is_mid_war_exit,
-            }
+        # Responsible decks == 0 (Choice B): 1-week Safe pass (Green 1800) until next EOW grades live
         return {
-            "mode": "zero_decks_default",
+            "mode": "zero_decks_safe",
             "status": "Green",
             "score": SAFE_THRESHOLD,
             "graded_score": SAFE_THRESHOLD,
@@ -1259,25 +1237,8 @@ def calculate_appeal_projection(
             "merged_label": merged_label,
             "is_mid_war_exit": is_mid_war_exit,
         }
-    if pre_war_score is not None and pre_war_score >= KICK_THRESHOLD:
-        prior_status = classify_score(pre_war_score)[0]
-        return {
-            "mode": "zero_decks_prior",
-            "status": prior_status,
-            "score": pre_war_score,
-            "graded_score": pre_war_score,
-            "actual_score": actual_score,
-            "responsible_decks": None,
-            "total_possible_decks": 16,
-            "war_days": eff_war_days,
-            "kick_thresh": KICK_THRESHOLD,
-            "safe_thresh": SAFE_THRESHOLD,
-            "merged_excused": merged_excused,
-            "merged_label": merged_label,
-            "is_mid_war_exit": is_mid_war_exit,
-        }
     return {
-        "mode": "zero_decks_default",
+        "mode": "zero_decks_safe",
         "status": "Green",
         "score": SAFE_THRESHOLD,
         "graded_score": SAFE_THRESHOLD,
@@ -2271,14 +2232,13 @@ def _grade_and_post_eow(
 
         snap_daily_decks = dict(snap.get("daily_decks") or info.get("daily_decks") or {})
         raw_ex_days = sorted({int(d) for d in (days_map.get(tag) or []) if 1 <= int(d) <= 4}) if tag in excused_set else []
-        applied_excused_days = sorted(set(raw_ex_days) & eligible_days)
-        is_full_excuse = bool(tag in excused_set and (not applied_excused_days or eligible_days.issubset(set(applied_excused_days))))
+        if tag in excused_set and not raw_ex_days:
+            applied_excused_days = sorted(eligible_days)
+        else:
+            applied_excused_days = sorted(set(raw_ex_days) & eligible_days)
 
-        if is_full_excuse:
-            responsible_decks = 0
-            graded_score = round(actual_medals * (total_war_days / avail_days))
-            normalized_4d = round(actual_medals * (4 / avail_days))
-        elif applied_excused_days:
+        is_full_excuse = False
+        if applied_excused_days:
             responsible_decks = 0
             for d in eligible_days:
                 if d in applied_excused_days:
@@ -2349,11 +2309,8 @@ def _grade_and_post_eow(
 
         line = f"• **{e['name']}** ({format_role(role)}) {e['badge']} (`{tag}`) — {score_str} ({e['decks']} decks){bracket_str}{ex_suffix}"
 
-        prev_recalc_score = roster[tag].get("last_war_score")
-        prev_recalc_status = roster[tag].get("status")
-        if prev_recalc_score is not None:
-            roster[tag]["prev_war_score"] = prev_recalc_score
-            roster[tag]["prev_war_status"] = prev_recalc_status
+        roster[tag].pop("prev_war_score", None)
+        roster[tag].pop("prev_war_status", None)
 
         roster[tag]["last_war_score"] = e["normalized_4d"]
         roster[tag]["last_war_actual_score"] = e["actual"]
@@ -2993,6 +2950,20 @@ def handle_approve_joiner(player_tag, social_source="discord"):
     if not tag.startswith("#"):
         tag = "#" + tag
 
+    minis = load_minis()
+    if tag in minis:
+        label_note = f" ({minis[tag]})" if minis[tag] else ""
+        send_discord_embed(
+            title=f"🤖 Mini Account Ignored: {tag}",
+            description=(
+                f"`{tag}`{label_note} is listed in `data/minis.json`.\n"
+                f"Mini accounts do not need `#join-requests` approval and are ignored automatically on join."
+            ),
+            color=0x9B59B6,
+            ping=False,
+        )
+        return
+
     now_ist = datetime.now(IST)
     now_ist_str = now_ist.isoformat(timespec="seconds")
     roster = load_json(ROSTER_FILE, {})
@@ -3114,6 +3085,20 @@ def handle_excuse_player(player_tag, days_str, war_week_str="", social_source="d
     tag = player_tag.strip().upper()
     if not tag.startswith("#"):
         tag = "#" + tag
+
+    minis = load_minis()
+    if tag in minis:
+        label_note = f" ({minis[tag]})" if minis[tag] else ""
+        send_discord_embed(
+            title=f"🤖 Mini Account Ignored: {tag}",
+            description=(
+                f"`{tag}`{label_note} is listed in `data/minis.json`.\n"
+                f"Mini accounts are excluded from war excuses, appeals, and roster tracking."
+            ),
+            color=0x9B59B6,
+            ping=False,
+        )
+        return
 
     days = sorted({
         int(d.strip())
@@ -3240,9 +3225,6 @@ def handle_excuse_player(player_tag, days_str, war_week_str="", social_source="d
             elig_d = ex_rec.get("eligible_days")
             daily_dk = ex_rec.get("daily_decks")
             ex_days = ex_rec.get("excused_days")
-            pre_sc = ex_rec.get("pre_war_score")
-            if pre_sc is None:
-                pre_sc = dep_rec.get("last_war_score")
             fb_sc = None
         else:
             actual_sc = ex_rec.get("actual_score")
@@ -3252,9 +3234,6 @@ def handle_excuse_player(player_tag, days_str, war_week_str="", social_source="d
             elig_d = ex_rec.get("eligible_days") or dep_rec.get("last_war_eligible_days") or list(range(1, war_d + 1))
             daily_dk = ex_rec.get("daily_decks") or dep_rec.get("last_war_daily_decks") or {}
             ex_days = ex_rec.get("excused_days") if "excused_days" in ex_rec else (dep_rec.get("last_war_excused_days") or [])
-            pre_sc = ex_rec.get("pre_war_score")
-            if pre_sc is None:
-                pre_sc = dep_rec.get("prev_war_score")
             fb_sc = ex_rec.get("projected_score")
             if fb_sc is None:
                 fb_sc = dep_rec.get("last_war_score")
@@ -3266,7 +3245,6 @@ def handle_excuse_player(player_tag, days_str, war_week_str="", social_source="d
             daily_decks=daily_dk,
             existing_excused_days=ex_days,
             appeal_days=days,
-            pre_war_score=pre_sc,
             fallback_score=fb_sc,
             is_mid_war_exit=is_mid_war,
         )
@@ -3290,14 +3268,20 @@ def handle_excuse_player(player_tag, days_str, war_week_str="", social_source="d
             norm_note = f" *(4-day eq: **{sc}**)*" if proj["war_days"] == 3 else ""
             return f"{act}→**{gr} medals** [{resp_d}/{tot_d} responsible decks]{norm_note} → **{st_badge}**"
         if mode == "same_active_war":
-            return f"Restored pre-war recalculated score (**{sc} medals**) → **{st_badge}** *(EOW will project this war)*"
+            return f"Restored pre-war score (**{sc} medals**) → **{st_badge}** *(EOW will project this war)*"
         if mode == "same_active_war_default":
-            return f"Defaulted to **{sc} medals** → **{st_badge}** *(no eligible prior score; EOW will project this war)*"
-        if mode == "zero_decks_prior":
-            return f"0 responsible decks — reassigned prior week's recalculated score (**{sc} medals**) → **{st_badge}**"
+            return f"1-week Safe pass (**{sc} medals**) → **{st_badge}** *(EOW will project this war)*"
         if mode == "fallback_prior":
             return f"Retained recorded score (**{sc} medals**) → **{st_badge}**"
-        return f"0 responsible decks (no eligible prior score) — defaulted to **{sc} medals** → **{st_badge}**"
+        return f"0 responsible decks — 1-week Safe pass (**{sc} medals**) → **{st_badge}**"
+
+    def get_exit_display_week_label():
+        ex_rec = exit_history.get(tag) or {}
+        ex_war_wk = ex_rec.get("appeal_war_week")
+        ex_war_lbl = ex_rec.get("appeal_war_week_label") or (fmt_war_week_label(ex_war_wk) if ex_war_wk else "")
+        if ex_war_wk and chosen_week_str and ex_war_wk != chosen_week_str:
+            return f"{ex_war_lbl} *(selected: {week_label})*"
+        return ex_war_lbl or week_label
 
     # Branch A: Recently kicked / left member appealing from outside the clan
     if not in_clan:
@@ -3306,6 +3290,7 @@ def handle_excuse_player(player_tag, days_str, war_week_str="", social_source="d
         assigned_score = proj["score"]
         outcome_line = format_outcome_line(proj)
         eff_days_label = proj.get("merged_label") or days_label
+        display_week_label = get_exit_display_week_label()
 
         # Scenario 1C: Recalculated score still Red -> block rejoin pass & show #join-requests eligibility date
         if assigned_status == "Red":
@@ -3318,7 +3303,7 @@ def handle_excuse_player(player_tag, days_str, war_week_str="", social_source="d
                 title=f"🚫 Kick Appeal Blocked — Projected Score Still Red: {name}",
                 description=(
                     f"**Player:** {name} {badge} (`{tag}`){proxy_note}\n"
-                    f"**Appealed War Week:** {week_label} ({eff_days_label})\n"
+                    f"**Appealed War Week:** {display_week_label} ({eff_days_label})\n"
                     f"**Deck-Adjusted Score:** {outcome_line} *(minimum **{proj['kick_thresh']}** required)*\n"
                     f"**Rejoin Pass:** ❌ **Blocked automatically** — exit history restriction remains active (no 72h pass granted).\n"
                     f"👉 Ask them to apply via **`#join-requests`** once eligible on **{eligible_label}**."
@@ -3422,7 +3407,7 @@ def handle_excuse_player(player_tag, days_str, war_week_str="", social_source="d
             title=embed_title,
             description=(
                 f"**Player:** {name} {badge} (`{tag}`){proxy_note}\n"
-                f"**Appealed War Week:** {week_label} ({eff_days_label})\n"
+                f"**Appealed War Week:** {display_week_label} ({eff_days_label})\n"
                 f"**Projected Rejoin Rating:** {outcome_line}\n"
                 f"**Rejoin Status:** Unappealed exit cleared + {status_emoji} **{assigned_status} ({assigned_score} medals)** auto-applied on rejoin for 72h.{extra_excuse_note}"
                 f"{safety_block}"
@@ -3441,6 +3426,7 @@ def handle_excuse_player(player_tag, days_str, war_week_str="", social_source="d
         assigned_score = proj["score"]
         outcome_line = format_outcome_line(proj)
         eff_days_label = proj.get("merged_label") or days_label
+        display_week_label = get_exit_display_week_label()
 
         if assigned_status == "Red":
             eligible_label = get_join_requests_eligible_label(
@@ -3452,7 +3438,7 @@ def handle_excuse_player(player_tag, days_str, war_week_str="", social_source="d
                 title=f"🚫 Kick Appeal Blocked — Projected Score Still Red: {name}",
                 description=(
                     f"**Player:** {name} {badge} (`{tag}`){proxy_note}\n"
-                    f"**Appealed War Week:** {week_label} ({eff_days_label})\n"
+                    f"**Appealed War Week:** {display_week_label} ({eff_days_label})\n"
                     f"**Deck-Adjusted Score:** {outcome_line} *(minimum **{proj['kick_thresh']}** required)*\n"
                     f"**Status:** ❌ **Blocked automatically** (player already rejoined in-game — please kick and ask them to apply via **`#join-requests`** once eligible on **{eligible_label}**)."
                 ),
@@ -3496,7 +3482,7 @@ def handle_excuse_player(player_tag, days_str, war_week_str="", social_source="d
                 title=f"🛡️ Kick Appeal Approved (Synced on Next Poll): {name}",
                 description=(
                     f"**Player:** {name} {badge} (`{tag}`){proxy_note}\n"
-                    f"**Appealed War Week:** {week_label} ({eff_days_label})\n"
+                    f"**Appealed War Week:** {display_week_label} ({eff_days_label})\n"
                     f"**Projected Rejoin Rating:** {outcome_line}\n"
                     f"**Roster Status:** Unappealed exit cleared + {status_emoji} **{assigned_status} ({assigned_score} medals)** will sync on the next poll."
                 ),
@@ -3565,7 +3551,6 @@ def handle_excuse_player(player_tag, days_str, war_week_str="", social_source="d
                 daily_decks=roster[tag].get("last_war_daily_decks") or {},
                 existing_excused_days=roster[tag].get("last_war_excused_days") or [],
                 appeal_days=days,
-                pre_war_score=roster[tag].get("prev_war_score"),
                 fallback_score=roster[tag].get("last_war_score"),
                 is_mid_war_exit=False,
             )
@@ -3606,14 +3591,11 @@ def handle_excuse_player(player_tag, days_str, war_week_str="", social_source="d
                     f"[{proj['responsible_decks']}/{proj['total_possible_decks']} responsible decks]{norm_note}"
                 )
                 title_txt = f"🛡️ Post-EOW Excuse Recalculated: {name}"
-            elif proj["mode"] == "zero_decks_prior":
-                detail_line = f"**0 Responsible Decks:** Reassigned prior week's recalculated score (**{final_4d} medals**)"
-                title_txt = f"🛡️ Post-EOW Excuse Approved: {name}"
             elif proj["mode"] == "fallback_prior":
                 detail_line = f"**Retained Score:** **{final_4d} medals**"
                 title_txt = f"🛡️ Post-EOW Excuse Approved: {name}"
             else:
-                detail_line = f"**0 Responsible Decks:** Defaulted to **{final_4d} medals** *(no eligible prior score)*"
+                detail_line = f"**0 Responsible Decks:** 1-week Safe pass (**{final_4d} medals**)"
                 title_txt = f"🛡️ Post-EOW Excuse Approved: {name}"
 
             send_discord_embed(
