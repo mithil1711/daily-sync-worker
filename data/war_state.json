@@ -1798,10 +1798,6 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#PRPG89JVL": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
-      },
       "#QGQ09GUYG": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1835,6 +1831,10 @@
         "clan_name": "poder mexicano"
       },
       "#R82G0GP2L": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
+      "#PRPG89JVL": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -2138,12 +2138,12 @@
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 20975
+      "points": 21075
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 26250
+      "points": 26750
     },
     {
       "tag": "#G0PCJCY8",
@@ -2156,5 +2156,13 @@
       "points": 12975
     }
   ],
-  "preapproved_joiners": {}
+  "preapproved_joiners": {},
+  "active_minis": {
+    "#89VR00QU": {
+      "name": "Kratos",
+      "joined_at": "2026-12-25T14:30:46+05:30",
+      "last_reminded_at": null,
+      "reminder_count": 0
+    }
+  }
 }
