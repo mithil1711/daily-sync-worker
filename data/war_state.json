@@ -1862,10 +1862,6 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#VQQVVGCJV": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
-      },
       "#U229UPR8G": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1882,6 +1878,10 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
+      "#VQQVVGCJV": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
       "#UJQRC8G8P": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1891,10 +1891,6 @@
         "clan_name": "poder mexicano"
       },
       "#9RUGRGLU8": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
-      "#8V9VCUU2L": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -1930,15 +1926,19 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
+      "#8PVRY0PCQ": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
+      "#8V9VCUU2L": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
       "#VVJ0YLPRG": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
       "#VYLR0YVCG": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
-      "#YJUQJ9V9": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -1963,6 +1963,10 @@
         "clan_name": "Game of thrones"
       },
       "#VRR2UCQGV": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
+      "#YJUQJ9V9": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -2178,17 +2182,17 @@
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 8525
+      "points": 8825
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 13700
+      "points": 13900
     },
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 18500
+      "points": 19500
     },
     {
       "tag": "#GJ0G9Q9",
