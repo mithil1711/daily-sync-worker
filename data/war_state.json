@@ -1590,6 +1590,10 @@
       }
     },
     "current_week_players": {
+      "#8RVLQ8V9Q": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
       "#CJ8RYVQU2": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
@@ -1746,11 +1750,15 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
+      "#P82QUY92R": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
       "#JJVU2L29J": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#GUVCP22JC": {
+      "#UL0Q00LG8": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -1787,6 +1795,10 @@
         "clan_name": "poder mexicano"
       },
       "#J2UCCLV2V": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
+      "#GUVCP22JC": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -1842,15 +1854,15 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#LYQ2L0CY9": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
       "#9RUGRGLU8": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
       "#8UGPJUPYR": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
+      "#LYQ2L0CY9": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -2061,22 +2073,22 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 20125
+      "points": 20225
     },
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 16125
+      "points": 17175
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 18700
+      "points": 19150
     },
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 20225
+      "points": 20325
     },
     {
       "tag": "#GJ0G9Q9",
