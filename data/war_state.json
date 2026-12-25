@@ -1738,6 +1738,10 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
+      "#YYPR9P89": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
       "#JGCGG2R98": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1914,10 +1918,6 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#VGVYQRVV9": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
       "#P00CRR0U": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -2034,6 +2034,10 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
+      "#VGVYQRVV9": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
       "#Q2GVRYJG2": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
@@ -2138,17 +2142,17 @@
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 21075
+      "points": 21200
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 26750
+      "points": 27350
     },
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 25575
+      "points": 25975
     },
     {
       "tag": "#GJ0G9Q9",
@@ -2158,9 +2162,9 @@
   ],
   "preapproved_joiners": {},
   "active_minis": {
-    "#89VR00QU": {
-      "name": "Kratos",
-      "joined_at": "2026-12-25T14:30:46+05:30",
+    "#U0YLJLJ0": {
+      "name": "prapul reddy",
+      "joined_at": "2026-12-25T14:45:39+05:30",
       "last_reminded_at": null,
       "reminder_count": 0
     }
