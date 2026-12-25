@@ -2151,7 +2151,7 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 28050
+      "points": 28450
     },
     {
       "tag": "#G0PCJCY8",
@@ -2164,13 +2164,5 @@
       "points": 12975
     }
   ],
-  "preapproved_joiners": {},
-  "active_minis": {
-    "#Y0UCLGYJP": {
-      "name": "Clasher",
-      "joined_at": "2026-12-25T15:00:38+05:30",
-      "last_reminded_at": null,
-      "reminder_count": 0
-    }
-  }
+  "preapproved_joiners": {}
 }
