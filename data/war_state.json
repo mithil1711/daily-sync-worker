@@ -1642,6 +1642,10 @@
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
+      "#9R8UJRQ82": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
       "#90C8R2P99": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
@@ -2137,7 +2141,7 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 20725
+      "points": 21275
     },
     {
       "tag": "#LGCPCG8R",
@@ -2147,7 +2151,7 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 27350
+      "points": 28050
     },
     {
       "tag": "#G0PCJCY8",
@@ -2162,9 +2166,9 @@
   ],
   "preapproved_joiners": {},
   "active_minis": {
-    "#U0YLJLJ0": {
-      "name": "prapul reddy",
-      "joined_at": "2026-12-25T14:45:39+05:30",
+    "#Y0UCLGYJP": {
+      "name": "Clasher",
+      "joined_at": "2026-12-25T15:00:38+05:30",
       "last_reminded_at": null,
       "reminder_count": 0
     }
