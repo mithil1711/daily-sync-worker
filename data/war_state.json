@@ -1758,6 +1758,10 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
+      "#UVUJURGRV": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
       "#2UPC2JV9L": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1853,6 +1857,10 @@
       "#LCGVVLJQ": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
+      },
+      "#UYPG8G9Q9": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
       },
       "#8V9VCUU2L": {
         "clan_tag": "#G0PCJCY8",
@@ -2094,7 +2102,7 @@
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 18275
+      "points": 18775
     },
     {
       "tag": "#QVRR8VR2",
@@ -2104,7 +2112,7 @@
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 22275
+      "points": 22475
     },
     {
       "tag": "#GJ0G9Q9",
