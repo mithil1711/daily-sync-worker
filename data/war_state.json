@@ -2018,7 +2018,7 @@
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
-      "#8CUVCC0V9": {
+      "#L9Y2QQ9VU": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
@@ -2035,6 +2035,14 @@
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
       "#R9V0PG2JV": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
+      },
+      "#8CUVCC0V9": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
+      },
+      "#YRYQYR20": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
@@ -2115,7 +2123,7 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 24800
+      "points": 25000
     },
     {
       "tag": "#G0PCJCY8",
@@ -2125,7 +2133,7 @@
     {
       "tag": "#GJ0G9Q9",
       "name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
-      "points": 11025
+      "points": 11875
     }
   ],
   "preapproved_joiners": {}
