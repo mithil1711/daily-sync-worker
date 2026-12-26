@@ -1735,5 +1735,23 @@
     "last_war_score": 1800,
     "last_war_actual_score": null,
     "last_war_days": 4
+  },
+  "#2PY8YJQ9R": {
+    "name": "Niraj",
+    "role": "member",
+    "joined_at": "2026-12-27T03:30:34+05:30",
+    "last_seen": "2026-12-27T03:20:15+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 0,
+    "decks_today": 2,
+    "decks_used": 2,
+    "training_decks": 0,
+    "daily_decks": {},
+    "fame": 500,
+    "status": "Pending",
+    "last_war_score": null,
+    "last_war_actual_score": null,
+    "last_war_days": 4
   }
 }
