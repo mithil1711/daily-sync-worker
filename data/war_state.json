@@ -1,7 +1,7 @@
 {
-  "period_index": 18,
+  "period_index": 19,
   "period_type": "warDay",
-  "day_start_ist": "2026-12-25T15:10:24+05:30",
+  "day_start_ist": "2026-12-26T15:10:20+05:30",
   "war_week_start_ist": "2026-12-24T15:10:22+05:30",
   "opponent_spy_cache": {
     "week_key": "2|#G0PCJCY8|#GJ0G9Q9|#LGCPCG8R|#PPVG8J0J",
@@ -2197,27 +2197,27 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 18400
+      "points": 0
     },
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 21125
+      "points": 0
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 27850
+      "points": 0
     },
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 24325
+      "points": 0
     },
     {
       "tag": "#GJ0G9Q9",
       "name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
-      "points": 10800
+      "points": 0
     }
   ],
   "preapproved_joiners": {}
