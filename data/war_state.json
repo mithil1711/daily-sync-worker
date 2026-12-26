@@ -1990,14 +1990,6 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#LYQ2L0CY9": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
-      "#CRV2R2U09": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
       "#2080RPJUU0": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -2026,10 +2018,6 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#V20Q9LQJV": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
       "#CJJQ88Y9G": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -2050,6 +2038,10 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
+      "#CRV2R2U09": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
       "#VGVYQRVV9": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -2066,6 +2058,10 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
+      "#V20Q9LQJV": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
       "#88UYQ822Q": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -2075,6 +2071,10 @@
         "clan_name": "Game of thrones"
       },
       "#8YP8CQJJG": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
+      "#LYQ2L0CY9": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -2174,11 +2174,11 @@
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
-      "#LYYVYRVP9": {
+      "#20JRYR8GU": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
-      "#20JRYR8GU": {
+      "#LYYVYRVP9": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
@@ -2215,17 +2215,17 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 4350
+      "points": 4550
     },
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 6850
+      "points": 7850
     },
     {
       "tag": "#GJ0G9Q9",
       "name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
-      "points": 6400
+      "points": 6500
     }
   ],
   "preapproved_joiners": {}
