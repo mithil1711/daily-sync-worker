@@ -1257,5 +1257,49 @@
     "appeal_approved": false,
     "summary": "Battle Day 1 (16h 57m after reset \u2014 Pre-War / Last War window) \u2014 Status: Red (0 medals, via /score)",
     "instant_detected": true
+  },
+  "#9Y808V9Q": {
+    "tag": "#9Y808V9Q",
+    "name": "pekka warrior",
+    "role": "elder",
+    "left_at": "2026-12-26T11:00:45+05:30",
+    "exit_cycle_week": "2026-12-24",
+    "appeal_war_week": "2026-12-24",
+    "appeal_war_week_label": "Dec 24 \u2013 Dec 28",
+    "appeal_days": [
+      1,
+      2
+    ],
+    "appeal_days_label": "Battle Day 1, Battle Day 2",
+    "phase_type": "battle_day",
+    "phase_label": "Battle Day 2 (current day)",
+    "exit_timing": "mid_current_day",
+    "war_days": 2,
+    "eval_days": 2,
+    "avail_days": 2,
+    "eligible_days": [
+      1,
+      2
+    ],
+    "daily_decks": {
+      "1": 0,
+      "2": 0
+    },
+    "excused_days": [],
+    "pre_war_score": 0,
+    "pre_war_status": "Red",
+    "actual_score": 0,
+    "projected_score": 0,
+    "was_projected": false,
+    "override_score": 0,
+    "status_at_exit": "Red",
+    "day_breakdown": "Day 1: 0/4 | Day 2: 0/4",
+    "skipped_last_day": true,
+    "was_excused": false,
+    "appeal_required": true,
+    "override_status": "Red",
+    "appeal_approved": false,
+    "summary": "Battle Day 2 (current day) | Day 1: 0/4 | Day 2: 0/4 | 0 medals (Red at Day 2) | Skipped Day 2",
+    "instant_detected": false
   }
 }
