@@ -1774,10 +1774,6 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#PPGYGLLLJ": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
-      },
       "#GUVCP22JC": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1799,6 +1795,10 @@
         "clan_name": "poder mexicano"
       },
       "#YR0GP090Q": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
+      "#PPGYGLLLJ": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -1922,10 +1922,6 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#2PQ88G0V0": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
       "#QP88UVVUV": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -1963,10 +1959,6 @@
         "clan_name": "Game of thrones"
       },
       "#YJUQJ9V9": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
-      "#VGVYQRVV9": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -2011,6 +2003,10 @@
         "clan_name": "Game of thrones"
       },
       "#U2VQQVJVG": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
+      "#2PQ88G0V0": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -2067,6 +2063,10 @@
         "clan_name": "Game of thrones"
       },
       "#PCYR0GPR": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
+      "#VGVYQRVV9": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -2202,22 +2202,22 @@
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 200
+      "points": 300
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 1600
+      "points": 1800
     },
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 1700
+      "points": 2800
     },
     {
       "tag": "#GJ0G9Q9",
       "name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
-      "points": 2750
+      "points": 2850
     }
   ],
   "preapproved_joiners": {}
