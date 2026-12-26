@@ -1750,11 +1750,11 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#V999VG9QY": {
+      "#88UV9R8R": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#88UV9R8R": {
+      "#V999VG9QY": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -2142,10 +2142,6 @@
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
-      "#20JRYR8GU": {
-        "clan_tag": "#GJ0G9Q9",
-        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
-      },
       "#UJ0GCGVCV": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
@@ -2185,6 +2181,10 @@
       "#8JQC8RLCG": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
+      },
+      "#20JRYR8GU": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       }
     }
   },
@@ -2198,12 +2198,12 @@
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 19325
+      "points": 19450
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 20000
+      "points": 20500
     },
     {
       "tag": "#G0PCJCY8",
@@ -2213,8 +2213,11 @@
     {
       "tag": "#GJ0G9Q9",
       "name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
-      "points": 8300
+      "points": 9100
     }
   ],
-  "preapproved_joiners": {}
+  "preapproved_joiners": {},
+  "last_50_50_kicks": [
+    "#9Y808V9Q"
+  ]
 }
