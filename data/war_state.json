@@ -2239,7 +2239,7 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 26575
+      "points": 27075
     },
     {
       "tag": "#G0PCJCY8",
@@ -2252,5 +2252,13 @@
       "points": 13550
     }
   ],
-  "preapproved_joiners": {}
+  "preapproved_joiners": {},
+  "active_minis": {
+    "#89VR00QU": {
+      "name": "Kratos",
+      "joined_at": "2026-12-27T14:30:27+05:30",
+      "last_reminded_at": null,
+      "reminder_count": 0
+    }
+  }
 }
