@@ -1610,10 +1610,6 @@
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
-      "#QP2G2L80Y": {
-        "clan_tag": "#PPVG8J0J",
-        "clan_name": "Battlefiel RD"
-      },
       "#JC9U0C809": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
@@ -1635,6 +1631,10 @@
         "clan_name": "Battlefiel RD"
       },
       "#8RVLQ8V9Q": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
+      "#QP2G2L80Y": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
@@ -2229,7 +2229,7 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 17000
+      "points": 17650
     },
     {
       "tag": "#LGCPCG8R",
@@ -2239,7 +2239,7 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 27675
+      "points": 28375
     },
     {
       "tag": "#G0PCJCY8",
@@ -2254,9 +2254,9 @@
   ],
   "preapproved_joiners": {},
   "active_minis": {
-    "#U0YLJLJ0": {
-      "name": "prapul reddy",
-      "joined_at": "2026-12-27T14:45:20+05:30",
+    "#Y0UCLGYJP": {
+      "name": "Clasher",
+      "joined_at": "2026-12-27T15:00:25+05:30",
       "last_reminded_at": null,
       "reminder_count": 0
     }
