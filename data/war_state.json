@@ -1770,10 +1770,6 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#YYPR9P89": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
-      },
       "#2UPC2JV9L": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1791,6 +1787,10 @@
         "clan_name": "poder mexicano"
       },
       "#UPUYYL0C": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
+      "#YYPR9P89": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -2234,12 +2234,12 @@
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 19225
+      "points": 19575
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 26375
+      "points": 26575
     },
     {
       "tag": "#G0PCJCY8",
