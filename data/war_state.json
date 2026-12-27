@@ -1638,10 +1638,6 @@
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
-      "#PYGQJU20": {
-        "clan_tag": "#PPVG8J0J",
-        "clan_name": "Battlefiel RD"
-      },
       "#JC2QUQC88": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
@@ -1659,6 +1655,10 @@
         "clan_name": "Battlefiel RD"
       },
       "#U2JCPULQ": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
+      "#PYGQJU20": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
@@ -2225,7 +2225,7 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 15000
+      "points": 15700
     },
     {
       "tag": "#LGCPCG8R",
@@ -2235,7 +2235,7 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 18775
+      "points": 18975
     },
     {
       "tag": "#G0PCJCY8",
