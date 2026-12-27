@@ -12,7 +12,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -47,7 +48,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -69,7 +71,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -91,7 +94,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -113,7 +117,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -135,7 +140,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -157,7 +163,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -179,7 +186,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -201,7 +209,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -223,7 +232,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -245,7 +255,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -267,7 +278,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -289,7 +301,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -311,7 +324,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -333,7 +347,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -355,7 +370,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -377,7 +393,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -399,7 +416,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -421,7 +439,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -443,7 +462,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -465,7 +485,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -487,7 +508,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -517,7 +539,8 @@
     "training_decks": 0,
     "daily_decks": {
       "1": 0,
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "last_war_eligible_days": [
       1,
@@ -546,7 +569,8 @@
     "decks_used": 0,
     "training_decks": 0,
     "daily_decks": {
-      "2": 0
+      "2": 0,
+      "3": 0
     },
     "fame": 0,
     "status": "Red",
@@ -560,23 +584,24 @@
     "role": "coLeader",
     "joined_at": "2026-11-25T18:08:10+05:30",
     "last_seen": "2026-12-27T13:28:56+05:30",
-    "login_count": 3,
-    "decks_today": 4,
+    "login_count": 0,
+    "decks_today": 0,
     "decks_used": 12,
     "status": "Orange",
     "last_war_score": 1000,
-    "decks_prev_days": 8,
+    "decks_prev_days": 12,
     "fame": 2250,
     "boat_attacks": 0,
     "prev_day_decks": 4,
     "prev_day_logins": 2,
-    "last_login_counted_at": "2026-12-27T13:28:56+05:30",
+    "last_login_counted_at": null,
     "last_war_actual_score": 1000,
     "last_war_days": 4,
     "training_decks": 0,
     "daily_decks": {
       "1": 4,
-      "2": 4
+      "2": 4,
+      "3": 4
     },
     "last_war_eligible_days": [
       1,
