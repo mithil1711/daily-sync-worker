@@ -1866,15 +1866,15 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#JJVYQUGPR": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
-      },
       "#P82QUY92R": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
       "#U229UPR8G": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
+      "#JJVYQUGPR": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -1962,10 +1962,6 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#8V9VCUU2L": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
       "#QP88UVVUV": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -2007,6 +2003,10 @@
         "clan_name": "Game of thrones"
       },
       "#UJLYV9RYP": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
+      "#8V9VCUU2L": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -2202,10 +2202,6 @@
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
-      "#Y99C2RQLL": {
-        "clan_tag": "#GJ0G9Q9",
-        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
-      },
       "#8JJYVRPY": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
@@ -2223,6 +2219,10 @@
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
       "#LYYVYRVP9": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
+      },
+      "#Y99C2RQLL": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
@@ -2246,22 +2246,22 @@
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 6675
+      "points": 6775
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 17550
+      "points": 17950
     },
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 13250
+      "points": 13850
     },
     {
       "tag": "#GJ0G9Q9",
       "name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
-      "points": 9150
+      "points": 9350
     }
   ],
   "preapproved_joiners": {},
