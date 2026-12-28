@@ -347,18 +347,32 @@ def get_current_cycle_thursday(war_state, now_ist):
     return now_ist.date() + timedelta(days=days_until_thu)
 
 
-def filter_valid_battles(battles):
+def get_player_team_entry(battle, player_tag=None):
+    """Return the queried player's own entry from battle['team'] (safe for 2v2 where player may be at team[1])."""
+    if not isinstance(battle, dict):
+        return None
+    team = battle.get("team")
+    if not isinstance(team, list) or not team:
+        return None
+    if player_tag:
+        target = normalize_tag(player_tag)
+        for entry in team:
+            if isinstance(entry, dict) and normalize_tag(entry.get("tag")) == target:
+                return entry
+        if len(team) == 1 and isinstance(team[0], dict) and not team[0].get("tag"):
+            return team[0]
+        return None
+    return team[0] if isinstance(team[0], dict) else None
+
+
+def filter_valid_battles(battles, player_tag=None):
     """Skip empty or malformed Supercell battlelog entries and return (valid_battles, skipped_count)."""
     if not isinstance(battles, list):
         return [], 0
     valid = []
     skipped = 0
     for b in battles:
-        if not isinstance(b, dict):
-            skipped += 1
-            continue
-        team = b.get("team")
-        if not isinstance(team, list) or not team or not isinstance(team[0], dict):
+        if get_player_team_entry(b, player_tag) is None:
             skipped += 1
             continue
         valid.append(b)
@@ -1393,7 +1407,7 @@ def refresh_opponent_spy_cache(race_resp, war_state):
     war_state["opponent_spy_cache"] = cache
 
 
-def check_today_war_decks_elsewhere(battles, war_state):
+def check_today_war_decks_elsewhere(battles, war_state, player_tag=None):
     """Return count of war decks used in another clan since today's Battle Day reset."""
     if not war_state or war_state.get("period_type") not in WAR_PERIOD_TYPES:
         return 0
@@ -1410,10 +1424,9 @@ def check_today_war_decks_elsewhere(battles, war_state):
         bt = parse_cr_time(b.get("battleTime"))
         if not bt or bt < day_start:
             continue
-        team = b.get("team")
-        if not isinstance(team, list) or not team or not isinstance(team[0], dict):
+        team_info = get_player_team_entry(b, player_tag)
+        if not team_info:
             continue
-        team_info = team[0]
         clan_tag = (team_info.get("clan") or {}).get("tag")
         if clan_tag == CLAN_TAG:
             continue
@@ -1437,12 +1450,10 @@ def check_opponent_spy(tag, battles, war_state):
             entry["reasons"].append(reason)
 
     for b in battles:
-        if not isinstance(b, dict):
+        team_info = get_player_team_entry(b, tag)
+        if not team_info:
             continue
-        team = b.get("team")
-        if not isinstance(team, list) or not team or not isinstance(team[0], dict):
-            continue
-        c_tag = (team[0].get("clan") or {}).get("tag")
+        c_tag = (team_info.get("clan") or {}).get("tag")
         if c_tag in opponents:
             add_match(c_tag, opponents[c_tag], "recent battlelog")
 
@@ -1477,8 +1488,8 @@ def run_joiner_safety_check(tag, war_state):
             "warning_lines": [],
         }
 
-    battles, skipped_battles = filter_valid_battles(raw_battles)
-    decks_elsewhere = check_today_war_decks_elsewhere(battles, war_state)
+    battles, skipped_battles = filter_valid_battles(raw_battles, tag)
+    decks_elsewhere = check_today_war_decks_elsewhere(battles, war_state, player_tag=tag)
     spy_alerts = check_opponent_spy(tag, battles, war_state)
 
     warning_lines = []
@@ -1746,7 +1757,7 @@ def vet_new_joiner(
     if raw_battles is None:
         return "Pending", None, True, None
 
-    battles, skipped_battles = filter_valid_battles(raw_battles)
+    battles, skipped_battles = filter_valid_battles(raw_battles, tag)
 
     badge, in_social = get_social_badge(tag, load_json(SOCIALS_FILE, {}))
     social_note = get_social_vetting_note(in_social)
@@ -1761,7 +1772,7 @@ def vet_new_joiner(
     if extra_warnings:
         warning_lines.extend(extra_warnings)
 
-    decks_elsewhere = check_today_war_decks_elsewhere(battles, war_state)
+    decks_elsewhere = check_today_war_decks_elsewhere(battles, war_state, player_tag=tag)
     if decks_elsewhere > 0:
         warning_lines.append(
             f"⚠️ **War Deck Alert:** Already used **{decks_elsewhere}/4** war deck(s) in another clan today!"
@@ -1794,12 +1805,15 @@ def vet_new_joiner(
     unclanned_window_battles = 0
 
     for b in battles:
+        team_info = get_player_team_entry(b, tag)
+        if not team_info:
+            continue
         bt = parse_cr_time(b.get("battleTime"))
         if bt:
             if oldest_bt is None or bt < oldest_bt:
                 oldest_bt = bt
             if war_start <= bt < war_end:
-                clan_info = b["team"][0].get("clan")
+                clan_info = team_info.get("clan")
                 if clan_info and clan_info.get("tag"):
                     c_tag = clan_info["tag"]
                     if c_tag not in war_window_clans:
@@ -2864,7 +2878,7 @@ def handle_vet_applicant(player_tag, committed=False):
             )
             return
 
-        battles, skipped_battles = filter_valid_battles(raw_battles)
+        battles, skipped_battles = filter_valid_battles(raw_battles, p_tag)
         skipped_note = (
             f"\nℹ️ **Battlelog Notice:** Skipped **{skipped_battles}** empty/malformed battle "
             f"{'entry' if skipped_battles == 1 else 'entries'} returned by Supercell."
@@ -2888,7 +2902,7 @@ def handle_vet_applicant(player_tag, committed=False):
             else:
                 info_lines.append(banner)
 
-        decks_elsewhere = check_today_war_decks_elsewhere(battles, war_state)
+        decks_elsewhere = check_today_war_decks_elsewhere(battles, war_state, player_tag=p_tag)
         if decks_elsewhere > 0:
             warning_lines.append(
                 f"⚠️ **War Deck Alert:** Already used **{decks_elsewhere}/4** war deck(s) in another clan today!"
