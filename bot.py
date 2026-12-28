@@ -714,6 +714,8 @@ def build_exit_record(tag, info, war_state, now_ist, instant_detected=False):
     excused_entry = ((war_state or {}).get("excused_players") or {}).get(tag)
     excused_same_sec = bool(excused_entry and excused_entry.get("section_index") == curr_sec)
     excused_days_set = set(excused_entry.get("days") or []) if excused_same_sec else set()
+    # True only if the player was graded by our clan's EOW (or seeded from our clan's war log on first_run)
+    has_clan_war_history = (info.get("last_war_actual_score") is not None) or bool(info.get("last_war_daily_decks"))
 
     if not is_active_battle:
         exit_status = info.get("status", "Pending")
@@ -725,7 +727,7 @@ def build_exit_record(tag, info, war_state, now_ist, instant_detected=False):
         saved_excused = list(info.get("last_war_excused_days") or [])
         appeal_week = cycle_thu_str if early_done else prev_thu_str
         phase_label = "Day 4 (After Day 3 Early Finish)" if early_done else "Training Day"
-        appeal_required = exit_status in ("Red", "Orange")
+        appeal_required = has_clan_war_history and exit_status in ("Red", "Orange")
         override_status = exit_status if appeal_required else None
         score_str = f"{score} medals" if score is not None else "Unvetted"
         return {
@@ -741,6 +743,7 @@ def build_exit_record(tag, info, war_state, now_ist, instant_detected=False):
             "phase_type": "day4_early_finish" if early_done else "training",
             "phase_label": phase_label,
             "exit_timing": "post_war",
+            "has_clan_war_history": has_clan_war_history,
             "war_days": war_days,
             "eval_days": war_days,
             "avail_days": len(saved_elig) if saved_elig else war_days,
@@ -781,7 +784,7 @@ def build_exit_record(tag, info, war_state, now_ist, instant_detected=False):
         hrs_int = int(hours_into_day)
         mins_int = int((hours_into_day - hrs_int) * 60)
         phase_label = f"Battle Day 1 ({hrs_int}h {mins_int}m after reset — Pre-War / Last War window)"
-        appeal_required = exit_status in ("Red", "Orange")
+        appeal_required = has_clan_war_history and exit_status in ("Red", "Orange")
         override_status = exit_status if appeal_required else None
         score_str = f"{score} medals" if score is not None else "Unvetted"
         return {
@@ -797,6 +800,7 @@ def build_exit_record(tag, info, war_state, now_ist, instant_detected=False):
             "phase_type": "battle_day1_early",
             "phase_label": phase_label,
             "exit_timing": "pre_war_window",
+            "has_clan_war_history": has_clan_war_history,
             "war_days": war_days,
             "eval_days": war_days,
             "avail_days": len(saved_elig) if saved_elig else war_days,
@@ -847,7 +851,20 @@ def build_exit_record(tag, info, war_state, now_ist, instant_detected=False):
     avail_days = len(eligible_days)
 
     actual_medals = info.get("fame", 0)
-    if avail_days == 0:
+    # Fresh Red joiner kicked on the same Battle Day they joined with 0 attacks/fame (vetting kick, no war slot used)
+    is_vetting_kick_same_day = bool(
+        not has_clan_war_history
+        and info.get("status") == "Red"
+        and info.get("decks_used", 0) == 0
+        and decks_today == 0
+        and actual_medals == 0
+        and exit_timing == "mid_current_day"
+        and joined_dt is not None
+        and day_start is not None
+        and joined_dt >= day_start
+    )
+
+    if avail_days == 0 or is_vetting_kick_same_day:
         base_status = info.get("status", "Pending")
         base_score = info.get("last_war_score")
         projected_score = base_score
@@ -887,7 +904,13 @@ def build_exit_record(tag, info, war_state, now_ist, instant_detected=False):
                     skipped_days.append(d)
         else:
             breakdown_parts.append(f"Day {d}: {decks_today}/4")
-            if exit_timing == "mid_current_day" and d in eligible_days and decks_today < 4 and d not in excused_days_set:
+            if (
+                not is_vetting_kick_same_day
+                and exit_timing == "mid_current_day"
+                and d in eligible_days
+                and decks_today < 4
+                and d not in excused_days_set
+            ):
                 skipped_days.append(d)
     day_breakdown = " | ".join(breakdown_parts)
 
@@ -905,11 +928,11 @@ def build_exit_record(tag, info, war_state, now_ist, instant_detected=False):
         else ", ".join(f"Battle Day {d}" for d in skipped_days)
     )
 
-    if was_excused_for_exit:
+    if was_excused_for_exit or is_vetting_kick_same_day:
         appeal_required = False
         override_status = None
     elif avail_days == 0:
-        appeal_required = score_status in ("Red", "Orange")
+        appeal_required = has_clan_war_history and score_status in ("Red", "Orange")
         override_status = score_status if appeal_required else None
     else:
         appeal_required = (score_status != "Green") or skipped_last_day
@@ -920,7 +943,9 @@ def build_exit_record(tag, info, war_state, now_ist, instant_detected=False):
         else:
             override_status = None
 
-    if avail_days == 0:
+    if is_vetting_kick_same_day:
+        score_desc = f"Vetting kick (no war played) — Status: {score_status}"
+    elif avail_days == 0:
         score_desc = f"Joined late — Pre-war Status: {score_status}"
     elif was_projected:
         score_desc = f"{actual_medals}→{projected_score} medals [{avail_days}/{eval_days}d] ({score_status})"
@@ -951,6 +976,7 @@ def build_exit_record(tag, info, war_state, now_ist, instant_detected=False):
         "phase_type": "battle_day",
         "phase_label": phase_label,
         "exit_timing": exit_timing,
+        "has_clan_war_history": has_clan_war_history,
         "war_days": eval_days,
         "eval_days": eval_days,
         "avail_days": avail_days,
@@ -979,6 +1005,7 @@ def apply_manual_score_to_exit_record(exit_rec, score, status):
     """Backfill a manually entered /score into an exit_history record for a Pending leaver."""
     if not exit_rec:
         return
+    has_clan_war_history = exit_rec.get("has_clan_war_history", True)
     phase_type = exit_rec.get("phase_type")
     if phase_type in ("training", "day4_early_finish", "battle_day1_early") or exit_rec.get("avail_days", 0) == 0:
         exit_rec["status_at_exit"] = status
@@ -986,7 +1013,7 @@ def apply_manual_score_to_exit_record(exit_rec, score, status):
         exit_rec["projected_score"] = score
         exit_rec["was_projected"] = False
         exit_rec["override_score"] = score
-        if not exit_rec.get("was_excused"):
+        if not exit_rec.get("was_excused") and has_clan_war_history:
             exit_rec["appeal_required"] = status in ("Red", "Orange")
             exit_rec["override_status"] = status if status in ("Red", "Orange") else None
         phase_label = exit_rec.get("phase_label", "Post-War")
@@ -994,21 +1021,18 @@ def apply_manual_score_to_exit_record(exit_rec, score, status):
         return
 
     if not exit_rec.get("was_excused"):
-        if status == "Red":
-            exit_rec["appeal_required"] = True
-            exit_rec["override_status"] = "Red"
-            exit_rec["override_score"] = min(exit_rec.get("override_score", score), score)
-            if exit_rec.get("status_at_exit") == "Pending":
-                exit_rec["status_at_exit"] = "Red"
-        elif status == "Orange":
-            exit_rec["appeal_required"] = True
-            if exit_rec.get("override_status") != "Red":
-                exit_rec["override_status"] = "Orange"
+        if has_clan_war_history:
+            if status == "Red":
+                exit_rec["appeal_required"] = True
+                exit_rec["override_status"] = "Red"
                 exit_rec["override_score"] = min(exit_rec.get("override_score", score), score)
-            if exit_rec.get("status_at_exit") == "Pending":
-                exit_rec["status_at_exit"] = "Orange"
-        elif exit_rec.get("status_at_exit") == "Pending":
-            exit_rec["status_at_exit"] = "Green"
+            elif status == "Orange":
+                exit_rec["appeal_required"] = True
+                if exit_rec.get("override_status") != "Red":
+                    exit_rec["override_status"] = "Orange"
+                    exit_rec["override_score"] = min(exit_rec.get("override_score", score), score)
+        if exit_rec.get("status_at_exit") == "Pending":
+            exit_rec["status_at_exit"] = status
 
 
 def send_pending_exit_alert(tag, archived, exit_rec, socials):
@@ -1293,8 +1317,9 @@ def format_exit_history_banner(rec, mode="vet"):
 
     approved_note = " *(Appeal approved)*" if rec.get("appeal_approved") else ""
     excused_note = " *(Excused)*" if rec.get("was_excused") else ""
+    no_war_note = " *(No clan war played)*" if (rec.get("has_clan_war_history") is False and not rec.get("appeal_required")) else ""
     return (
-        f"ℹ️ **Previous Clan Member{approved_note}{excused_note}:** Left {left_str} "
+        f"ℹ️ **Previous Clan Member{approved_note}{excused_note}{no_war_note}:** Left {left_str} "
         f"({rec.get('phase_label', 'Unknown')} — {status_emoji} {rec.get('status_at_exit', 'Green')}, {score_line})"
         + (f" | {rec['day_breakdown']}" if rec.get("day_breakdown") else "")
     )
