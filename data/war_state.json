@@ -1658,10 +1658,6 @@
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
-      "#RP20LRCY": {
-        "clan_tag": "#PPVG8J0J",
-        "clan_name": "Battlefiel RD"
-      },
       "#P02Y0QPL2": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
@@ -1671,6 +1667,10 @@
         "clan_name": "Battlefiel RD"
       },
       "#9R8UJRQ82": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
+      "#RP20LRCY": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
@@ -2245,7 +2245,7 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 14950
+      "points": 15350
     },
     {
       "tag": "#LGCPCG8R",
