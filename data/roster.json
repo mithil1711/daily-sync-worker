@@ -1606,5 +1606,23 @@
     "last_war_score": null,
     "last_war_actual_score": null,
     "last_war_days": 4
+  },
+  "#VL22LPVUG": {
+    "name": "D\u00c0RK^\u00d7^crimson",
+    "role": "member",
+    "joined_at": "2026-12-28T17:15:19+05:30",
+    "last_seen": "2026-12-28T17:04:30+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "daily_decks": {},
+    "fame": 0,
+    "status": "Pending",
+    "last_war_score": null,
+    "last_war_actual_score": null,
+    "last_war_days": 4
   }
 }
