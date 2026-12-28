@@ -1602,8 +1602,8 @@
     "training_decks": 0,
     "daily_decks": {},
     "fame": 0,
-    "status": "Red",
-    "last_war_score": 570,
+    "status": "Green",
+    "last_war_score": 1800,
     "last_war_actual_score": null,
     "last_war_days": 4
   }
