@@ -1966,10 +1966,6 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#QP88UVVUV": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
       "#VJL2RCG8L": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -1979,6 +1975,10 @@
         "clan_name": "Game of thrones"
       },
       "#VGVYQRVV9": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
+      "#QP88UVVUV": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -2268,7 +2268,7 @@
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 20200
+      "points": 20500
     },
     {
       "tag": "#GJ0G9Q9",
