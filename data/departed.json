@@ -290,5 +290,24 @@
     },
     "last_war_excused_days": [],
     "left_at": "2026-12-29T11:00:36+05:30"
+  },
+  "#2220G8UCGU": {
+    "name": "rivalso",
+    "role": "member",
+    "joined_at": "2026-12-29T11:15:20+05:30",
+    "last_seen": "2026-12-29T11:12:57+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "daily_decks": {},
+    "fame": 0,
+    "status": "Red",
+    "last_war_score": 0,
+    "last_war_actual_score": null,
+    "last_war_days": 4,
+    "left_at": "2026-12-29T11:30:31+05:30"
   }
 }
