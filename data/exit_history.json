@@ -1783,5 +1783,49 @@
     "appeal_approved": false,
     "summary": "Training Day \u2014 Status: Orange (1200 medals)",
     "instant_detected": false
+  },
+  "#CUVJ0QR88": {
+    "tag": "#CUVJ0QR88",
+    "name": "WhiteShadow \u30b7",
+    "role": "member",
+    "left_at": "2026-12-30T00:30:31+05:30",
+    "exit_cycle_week": "2026-12-31",
+    "appeal_war_week": "2026-12-24",
+    "appeal_war_week_label": "Dec 24 \u2013 Dec 28",
+    "appeal_days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "appeal_days_label": "Full War (All Battle Days)",
+    "phase_type": "training",
+    "phase_label": "Training Day",
+    "exit_timing": "post_war",
+    "has_clan_war_history": false,
+    "war_days": 4,
+    "eval_days": 4,
+    "avail_days": 4,
+    "eligible_days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "daily_decks": {},
+    "excused_days": [],
+    "actual_score": 0,
+    "projected_score": 0,
+    "was_projected": false,
+    "override_score": 0,
+    "status_at_exit": "Red",
+    "day_breakdown": "",
+    "skipped_last_day": false,
+    "was_excused": false,
+    "appeal_required": false,
+    "override_status": null,
+    "appeal_approved": false,
+    "summary": "Training Day \u2014 Status: Red (0 medals)",
+    "instant_detected": false
   }
 }
