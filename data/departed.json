@@ -255,5 +255,40 @@
     "last_war_actual_score": null,
     "last_war_days": 4,
     "left_at": "2026-12-29T09:00:28+05:30"
+  },
+  "#VJYPYJ288": {
+    "name": "DexTer15",
+    "role": "member",
+    "joined_at": "2026-11-25T18:08:10+05:30",
+    "last_seen": "2026-12-28T17:50:43+05:30",
+    "login_count": 1,
+    "decks_today": 0,
+    "decks_used": 0,
+    "status": "Orange",
+    "last_war_score": 1400,
+    "decks_prev_days": 0,
+    "fame": 0,
+    "boat_attacks": 0,
+    "prev_day_decks": 4,
+    "prev_day_logins": 5,
+    "last_login_counted_at": "2026-12-28T17:50:43+05:30",
+    "last_war_actual_score": 1400,
+    "last_war_days": 4,
+    "training_decks": 0,
+    "daily_decks": {},
+    "last_war_eligible_days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "last_war_daily_decks": {
+      "1": 4,
+      "2": 0,
+      "3": 1,
+      "4": 4
+    },
+    "last_war_excused_days": [],
+    "left_at": "2026-12-29T11:00:36+05:30"
   }
 }
