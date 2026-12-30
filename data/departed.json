@@ -458,5 +458,24 @@
     "last_war_actual_score": null,
     "last_war_days": 4,
     "left_at": "2026-12-30T10:30:32+05:30"
+  },
+  "#QJGUQCP80": {
+    "name": "<c9>Rishavfr",
+    "role": "member",
+    "joined_at": "2026-12-30T10:30:32+05:30",
+    "last_seen": "2026-12-30T10:24:58+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "daily_decks": {},
+    "fame": 0,
+    "status": "Red",
+    "last_war_score": 100,
+    "last_war_actual_score": null,
+    "last_war_days": 4,
+    "left_at": "2026-12-30T10:45:18+05:30"
   }
 }
