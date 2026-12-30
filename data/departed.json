@@ -385,5 +385,24 @@
     "last_war_actual_score": null,
     "last_war_days": 4,
     "left_at": "2026-12-30T00:30:31+05:30"
+  },
+  "#CVPPVPGPR": {
+    "name": "rn the warrior",
+    "role": "member",
+    "joined_at": "2026-12-30T03:15:21+05:30",
+    "last_seen": "2026-12-30T03:04:52+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "daily_decks": {},
+    "fame": 0,
+    "status": "Red",
+    "last_war_score": 85,
+    "last_war_actual_score": null,
+    "last_war_days": 4,
+    "left_at": "2026-12-30T08:15:22+05:30"
   }
 }
