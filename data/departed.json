@@ -683,5 +683,24 @@
     "last_war_actual_score": null,
     "last_war_days": 4,
     "left_at": "2026-12-31T14:30:27+05:30"
+  },
+  "#VJG2QPUU9": {
+    "name": "BABATILLU",
+    "role": "member",
+    "joined_at": "2026-12-31T15:00:24+05:30",
+    "last_seen": "2026-12-31T14:47:09+05:30",
+    "login_count": 0,
+    "last_login_counted_at": null,
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "daily_decks": {},
+    "fame": 0,
+    "status": "Red",
+    "last_war_score": 0,
+    "last_war_actual_score": null,
+    "last_war_days": 4,
+    "left_at": "2026-12-31T15:05:19+05:30"
   }
 }
