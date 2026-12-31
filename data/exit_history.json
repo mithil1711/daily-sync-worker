@@ -2498,5 +2498,49 @@
     "appeal_approved": false,
     "summary": "Training Day \u2014 Status: Red (0 medals)",
     "instant_detected": false
+  },
+  "#GVJP8PULL": {
+    "tag": "#GVJP8PULL",
+    "name": "MISHAAL SUGUL",
+    "role": "member",
+    "left_at": "2026-12-31T16:30:48+05:30",
+    "exit_cycle_week": "2026-12-31",
+    "appeal_war_week": "2026-12-24",
+    "appeal_war_week_label": "Dec 24 \u2013 Dec 28",
+    "appeal_days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "appeal_days_label": "Full War (All Battle Days)",
+    "phase_type": "battle_day1_early",
+    "phase_label": "Battle Day 1 (1h 20m after reset \u2014 Pre-War / Last War window)",
+    "exit_timing": "pre_war_window",
+    "has_clan_war_history": false,
+    "war_days": 4,
+    "eval_days": 4,
+    "avail_days": 4,
+    "eligible_days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "daily_decks": {},
+    "excused_days": [],
+    "actual_score": 60,
+    "projected_score": 60,
+    "was_projected": false,
+    "override_score": 60,
+    "status_at_exit": "Red",
+    "day_breakdown": "Day 1: 0/4",
+    "skipped_last_day": false,
+    "was_excused": false,
+    "appeal_required": false,
+    "override_status": null,
+    "appeal_approved": false,
+    "summary": "Battle Day 1 (1h 20m after reset \u2014 Pre-War / Last War window) \u2014 Pre-War Status: Red (60 medals)",
+    "instant_detected": false
   }
 }
