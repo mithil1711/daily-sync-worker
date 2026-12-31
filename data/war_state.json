@@ -1703,10 +1703,6 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#208LQU8JVG": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
       "#G8UPCPJ": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -1748,6 +1744,10 @@
         "clan_name": "Game of thrones"
       },
       "#209CU0CVJ0": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
+      "#208LQU8JVG": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -1800,12 +1800,12 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 9950
+      "points": 10550
     },
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 11150
+      "points": 11450
     },
     {
       "tag": "#GJ0G9Q9",
