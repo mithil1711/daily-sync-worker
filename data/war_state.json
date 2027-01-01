@@ -1943,6 +1943,10 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
+      "#VVJ0YLPRG": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
       "#VUJJ902C": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -2067,6 +2071,10 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
+      "#UJ0GCGVCV": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
+      },
       "#V0UPRRYUQ": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
@@ -2140,24 +2148,24 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 27650
+      "points": 28450
     },
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 27400
+      "points": 27900
     },
     {
       "tag": "#GJ0G9Q9",
       "name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
-      "points": 8050
+      "points": 8150
     }
   ],
   "preapproved_joiners": {},
   "active_minis": {
-    "#89VR00QU": {
-      "name": "Kratos",
-      "joined_at": "2027-01-01T14:00:22+05:30",
+    "#Y0UCLGYJP": {
+      "name": "Clasher",
+      "joined_at": "2027-01-01T14:15:20+05:30",
       "last_reminded_at": null,
       "reminder_count": 0
     }
