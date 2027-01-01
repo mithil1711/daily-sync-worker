@@ -1675,10 +1675,6 @@
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
-      "#JC9U0C809": {
-        "clan_tag": "#PPVG8J0J",
-        "clan_name": "Battlefiel RD"
-      },
       "#GR9CQRRV": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
@@ -1736,6 +1732,10 @@
         "clan_name": "Battlefiel RD"
       },
       "#VPPC9UJ0J": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
+      "#JC9U0C809": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
@@ -1823,10 +1823,6 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#GUVCP22JC": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
-      },
       "#VQQVVGCJV": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1836,10 +1832,6 @@
         "clan_name": "poder mexicano"
       },
       "#L9GYVC0RR": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
-      },
-      "#UVUJURGRV": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -1868,6 +1860,10 @@
         "clan_name": "poder mexicano"
       },
       "#PRPG89JVL": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
+      "#GUVCP22JC": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -1904,6 +1900,10 @@
         "clan_name": "poder mexicano"
       },
       "#L9GUJPVC8": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
+      "#UVUJURGRV": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -2158,17 +2158,17 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 25800
+      "points": 26500
     },
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 26050
+      "points": 26650
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 47450
+      "points": 47850
     },
     {
       "tag": "#G0PCJCY8",
