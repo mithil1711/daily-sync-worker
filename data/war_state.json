@@ -1687,10 +1687,6 @@
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
-      "#YCL2GJ89": {
-        "clan_tag": "#PPVG8J0J",
-        "clan_name": "Battlefiel RD"
-      },
       "#U2JCPULQ": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
@@ -1700,6 +1696,10 @@
         "clan_name": "Battlefiel RD"
       },
       "#8JJ889Y": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
+      "#YCL2GJ89": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
@@ -1811,10 +1811,6 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#YR0GP090Q": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
-      },
       "#9JJJ299YR": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1859,6 +1855,10 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
+      "#YR0GP090Q": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
       "#CUG2QJ9PL": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1891,10 +1891,6 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#R82G0GP2L": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
-      },
       "#UVUJURGRV": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1912,6 +1908,10 @@
         "clan_name": "poder mexicano"
       },
       "#U0Q8YCPPL": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
+      "#R82G0GP2L": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -1944,10 +1944,6 @@
         "clan_name": "Game of thrones"
       },
       "#VUJJ902C": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
-      "#RC82YPQVG": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -2016,6 +2012,10 @@
         "clan_name": "Game of thrones"
       },
       "#9GGCYQCC9": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
+      "#RC82YPQVG": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -2170,22 +2170,22 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 29850
+      "points": 29950
     },
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 31850
+      "points": 32350
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 51300
+      "points": 51400
     },
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 45050
+      "points": 45650
     },
     {
       "tag": "#GJ0G9Q9",
