@@ -1627,10 +1627,6 @@
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
-      "#JCRJPJ2QU": {
-        "clan_tag": "#PPVG8J0J",
-        "clan_name": "Battlefiel RD"
-      },
       "#90C8R2P99": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
@@ -1660,6 +1656,10 @@
         "clan_name": "Battlefiel RD"
       },
       "#LU98U2P2G": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
+      "#JCRJPJ2QU": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
@@ -1823,10 +1823,6 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#PPGYGLLLJ": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
-      },
       "#VQQVVGCJV": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1847,19 +1843,15 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
+      "#PPGYGLLLJ": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
       "#VQRCCP8UL": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
       "#PRPG89JVL": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
-      },
-      "#YR0GP090Q": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
-      },
-      "#CUG2QJ9PL": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -1887,6 +1879,10 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
+      "#YR0GP090Q": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
       "#L9GUJPVC8": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1895,11 +1891,11 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#LCGVVLJQ": {
+      "#CUG2QJ9PL": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#280QU89RC": {
+      "#LCGVVLJQ": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -1912,6 +1908,10 @@
         "clan_name": "poder mexicano"
       },
       "#R82G0GP2L": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
+      "#280QU89RC": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -2015,10 +2015,6 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#RC82YPQVG": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
       "#VYLR0YVCG": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -2028,6 +2024,10 @@
         "clan_name": "Game of thrones"
       },
       "#8PYULQJYJ": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
+      "#RC82YPQVG": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -2103,6 +2103,10 @@
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
+      "#8JJYVRPY": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
+      },
       "#QRJUP2VUG": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
@@ -2170,27 +2174,27 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 29950
+      "points": 30150
     },
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 32350
+      "points": 33300
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 51400
+      "points": 51800
     },
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 45650
+      "points": 45750
     },
     {
       "tag": "#GJ0G9Q9",
       "name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
-      "points": 15250
+      "points": 15450
     }
   ],
   "preapproved_joiners": {},
