@@ -2751,5 +2751,47 @@
     "appeal_approved": false,
     "summary": "Battle Day 1 (current day) | Day 1: 0/4 | 0 medals (Red at Day 1) | Skipped Day 1",
     "instant_detected": false
+  },
+  "#VLUJJYU09": {
+    "tag": "#VLUJJYU09",
+    "name": "SHIVZS",
+    "role": "member",
+    "left_at": "2027-01-01T13:45:17+05:30",
+    "exit_cycle_week": "2026-12-31",
+    "appeal_war_week": "2026-12-31",
+    "appeal_war_week_label": "Dec 31 \u2013 Jan 04",
+    "appeal_days": [
+      1
+    ],
+    "appeal_days_label": "Battle Day 1",
+    "phase_type": "battle_day",
+    "phase_label": "Battle Day 1 (current day)",
+    "exit_timing": "mid_current_day",
+    "has_clan_war_history": false,
+    "war_days": 1,
+    "eval_days": 1,
+    "avail_days": 1,
+    "eligible_days": [
+      1
+    ],
+    "daily_decks": {
+      "1": 0
+    },
+    "excused_days": [],
+    "pre_war_score": null,
+    "pre_war_status": "Pending",
+    "actual_score": 0,
+    "projected_score": 0,
+    "was_projected": false,
+    "override_score": 0,
+    "status_at_exit": "Red",
+    "day_breakdown": "Day 1: 0/4",
+    "skipped_last_day": true,
+    "was_excused": false,
+    "appeal_required": true,
+    "override_status": "Red",
+    "appeal_approved": false,
+    "summary": "Battle Day 1 (current day) | Day 1: 0/4 | 0 medals (Red at Day 1) | Skipped Day 1",
+    "instant_detected": false
   }
 }
