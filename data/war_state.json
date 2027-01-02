@@ -1627,10 +1627,6 @@
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
-      "#9R8UJRQ82": {
-        "clan_tag": "#PPVG8J0J",
-        "clan_name": "Battlefiel RD"
-      },
       "#20PG0VG9Y9": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
@@ -1640,6 +1636,10 @@
         "clan_name": "Battlefiel RD"
       },
       "#88VR29JC": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
+      "#9R8UJRQ82": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
@@ -2186,7 +2186,7 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 39850
+      "points": 40150
     },
     {
       "tag": "#LGCPCG8R",
@@ -2196,7 +2196,7 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 57650
+      "points": 58050
     },
     {
       "tag": "#G0PCJCY8",
@@ -2214,8 +2214,15 @@
     "section_index": 3,
     "war_day": 1,
     "tags": [
-      "#9028JJGP9",
       "#CJJVRP8LJ"
     ]
+  },
+  "active_minis": {
+    "#Y0UCLGYJP": {
+      "name": "Clasher",
+      "joined_at": "2027-01-02T14:15:16+05:30",
+      "last_reminded_at": null,
+      "reminder_count": 0
+    }
   }
 }

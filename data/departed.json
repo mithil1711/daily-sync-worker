@@ -852,5 +852,39 @@
     "last_war_actual_score": null,
     "last_war_days": 4,
     "left_at": "2027-01-01T14:00:22+05:30"
+  },
+  "#9028JJGP9": {
+    "name": "Sunil",
+    "role": "member",
+    "joined_at": "2026-12-07T16:30:37+05:30",
+    "last_seen": "2027-01-02T11:36:45+05:30",
+    "login_count": 6,
+    "last_login_counted_at": "2027-01-02T11:36:45+05:30",
+    "decks_prev_days": 0,
+    "decks_today": 0,
+    "decks_used": 0,
+    "training_decks": 0,
+    "fame": 0,
+    "status": "Green",
+    "last_war_score": 2250,
+    "last_war_actual_score": 2250,
+    "last_war_days": 4,
+    "daily_decks": {
+      "1": 0
+    },
+    "last_war_eligible_days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "last_war_daily_decks": {
+      "1": 4,
+      "2": 4,
+      "3": 4,
+      "4": 4
+    },
+    "last_war_excused_days": [],
+    "left_at": "2027-01-02T14:15:16+05:30"
   }
 }
