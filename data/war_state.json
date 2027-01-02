@@ -1707,10 +1707,6 @@
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
-      "#GCVP22Y8U": {
-        "clan_tag": "#PPVG8J0J",
-        "clan_name": "Battlefiel RD"
-      },
       "#CJ8RYVQU2": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
@@ -1752,6 +1748,10 @@
         "clan_name": "Battlefiel RD"
       },
       "#UCCLL8202": {
+        "clan_tag": "#PPVG8J0J",
+        "clan_name": "Battlefiel RD"
+      },
+      "#GCVP22Y8U": {
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
@@ -2067,10 +2067,6 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#8UGPJUPYR": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
       "#209CU0CVJ0": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -2088,6 +2084,10 @@
         "clan_name": "Game of thrones"
       },
       "#JCU80VRCV": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
+      "#8UGPJUPYR": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -2190,7 +2190,7 @@
     {
       "tag": "#PPVG8J0J",
       "name": "Battlefiel RD",
-      "points": 41250
+      "points": 42050
     },
     {
       "tag": "#LGCPCG8R",
@@ -2200,17 +2200,17 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 63800
+      "points": 64000
     },
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 55350
+      "points": 55850
     },
     {
       "tag": "#GJ0G9Q9",
       "name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
-      "points": 21100
+      "points": 21200
     }
   ],
   "preapproved_joiners": {}
