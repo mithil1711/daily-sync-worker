@@ -2027,10 +2027,6 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#VYLR0YVCG": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
       "#9RUGRGLU8": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -2087,6 +2083,10 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
+      "#VYLR0YVCG": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
       "#8UGPJUPYR": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -2135,15 +2135,11 @@
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
-      "#20JRYR8GU": {
-        "clan_tag": "#GJ0G9Q9",
-        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
-      },
       "#YRYQYR20": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
-      "#PQJUPQYRG": {
+      "#20JRYR8GU": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
@@ -2156,6 +2152,10 @@
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
       "#Y99C2RQLL": {
+        "clan_tag": "#GJ0G9Q9",
+        "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
+      },
+      "#PQJUPQYRG": {
         "clan_tag": "#GJ0G9Q9",
         "clan_name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422"
       },
@@ -2205,12 +2205,12 @@
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 56050
+      "points": 56450
     },
     {
       "tag": "#GJ0G9Q9",
       "name": "\u041f\u0410\u0422\u0420\u0418\u041e\u0422",
-      "points": 22400
+      "points": 23200
     }
   ],
   "preapproved_joiners": {}
