@@ -1763,10 +1763,6 @@
         "clan_tag": "#PPVG8J0J",
         "clan_name": "Battlefiel RD"
       },
-      "#YYPR9P89": {
-        "clan_tag": "#LGCPCG8R",
-        "clan_name": "poder mexicano"
-      },
       "#88UV9R8R": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
@@ -1775,11 +1771,15 @@
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#QY2YGPGQR": {
+      "#V999VG9QY": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
-      "#V999VG9QY": {
+      "#YYPR9P89": {
+        "clan_tag": "#LGCPCG8R",
+        "clan_name": "poder mexicano"
+      },
+      "#QY2YGPGQR": {
         "clan_tag": "#LGCPCG8R",
         "clan_name": "poder mexicano"
       },
@@ -2191,12 +2191,12 @@
     {
       "tag": "#LGCPCG8R",
       "name": "poder mexicano",
-      "points": 44200
+      "points": 44500
     },
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 61500
+      "points": 62400
     },
     {
       "tag": "#G0PCJCY8",
