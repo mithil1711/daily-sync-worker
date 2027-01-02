@@ -1955,10 +1955,6 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#2PQ88G0V0": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
       "#PLVYRJVL": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -1988,6 +1984,10 @@
         "clan_name": "Game of thrones"
       },
       "#VYLR0YVCG": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
+      "#2PQ88G0V0": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -2196,12 +2196,12 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 58250
+      "points": 60050
     },
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 52150
+      "points": 52550
     },
     {
       "tag": "#GJ0G9Q9",
