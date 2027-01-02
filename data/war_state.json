@@ -2196,7 +2196,7 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 58050
+      "points": 58250
     },
     {
       "tag": "#G0PCJCY8",
@@ -2218,9 +2218,9 @@
     ]
   },
   "active_minis": {
-    "#Y0UCLGYJP": {
-      "name": "Clasher",
-      "joined_at": "2027-01-02T14:15:16+05:30",
+    "#U0YLJLJ0": {
+      "name": "prapul reddy",
+      "joined_at": "2027-01-02T14:30:24+05:30",
       "last_reminded_at": null,
       "reminder_count": 0
     }
