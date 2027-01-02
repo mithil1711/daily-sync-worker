@@ -1987,10 +1987,6 @@
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
-      "#2PQ88G0V0": {
-        "clan_tag": "#G0PCJCY8",
-        "clan_name": "Game of thrones"
-      },
       "#LYL98YQQU": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
@@ -2008,6 +2004,10 @@
         "clan_name": "Game of thrones"
       },
       "#UP0QCVCGR": {
+        "clan_tag": "#G0PCJCY8",
+        "clan_name": "Game of thrones"
+      },
+      "#2PQ88G0V0": {
         "clan_tag": "#G0PCJCY8",
         "clan_name": "Game of thrones"
       },
@@ -2196,12 +2196,12 @@
     {
       "tag": "#QVRR8VR2",
       "name": "Indian Warriors",
-      "points": 60050
+      "points": 60250
     },
     {
       "tag": "#G0PCJCY8",
       "name": "Game of thrones",
-      "points": 52550
+      "points": 52650
     },
     {
       "tag": "#GJ0G9Q9",
@@ -2216,13 +2216,5 @@
     "tags": [
       "#CJJVRP8LJ"
     ]
-  },
-  "active_minis": {
-    "#U0YLJLJ0": {
-      "name": "prapul reddy",
-      "joined_at": "2027-01-02T14:30:24+05:30",
-      "last_reminded_at": null,
-      "reminder_count": 0
-    }
   }
 }
